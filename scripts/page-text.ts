@@ -415,6 +415,8 @@ export interface Route {
 }
 
 const CAPTURE = /^https?:\/\/web\.archive\.org\/web\/(\d+)[a-z_]*\/(.+)$/;
+/** The head of a page that is a bot challenge, not the page asked for. */
+const CHALLENGE = /\/\.within\.website\/|<title>Making sure you(?:&#39;|')re not a bot|<title>Just a moment\.\.\.<\/title>/i;
 const PRESS = /^https:\/\/ec\.europa\.eu\/commission\/presscorner\/detail\/([a-z]{2})\/([a-z]+)_(\d+)_(\d+)$/;
 const POST = /^https:\/\/([^/]+)\/@[\w.-]+\/(\d+)$/;
 const WIKIPEDIA = /^https?:\/\/[a-z.]*wikipedia\.org\//;
@@ -540,6 +542,11 @@ export async function read(url: string, opts: ReadOptions): Promise<Page> {
     return { text, via, captured };
   }
   const body = decode(bytes, type);
+  // A challenge can also come as a full page of its own: Anubis (which AAAI's
+  // journal site put in front of its articles in November 2026) answers 200
+  // with several kilobytes about proving one is not a bot. Saying a quote is
+  // missing from that page would be wrong too.
+  if (!route.api && CHALLENGE.test(body.slice(0, 4096))) throw new Unread('answered with a bot challenge rather than the page');
   const text = pageText(route.html ? route.html(body) : body);
   // A site that challenges scripts can answer 200 with a page of almost no
   // text; that page has not been read, and saying a quote is missing from it

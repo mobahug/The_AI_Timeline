@@ -2067,7 +2067,7 @@
         "title": "A Mobile Automaton: An Application of Artificial Intelligence Techniques (Nils J. Nilsson)",
         "url": "https://www.ijcai.org/Proceedings/69/Papers/046.pdf",
         "date": "1969-05-01",
-        "quote": "Commands from the SDS-940 computer to the vehicle and information from the vehicle to the computer are sent over two special radio",
+        "quote": "A research project applying artificial intelligence techniques to the development of integrated robot systems is described.",
         "supports": "claim"
       },
       {
@@ -10964,7 +10964,7 @@
         "title": "DeepSeek",
         "url": "https://en.wikipedia.org/wiki/DeepSeek",
         "date": "2026-10-12",
-        "quote": "Based in Hangzhou, Zhejiang, DeepSeek is owned and funded by High-Flyer, a Chinese hedge fund.",
+        "quote": "Based in Hangzhou, China, DeepSeek is owned and funded by High-Flyer, a Chinese hedge fund.",
         "supports": "context"
       },
       {
@@ -12151,9 +12151,9 @@
       },
       {
         "kind": "primary",
-        "publisher": "California Governor's Office of Emergency Services",
+        "publisher": "California Governor's Office of Emergency Services (Wayback Machine capture of 15 October 2026)",
         "title": "Transparency in Frontier AI Act Reporting",
-        "url": "https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
+        "url": "https://web.archive.org/web/20261015103829/https://www.caloes.ca.gov/office-of-the-director/operations/homeland-security/california-cybersecurity-integration-center/transparency-in-frontier-ai-act-reporting/",
         "date": "2026-10-19",
         "quote": "Transparency in Frontier Artificial Intelligence Act (TFAIA) Submit via a secure TFAIA Portal or scan the QR code:",
         "supports": "context"
@@ -13737,9 +13737,9 @@
       },
       {
         "kind": "primary",
-        "publisher": "European Commission (Shaping Europe’s digital future)",
+        "publisher": "European Commission (Shaping Europe’s digital future; Wayback Machine capture of 19 October 2026)",
         "title": "AI Act",
-        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "url": "https://web.archive.org/web/20261019203307/https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
         "date": "2026-10-19",
         "quote": "Prohibition 9 comes into effect in December 2026 and was introduced as a part of the AI Omnibus.",
         "supports": "claim"
@@ -14033,7 +14033,7 @@
         "title": "OpenAI's GPT-6 Astra on ARC-AGI-3",
         "url": "https://arcprize.org/blog/astra",
         "date": "2026-09-03",
-        "quote": "With the Provider Adapter harness, Astra (high) scores 99.9% for $19K.",
+        "quote": "With the Provider Adapter harness, Astra's best observed score on ARC-AGI-3 Semi-Private increased from 62.7% to 99.9%.",
         "supports": "claim"
       },
       {
@@ -14636,9 +14636,9 @@
       },
       {
         "kind": "primary",
-        "publisher": "Roll Call Factbase (transcript)",
+        "publisher": "Roll Call Factbase (transcript; Wayback Machine capture of 8 October 2026)",
         "title": "Press Gaggle: Donald Trump Speaks with Reporters After AI Luncheon - September 29, 2026",
-        "url": "https://rollcall.com/factbase/trump/transcript/donald-trump-press-gaggle-after-ai-luncheon-the-sticks-september-29-2026/",
+        "url": "https://web.archive.org/web/20261008083310/https://rollcall.com/factbase/trump/transcript/donald-trump-press-gaggle-after-ai-luncheon-the-sticks-september-29-2026/",
         "date": "2026-09-29",
         "quote": "I think it's morally binding, yeah.",
         "supports": "claim"
