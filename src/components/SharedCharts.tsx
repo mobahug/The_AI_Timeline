@@ -30,7 +30,7 @@ export function PaceSpark({ p, height = 92 }: { p: Pace; height?: number }) {
         <path d={bars(false)} fill={CHART.mark} />
         <path d={bars(true)} fill={CHART.emphasis} />
       </svg>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, font: '400 10px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, font: '400 12px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
         <span>{FIRST}</span><span>{NOW}</span>
       </div>
     </div>
@@ -100,7 +100,7 @@ export function LadderChart({ ladders: list, labels = true, legend = true }: { l
                 <React.Fragment key={lad.lead.id}>
                   {labels && (
                     <div className="lane-label" style={{ display: 'flex', alignItems: 'center', minHeight: LANE, paddingRight: 10, borderTop: ROW_RULE }}>
-                      <Link to={{ view: 'lead', id: lad.lead.id }} className="ix-ref" style={{ font: '400 13px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>{lad.lead.title}</Link>
+                      <Link to={{ view: 'lead', id: lad.lead.id }} className="ix-ref" style={{ font: '400 15.5px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>{lad.lead.title}</Link>
                     </div>
                   )}
                   <div className="lane-track" style={{ position: 'relative', minHeight: LANE, borderTop: ROW_RULE }}>
@@ -125,7 +125,7 @@ export function LadderChart({ ladders: list, labels = true, legend = true }: { l
               );
             })}
             {labels && <span className="lane-gap" />}
-            <div className="lane-track" aria-hidden="true" style={{ position: 'relative', height: 26, borderTop: '1px solid ' + CHART.axis, font: '400 10px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
+            <div className="lane-track" aria-hidden="true" style={{ position: 'relative', height: 26, borderTop: '1px solid ' + CHART.axis, font: '400 12px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
               {axis.map((y, i) => (
                 <span key={y} style={{ position: 'absolute', top: 8, left: yearFraction(y) * 100 + '%', transform: i === axis.length - 1 ? 'translateX(-100%)' : i ? 'translateX(-50%)' : 'none' }}>{y}</span>
               ))}

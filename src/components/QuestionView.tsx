@@ -51,13 +51,13 @@ function QuestionView({ graph, route }: QuestionViewProps) {
       <Section id="answer" eyebrow="The answer">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '62ch' }}>
           {q.answer.map((p, i) => (
-            <p key={i} style={{ margin: 0, font: '400 clamp(16px,1.6vw,18px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{p}</p>
+            <p key={i} style={{ margin: 0, font: '400 clamp(18.5px,1.6vw,20px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{p}</p>
           ))}
         </div>
         {q.inPractice && (
           <div style={{ marginTop: 26, borderLeft: '2px solid ' + GOLD, paddingLeft: 14, maxWidth: '60ch' }}>
             <Eyebrow tier="section" style={{ marginBottom: 8, color: GOLD }}>In practice</Eyebrow>
-            <p style={{ margin: 0, font: '400 15px/1.6 ' + SANS, color: ink(2), textWrap: 'pretty' }}>{q.inPractice}</p>
+            <p style={{ margin: 0, font: '400 17px/1.6 ' + SANS, color: ink(2), textWrap: 'pretty' }}>{q.inPractice}</p>
           </div>
         )}
       </Section>
@@ -74,8 +74,8 @@ function QuestionView({ graph, route }: QuestionViewProps) {
                   <span style={micro(5)}>{catLabel(e.category)}</span>
                   {e.confidence && <span style={badge()}>Scenario · {e.confidence}</span>}
                 </div>
-                <p style={{ margin: 0, font: '400 15px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
-                <p style={{ margin: 0, font: '400 13.5px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
+                <p style={{ margin: 0, font: '400 17.5px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
+                <p style={{ margin: 0, font: '400 16px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
               </li>
             );
           })}
@@ -83,7 +83,7 @@ function QuestionView({ graph, route }: QuestionViewProps) {
       </Section>
 
       <Section id="open" eyebrow="Not settled">
-        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 15px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{q.open}</p>
+        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 17.5px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{q.open}</p>
       </Section>
 
       {leads.length > 0 && (
@@ -92,7 +92,7 @@ function QuestionView({ graph, route }: QuestionViewProps) {
             {leads.map((l) => (
               <div key={l.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderLeft: '2px solid oklch(0.8 0.12 ' + l.hue + ')', paddingLeft: 14 }}>
                 <span style={{ font: '400 clamp(19px,2.2vw,24px)/1.1 ' + SERIF, color: INK, letterSpacing: '-0.02em' }}>{l.title}</span>
-                <span style={{ font: '400 14.5px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
+                <span style={{ font: '400 17px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Btn size="sm" tone="loud" to={{ view: 'lead', id: l.id }}>Read the lead →</Btn>
                   <Btn size="sm" to={{ view: 'board', lead: l.id, rung: 1, category: 'all', query: '' }}>Follow on the board</Btn>
@@ -109,7 +109,7 @@ function QuestionView({ graph, route }: QuestionViewProps) {
 
       <Section>{nav}</Section>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
         This answer explains the record; it is not legal, medical or financial advice. It says only what its cards
         say, and every card carries its own sources. Cards past the present are scenarios, marked as such.
       </div>

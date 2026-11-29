@@ -28,11 +28,12 @@ export const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 export const SERIF = "'Instrument Serif', Georgia, 'Noto Serif', 'Times New Roman', serif";
 export const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
-/** Ink on the ground, in five steps. 0.5 is the lowest alpha that clears WCAG AA
+/** Ink on the ground, in five steps, raised in November 2026 for reading: the
+ *  faintest step is now 0.66 (about 7:1 on #0a0a0b). 0.5 is the lowest alpha that clears WCAG AA
  *  4.5:1 on #0a0a0b (4.83:1); 0.45 is 4.11:1 and fails. No text sits below ink(5).
  *  1 title · 2 the author's reading · 3 lede, body · 4 row summary, figures,
  *  credits · 5 eyebrows and micro labels. */
-const INK_STEPS: Record<number, number> = { 1: 1, 2: 0.84, 3: 0.7, 4: 0.58, 5: 0.5 };
+const INK_STEPS: Record<number, number> = { 1: 1, 2: 0.92, 3: 0.84, 4: 0.74, 5: 0.66 };
 export const ink = (step: number = 3): string => 'rgba(243,240,234,' + (INK_STEPS[step] || step) + ')';
 /** Ink on paper (the board's cards), same idea, dark on light. */
 export const paperInk = (a: number): string => 'rgba(23,22,26,' + a + ')';
@@ -103,13 +104,13 @@ export const CARD_PHOTO_FILTER = 'grayscale(0.35) sepia(0.16) contrast(1.05)';
 
 /* ─── Helpers ────────────────────────────────────────────────────────────── */
 
-/** The 9.5px uppercase mono label. `tier` sets the tracking: 'page' for the
+/** The 11.5px uppercase mono label. `tier` sets the tracking: 'page' for the
  *  eyebrow directly above an h1, 'section' for a label above a block, default
  *  for everything inline. `opacity` may be an ink step (1–5) or a raw alpha. */
 export type Tier = 'page' | 'section' | undefined;
 export const micro = (opacity: number = 5, tier?: Tier): CSSProperties => ({
-  font: '400 9.5px/1 ' + MONO,
-  letterSpacing: tier === 'page' ? '0.24em' : tier === 'section' ? '0.2em' : '0.16em',
+  font: '500 11.5px/1.35 ' + MONO,
+  letterSpacing: tier === 'page' ? '0.12em' : tier === 'section' ? '0.1em' : '0.08em',
   textTransform: 'uppercase',
   textDecoration: 'none',
   color: ink(opacity)
@@ -118,10 +119,10 @@ export const micro = (opacity: number = 5, tier?: Tier): CSSProperties => ({
 export type Tone = 'quiet' | 'loud' | 'dim';
 export type Size = 'sm' | 'md' | 'lg' | 'hero';
 const BUTTON_SIZE: Record<Size, CSSProperties> = {
-  sm: { padding: '7px 11px', font: '400 9.5px/1 ' + MONO },
-  md: { padding: '7px 12px', font: '400 10px/1 ' + MONO },
-  lg: { padding: '9px 12px', font: '400 10px/1 ' + MONO },
-  hero: { padding: '13px 20px', font: '400 10px/1 ' + MONO }
+  sm: { padding: '8px 12px', font: '500 12px/1.2 ' + MONO },
+  md: { padding: '10px 14px', font: '500 13px/1.2 ' + MONO },
+  lg: { padding: '12px 16px', font: '500 13px/1.2 ' + MONO },
+  hero: { padding: '14px 22px', font: '500 14px/1.2 ' + MONO }
 };
 
 /** tone: 'quiet' (default) · 'loud' (the one primary action in view) · 'dim'
@@ -129,14 +130,13 @@ const BUTTON_SIZE: Record<Size, CSSProperties> = {
  *  size: 'sm' beside micro labels · 'md' default · 'lg' beside a field or in the
  *  narrow header and its sheet · 'hero' on the landing only. */
 export const button = (tone: Tone = 'quiet', size: Size = 'md'): CSSProperties => ({
-  border: '1px solid ' + (tone === 'loud' ? RED : 'rgba(243,240,234,0.2)'),
+  border: '1px solid ' + (tone === 'loud' ? RED : 'rgba(243,240,234,0.3)'),
   background: tone === 'loud' ? 'rgba(255,80,60,0.1)' : 'transparent',
-  color: tone === 'loud' ? INK : tone === 'dim' ? ink(5) : ink(3),
-  borderRadius: 2,
+  color: tone === 'loud' ? INK : tone === 'dim' ? ink(5) : ink(2),
+  borderRadius: 4,
   cursor: 'pointer',
   whiteSpace: 'nowrap',
-  letterSpacing: '0.14em',
-  textTransform: 'uppercase',
+  letterSpacing: '0.01em',
   textDecoration: 'none',
   display: 'inline-block',
   ...(BUTTON_SIZE[size] || BUTTON_SIZE.md)
@@ -147,14 +147,14 @@ export const field: CSSProperties = {
   background: '#0c0c0e',
   color: INK,
   borderRadius: 2,
-  padding: 8,
-  font: '400 12px/1.2 ' + MONO
+  padding: '10px 12px',
+  font: '400 15px/1.2 ' + SANS
 };
 
 /** The category chip, in the category's own hue. */
 export const tag = (cat: string, accent: Accent): CSSProperties => ({
-  font: '400 10px/1 ' + MONO,
-  letterSpacing: '0.16em',
+  font: '500 11.5px/1 ' + MONO,
+  letterSpacing: '0.08em',
   textTransform: 'uppercase',
   color: accent(cat, 0),
   border: '1px solid ' + accent(cat, 0.55),
@@ -196,7 +196,7 @@ export const pageTitle = (kind: TitleKind = 'index'): CSSProperties => ({
 
 /** The small tabular year that precedes a title in running text. */
 export const yearBit: CSSProperties = {
-  font: '400 11px/1 ' + MONO,
+  font: '400 13px/1 ' + MONO,
   color: ink(4),
   fontVariantNumeric: 'tabular-nums',
   marginRight: 5
@@ -206,9 +206,9 @@ export const yearBit: CSSProperties = {
  *  `mono` is for a reference inside a ledger row, which is set in mono from end
  *  to end: a serif card name in the middle of one changes typeface mid-sentence. */
 export const ref = (size: number | string = 15, mono?: boolean): CSSProperties => (mono
-  ? { font: '400 12.5px/1.6 ' + MONO, color: INK, letterSpacing: 0 }
+  ? { font: '400 14px/1.6 ' + MONO, color: INK, letterSpacing: 0 }
   : {
-      font: '400 ' + (typeof size === 'number' ? size + 'px' : size) + '/1.25 ' + SERIF,
+      font: '400 ' + (typeof size === 'number' ? (size < 20 ? size + 2 : size) + 'px' : size) + '/1.25 ' + SERIF,
       color: INK,
       letterSpacing: '-0.015em'
     });
@@ -218,7 +218,7 @@ export type HeadlineSize = 'page' | 'panel' | 'row';
 const HEADLINE: Record<HeadlineSize, { year: string; title: string }> = {
   page: { year: 'clamp(30px,4.6vw,52px)/1', title: 'clamp(28px,4.8vw,54px)/1.04' },
   panel: { year: 'clamp(24px,2.6vw,34px)/1', title: 'clamp(18px,2vw,24px)/1.14' },
-  row: { year: '24px/1', title: '17px/1.2' }
+  row: { year: '24px/1', title: '19px/1.25' }
 };
 export const headline = (size: HeadlineSize = 'panel'): { year: CSSProperties; title: CSSProperties } => ({
   // Longhands, not the `font` shorthand: the year sits beside a longhand
@@ -245,10 +245,10 @@ export const headline = (size: HeadlineSize = 'panel'): { year: CSSProperties; t
  *  category's own bar. Callers keep their own maxWidth. */
 export const reading = (cat: string, accent: Accent, size: 'md' | 'lg' = 'md'): CSSProperties => ({
   margin: 0,
-  font: '400 ' + (size === 'lg' ? 'clamp(16px,1.7vw,19px)/1.5 ' : '15px/1.5 ') + SERIF,
+  font: '400 ' + (size === 'lg' ? 'clamp(18px,1.8vw,21px)/1.5 ' : '17px/1.5 ') + SERIF,
   color: ink(2),
-  borderLeft: '2px solid ' + accent(cat, 0),
-  paddingLeft: 14,
+  borderLeft: '3px solid ' + accent(cat, 0),
+  paddingLeft: 16,
   textWrap: 'pretty'
 });
 
@@ -260,12 +260,12 @@ export const frame = (future: boolean = false): CSSProperties => ({
 });
 
 /** The small "Source ↗" affordance beside a title. */
-export const sourceLink: CSSProperties = { ...micro(1), letterSpacing: '0.14em' };
+export const sourceLink: CSSProperties = { ...micro(1) };
 
 /** The body paragraph on a page. */
 export const prose: CSSProperties = {
   margin: 0,
-  font: '400 clamp(13px,1.15vw,14.5px)/1.62 ' + SANS,
-  color: ink(3),
+  font: '400 clamp(16px,1.25vw,17.5px)/1.68 ' + SANS,
+  color: ink(2),
   textWrap: 'pretty'
 };

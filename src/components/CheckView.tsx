@@ -28,7 +28,7 @@ export const VerdictMark = ({ verdict, size = 'sm' }: { verdict: Verdict; size?:
 const Said = ({ src, byline }: { src: CheckSource; byline?: string }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 8 }}>
     <span style={{ ...micro(5), letterSpacing: '0.12em' }}>{src.publisher}{byline ? ' · ' + byline : ''} · {dayText(src.date)}</span>
-    <a href={src.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ font: '400 14px/1.35 ' + SERIF, color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>
+    <a href={src.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ font: '400 16px/1.35 ' + SERIF, color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>
       {src.title} ↗
     </a>
   </div>
@@ -74,7 +74,7 @@ function CheckView({ graph, route }: CheckViewProps) {
       <div style={{ marginTop: 28, display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
         <Eyebrow as="span" tier="section" dim>Verdict</Eyebrow>
         <VerdictMark verdict={c.verdict} size="lg" />
-        <span style={{ font: '400 14px/1.5 ' + SANS, color: ink(3), flex: '1 1 240px', textWrap: 'pretty' }}>{VERDICTS[c.verdict].means}</span>
+        <span style={{ font: '400 16px/1.5 ' + SANS, color: ink(3), flex: '1 1 240px', textWrap: 'pretty' }}>{VERDICTS[c.verdict].means}</span>
       </div>
 
       <Section id="reported" eyebrow="As reported">
@@ -91,7 +91,7 @@ function CheckView({ graph, route }: CheckViewProps) {
           {c.claims.map((claim, i) => (
             <li key={i} style={{ borderTop: i ? ROW_RULE : 'none', padding: '20px 0 22px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
-                <span style={{ font: '400 13px/1 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</span>
+                <span style={{ font: '400 14.5px/1 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</span>
                 <VerdictMark verdict={claim.verdict} />
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(18px,3vw,36px)' }}>
@@ -116,7 +116,7 @@ function CheckView({ graph, route }: CheckViewProps) {
                   })}
                 </div>
               </div>
-              <p style={{ margin: '16px 0 0', font: '400 15px/1.55 ' + SERIF, color: ink(2), fontStyle: 'italic', maxWidth: '64ch', textWrap: 'pretty' }}>{claim.note}</p>
+              <p style={{ margin: '16px 0 0', font: '400 17.5px/1.55 ' + SERIF, color: ink(2), fontStyle: 'italic', maxWidth: '64ch', textWrap: 'pretty' }}>{claim.note}</p>
             </li>
           ))}
         </ol>
@@ -125,7 +125,7 @@ function CheckView({ graph, route }: CheckViewProps) {
       <Section id="check" eyebrow="The check">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '62ch' }}>
           {c.reading.map((p, i) => (
-            <p key={i} style={{ margin: 0, font: '400 clamp(16px,1.6vw,18px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{p}</p>
+            <p key={i} style={{ margin: 0, font: '400 clamp(18.5px,1.6vw,20px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{p}</p>
           ))}
         </div>
       </Section>
@@ -142,8 +142,8 @@ function CheckView({ graph, route }: CheckViewProps) {
                   <span style={micro(5)}>{catLabel(e.category)}</span>
                   {e.confidence && <span style={badge()}>Scenario · {e.confidence}</span>}
                 </div>
-                <p style={{ margin: 0, font: '400 15px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
-                <p style={{ margin: 0, font: '400 13.5px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
+                <p style={{ margin: 0, font: '400 17.5px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
+                <p style={{ margin: 0, font: '400 16px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
               </li>
             );
           })}
@@ -151,7 +151,7 @@ function CheckView({ graph, route }: CheckViewProps) {
       </Section>
 
       <Section id="open" eyebrow="Not settled">
-        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 15px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{c.open}</p>
+        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 17.5px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{c.open}</p>
       </Section>
 
       <Section id="sources" eyebrow="The sources" title="Read them yourself" count={1 + c.primary.length + ' sources'}>
@@ -171,7 +171,7 @@ function CheckView({ graph, route }: CheckViewProps) {
             {leads.map((l) => (
               <div key={l.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderLeft: '2px solid oklch(0.8 0.12 ' + l.hue + ')', paddingLeft: 14 }}>
                 <span style={{ font: '400 clamp(19px,2.2vw,24px)/1.1 ' + SERIF, color: INK, letterSpacing: '-0.02em' }}>{l.title}</span>
-                <span style={{ font: '400 14.5px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
+                <span style={{ font: '400 17px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Btn size="sm" tone="loud" to={{ view: 'lead', id: l.id }}>Read the lead →</Btn>
                   <Btn size="sm" to={{ view: 'board', lead: l.id, rung: 1, category: 'all', query: '' }}>Follow on the board</Btn>
@@ -188,7 +188,7 @@ function CheckView({ graph, route }: CheckViewProps) {
 
       <Section>{nav}</Section>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
         A check sets a report beside the primary account it rests on. Every quotation on this page is verbatim and was
         matched, character for character, against the page it links to on {dayText(c.checked)}. A verdict is about
         the words quoted, not about the reporter or the publication.

@@ -26,7 +26,7 @@ function ChecksView() {
         {VERDICT_ORDER.map((v) => (
           <div key={v} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <dt><VerdictMark verdict={v} /></dt>
-            <dd style={{ margin: 0, font: '400 13.5px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{VERDICTS[v].means}</dd>
+            <dd style={{ margin: 0, font: '400 16px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{VERDICTS[v].means}</dd>
           </div>
         ))}
       </dl>
@@ -41,7 +41,7 @@ function ChecksView() {
             <Link to={{ view: 'check', id: c.id }} className="ix-ref">
               <h2 style={{ margin: 0, font: '400 clamp(24px,3.2vw,36px)/1.08 ' + SERIF, letterSpacing: '-0.025em', textWrap: 'balance', color: INK }}>{c.title}</h2>
             </Link>
-            <p style={{ margin: 0, font: '400 clamp(14.5px,1.5vw,16px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{c.short}</p>
+            <p style={{ margin: 0, font: '400 clamp(16.5px,1.5vw,17.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{c.short}</p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
               <Btn size="sm" tone="loud" to={{ view: 'check', id: c.id }}>Read the check →</Btn>
               <Eyebrow as="span" dim style={{ ...micro(5) }}>{c.claims.length} lines · {c.primary.length} primary {c.primary.length === 1 ? 'source' : 'sources'}</Eyebrow>
@@ -50,7 +50,7 @@ function ChecksView() {
         ))}
       </ol>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         Every quotation in a check is verbatim, matched character for character against the page it links to on the
         date the check gives. A verdict is about the words quoted, not about the reporter or the publication.
       </div>

@@ -29,7 +29,7 @@ function QuestionsView() {
                 <Link to={{ view: 'question', id: q.id }} className="ix-ref">
                   <h2 style={{ margin: 0, font: '400 clamp(24px,3.2vw,36px)/1.08 ' + SERIF, letterSpacing: '-0.025em', textWrap: 'balance', color: INK }}>{q.question}</h2>
                 </Link>
-                <p style={{ margin: 0, font: '400 clamp(14.5px,1.5vw,16px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{q.short}</p>
+                <p style={{ margin: 0, font: '400 clamp(16.5px,1.5vw,17.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{q.short}</p>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
                   <Btn size="sm" tone="loud" to={{ view: 'question', id: q.id }}>Read the answer →</Btn>
                   <Eyebrow as="span" dim style={{ ...micro(5) }}>{q.record.length} cards on the record</Eyebrow>
@@ -40,7 +40,7 @@ function QuestionsView() {
         ))}
       </ol>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         These answers explain the record; they are not legal, medical or financial advice. An answer says only what
         its cards say, and every card carries its own sources.
       </div>

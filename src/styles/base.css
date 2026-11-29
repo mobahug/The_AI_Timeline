@@ -2,8 +2,8 @@
 html { background: #0a0a0b; scroll-behavior: smooth; }
 body {
   margin: 0; background: #0a0a0b; color: #f3f0ea;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font: 400 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 /* A link in running text is told apart from the text by its underline, not by
    colour alone. Controls that borrow the anchor (buttons, nav, doors) set
@@ -15,7 +15,7 @@ input::placeholder { color: rgba(243, 240, 234, 0.5); }
 button { font: inherit; }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible,
 input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid oklch(0.85 0.12 200); outline-offset: 3px; border-radius: 2px;
+  outline: 2px solid oklch(0.85 0.12 200); outline-offset: 3px; border-radius: 4px;
 }
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: rgba(243, 240, 234, 0.16); border-radius: 9px; }
@@ -28,17 +28,12 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
    measured here and nothing is swapped: `display` decides, before the first
    frame, and the hidden chrome leaves the accessibility tree with it.
 
-   880 divides the one-row chrome from the two-row one. 1260 is the width at
-   which the second row still holds: below it the chrome sheds its tagline and
-   its Category label and lets the chips scroll sideways rather than wrap into a
-   third row. These two numbers are the header's whole responsive behaviour —
-   `Header.tsx` states them in prose and sets none of them. */
+   1180 divides the phone's chrome (a wordmark and a Menu) from the desk's one
+   row; it is the narrowest window that row holds in. `Header.tsx` states the
+   number in prose and asks about it only for the sheet. */
 .chrome { display: none; }
-.chrome-row1 { flex-wrap: nowrap; }
-@media (max-width: 879.98px) { .chrome-narrow { display: block; } }
-@media (min-width: 880px)    { .chrome-desk   { display: flex; } }
-@media (max-width: 1259.98px) { .wide-only { display: none; } }
-@media (min-width: 1260px)    { .chrome-row1 { flex-wrap: wrap; } }
+@media (max-width: 1179.98px) { .chrome-narrow { display: block; } }
+@media (min-width: 1180px)    { .chrome-desk   { display: flex; } }
 
 /* Brief and full. Every page is prerendered once and carries both readings;
    `data-mode` on <html>, set before the first paint, chooses. `display:

@@ -25,7 +25,7 @@ const place = ['top left', 'top', 'top right', 'left', 'centre', 'right', 'botto
 
 /** The matchbox: the position on its lid, a bead colour on each move it can make. */
 function Matchbox({ box, drawn }: { box: Box | null; drawn: number | null }) {
-  if (!box) return <p style={{ margin: 0, font: '400 12px/1.6 ' + MONO, color: ink(4) }}>No box opened yet: a last square is played without one.</p>;
+  if (!box) return <p style={{ margin: 0, font: '400 14px/1.6 ' + MONO, color: ink(4) }}>No box opened yet: a last square is played without one.</p>;
   const marks = box.key.split('');
   const total = Object.values(box.beads).reduce((a, n) => a + n, 0);
   return (
@@ -44,7 +44,7 @@ function Matchbox({ box, drawn }: { box: Box | null; drawn: number | null }) {
         {Object.entries(box.beads).map(([sq, n]) => {
           const colour = COLOUR[MICHIE_NUMBER[Number(sq)]];
           return (
-            <li key={sq} style={{ display: 'flex', alignItems: 'center', gap: 8, font: '400 11.5px/1.4 ' + MONO, color: drawn === Number(sq) ? GOLD : ink(3) }}>
+            <li key={sq} style={{ display: 'flex', alignItems: 'center', gap: 8, font: '400 13.5px/1.4 ' + MONO, color: drawn === Number(sq) ? GOLD : ink(3) }}>
               <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: '50%', background: BEAD[colour], boxShadow: colour === 'black' ? '0 0 0 1px rgba(243,240,234,0.4)' : undefined }} />
               {colour} × {n}{drawn === Number(sq) ? ' · drawn' : ''}
             </li>
@@ -58,7 +58,7 @@ function Matchbox({ box, drawn }: { box: Box | null; drawn: number | null }) {
 
 /** Michie's Fig. 4: down one for a defeat, up one for a draw, up three for a win. */
 function Progress({ results }: { results: Result[] }) {
-  if (!results.length) return <p style={{ margin: 0, font: '400 12px/1.6 ' + MONO, color: ink(4) }}>No games yet.</p>;
+  if (!results.length) return <p style={{ margin: 0, font: '400 14px/1.6 ' + MONO, color: ink(4) }}>No games yet.</p>;
   let y = 0;
   const pts = [[0, 0], ...results.map((r, i) => { y += SCORE[r]; return [i + 1, y]; })];
   const ys = pts.map((p) => p[1]);
@@ -173,7 +173,7 @@ export default function MenaceMachine() {
             </button>
           ))}
         </div>
-        <p role="status" style={{ margin: 0, minHeight: '3.2em', font: '400 12.5px/1.6 ' + MONO, color: ink(2), textWrap: 'pretty' }}>{said}</p>
+        <p role="status" style={{ margin: 0, minHeight: '3.2em', font: '400 14px/1.6 ' + MONO, color: ink(2), textWrap: 'pretty' }}>{said}</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" className="ix ix-btn" data-tone={over ? 'loud' : 'quiet'} onClick={newGame} style={button(over ? 'loud' : 'quiet', 'lg')}>New game</button>
           <Btn size="lg" onClick={() => tournament(50, 'random')}>50 games v. a random player</Btn>
@@ -192,7 +192,7 @@ export default function MenaceMachine() {
             {results.length} {results.length === 1 ? 'game' : 'games'} · won {tally('win')} · drew {tally('draw')} · lost {tally('loss')} · {boxes} of 304 boxes opened
           </div>
           <Progress results={results} />
-          <p style={{ margin: '6px 0 0', font: '400 11px/1.6 ' + MONO, color: ink(4), textWrap: 'pretty' }}>
+          <p style={{ margin: '6px 0 0', font: '400 13px/1.6 ' + MONO, color: ink(4), textWrap: 'pretty' }}>
             Drawn as Michie drew MENACE’s first tournament: down one for a defeat, up one for a draw, up three for a win. The steeper it climbs, the better it plays.
           </p>
         </div>

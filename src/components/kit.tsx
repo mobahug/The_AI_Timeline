@@ -163,7 +163,7 @@ export function PageHead({ eyebrow, title, lede, facts, h1Style, children }: Pag
         {title}
       </h1>
       {lede && (
-        <p style={{ margin: '18px 0 0', font: '400 clamp(14px,1.5vw,18px)/1.62 ' + SANS, color: ink(3), maxWidth: '52ch', textWrap: 'pretty' }}>{lede}</p>
+        <p style={{ margin: '18px 0 0', font: '400 clamp(16px,1.5vw,19.5px)/1.62 ' + SANS, color: ink(3), maxWidth: '52ch', textWrap: 'pretty' }}>{lede}</p>
       )}
       {facts && <div style={{ marginTop: 40, paddingTop: 22, borderTop: RULE }}>{facts}</div>}
     </div>
@@ -217,7 +217,7 @@ export function Section({ id, eyebrow, title, count, style, children, ...rest }:
       {(eyebrow || title || count) && (
         <div className={id ? 'anchored' : undefined} style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
           {eyebrow && <Eyebrow tier="section" dim>{eyebrow}</Eyebrow>}
-          {title && <h2 style={{ margin: 0, font: '400 clamp(20px,2.4vw,26px)/1.1 ' + SERIF, letterSpacing: '-0.02em', color: INK }}>{id ? <Anchor id={id} label={title}>{title}</Anchor> : title}</h2>}
+          {title && <h2 style={{ margin: 0, font: '400 clamp(24px,2.7vw,31px)/1.1 ' + SERIF, letterSpacing: '-0.02em', color: INK }}>{id ? <Anchor id={id} label={title}>{title}</Anchor> : title}</h2>}
           {count && <span style={micro(5)}>{count}</span>}
           {id && !title && <Anchor id={id} label={eyebrow} />}
         </div>
@@ -294,7 +294,7 @@ export function Chips({ items, label, style }: { items?: Entity[]; kind?: string
           className="ix-chip"
           title={(x.kind === 'term' ? x.short : x.role) || undefined}
           style={{
-            ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 11px/1 ' + MONO,
+            ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 13px/1 ' + MONO,
             border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '5px 8px', whiteSpace: 'nowrap',
             borderLeft: '2px solid ' + (x.kind === 'person' ? 'oklch(0.8 0.12 85)' : x.kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)')
           }}
@@ -312,7 +312,7 @@ export function Figures({ figures, style }: { figures?: Figure[]; style?: CSSPro
       {figures.map((f, i) => (
         <div key={i} style={{ minWidth: 0, borderTop: ROW_RULE, paddingTop: 8 }}>
           <dt style={micro(5)}>{f.label}</dt>
-          <dd style={{ margin: '5px 0 0', font: '400 15px/1.3 ' + SERIF, color: INK, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}>{f.value}</dd>
+          <dd style={{ margin: '5px 0 0', font: '400 17.5px/1.3 ' + SERIF, color: INK, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}>{f.value}</dd>
         </div>
       ))}
     </dl>
@@ -340,7 +340,7 @@ export const Ledger = ({ label, dim, align = 'left', children }: { label: ReactN
     padding: align === 'right' ? '5px 0' : '6px 0', borderBottom: align === 'right' ? ROW_RULE : 'none'
   }}>
     <span style={micro(5)}>{label}</span>
-    <span style={{ font: '400 12.5px/1.6 ' + MONO, color: ink(dim ? 4 : 3), minWidth: 0, overflowWrap: 'anywhere', textWrap: 'pretty', textAlign: align }}>{children}</span>
+    <span style={{ font: '400 14px/1.6 ' + MONO, color: ink(dim ? 4 : 3), minWidth: 0, overflowWrap: 'anywhere', textWrap: 'pretty', textAlign: align }}>{children}</span>
   </div>
 );
 
@@ -349,11 +349,15 @@ export const Ledger = ({ label, dim, align = 'left', children }: { label: ReactN
 export interface NavItem { label: ReactNode; to?: RoutePatch; onClick?: (e: MouseEvent<HTMLElement>) => void }
 export function NavRow({ up = [], prev, next, onward, style }: { up?: NavItem[]; prev?: NavItem | null; next?: NavItem | null; onward?: NavItem | null; style?: CSSProperties }) {
   return (
-    <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', ...style }}>
-      {up.map((u, i) => <Btn key={i} to={u.to} onClick={u.onClick}>← {u.label}</Btn>)}
+    // The ways up are words, not boxes: a trail a reader can ignore until it is
+    // wanted. Only the steps sideways and onward are buttons.
+    <div style={{ display: 'flex', gap: '8px 10px', alignItems: 'center', flexWrap: 'wrap', ...style }}>
+      {up.map((u, i) => !u.to ? <Btn key={i} size="sm" onClick={u.onClick}>← {u.label}</Btn> : (
+        <Link key={i} to={u.to} onClick={u.onClick} className="ix-ref" style={{ font: '400 15px/1.4 ' + SANS, color: ink(3), textDecoration: 'none', marginRight: 10, padding: '6px 0', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>← {u.label}</Link>
+      ))}
       <span style={{ flex: 1 }} />
-      {prev && <Btn to={prev.to} onClick={prev.onClick}>← {prev.label}</Btn>}
-      {next && <Btn to={next.to} onClick={next.onClick}>{next.label} →</Btn>}
+      {prev && <Btn size="sm" to={prev.to} onClick={prev.onClick}>← {prev.label}</Btn>}
+      {next && <Btn size="sm" to={next.to} onClick={next.onClick}>{next.label} →</Btn>}
       {onward && <Btn tone="loud" to={onward.to} onClick={onward.onClick}>{onward.label} →</Btn>}
     </div>
   );
@@ -397,7 +401,7 @@ export function JumpNav({ items, label = 'On this page', style }: { items: { id:
           key={it.id}
           to={{ hash: it.id }}
           className="ix-chip"
-          style={{ ...micro(3), letterSpacing: '0.08em', textTransform: 'none', font: '400 11.5px/1 ' + MONO, border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '8px 10px' }}
+          style={{ ...micro(3), letterSpacing: '0.08em', textTransform: 'none', font: '400 13.5px/1 ' + MONO, border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '8px 10px' }}
         >
           {it.n !== undefined && <span style={{ color: ink(5) }}>{String(it.n).padStart(2, '0')} </span>}{it.label}
         </Link>
@@ -416,8 +420,8 @@ export function Door({ eyebrow, title, body, figure, to }: { eyebrow: ReactNode;
     }}>
       <span style={micro(5, 'section')}>{eyebrow}</span>
       <span style={{ font: '400 clamp(20px,2.4vw,26px)/1.1 ' + SERIF, color: INK, letterSpacing: '-0.02em', textWrap: 'balance' }}>{title} →</span>
-      <span style={{ font: '400 13px/1.55 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{body}</span>
-      {figure && <span style={{ font: '400 11px/1.6 ' + MONO, color: ink(5), marginTop: 2 }}>{figure}</span>}
+      <span style={{ font: '400 15.5px/1.55 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{body}</span>
+      {figure && <span style={{ font: '400 13px/1.6 ' + MONO, color: ink(5), marginTop: 2 }}>{figure}</span>}
     </Link>
   );
 }
@@ -453,7 +457,7 @@ export const CC = 'https://creativecommons.org/licenses/by-sa/4.0/';
  *  hand-chosen line. */
 export const Quote = ({ tone = 'context', top = 0, children }: { tone?: 'claim' | 'context' | 'auto'; top?: number; children?: ReactNode }) => (
   <blockquote style={{
-    margin: top ? top + 'px 0 0' : 0, font: '400 14px/1.55 ' + SANS, textWrap: 'pretty', paddingLeft: 12,
+    margin: top ? top + 'px 0 0' : 0, font: '400 16px/1.55 ' + SANS, textWrap: 'pretty', paddingLeft: 12,
     color: tone === 'claim' ? 'rgba(243,240,234,0.88)' : ink(3),
     borderLeft: '2px solid ' + (tone === 'claim' ? STRING_INK : 'rgba(243,240,234,0.22)')
   }}>
@@ -465,7 +469,7 @@ export const Quote = ({ tone = 'context', top = 0, children }: { tone?: 'claim' 
  *  licence requires is the word Wikipedia, the article title linked, and the
  *  licence linked — always visible, never inside a disclosure. */
 export const Credit = ({ cited, publisher, auto }: { cited?: Shot['cited'] | { title?: string; url?: string; wikipedia?: boolean } | null; publisher?: string; auto?: boolean }) => (
-  <div style={{ font: '400 10px/1.7 ' + MONO, color: ink(4), letterSpacing: '0.04em', marginTop: 7, overflowWrap: 'anywhere' }}>
+  <div style={{ font: '400 12px/1.7 ' + MONO, color: ink(4), letterSpacing: '0.04em', marginTop: 7, overflowWrap: 'anywhere' }}>
     {cited && cited.wikipedia ? (
       <>
         Wikipedia, <a href={cited.url} target="_blank" rel="noopener" style={{ color: 'rgba(243,240,234,0.55)' }}><em>{cited.title}</em></a>
@@ -501,7 +505,7 @@ export function Disclosure({ label = 'the article’s opening', children }: { la
 export const Gap = ({ title }: { title?: string | null }) => (
   <>
     <Eyebrow tier="section" dim style={{ marginBottom: 7 }}>Not on the cited page</Eyebrow>
-    <p style={{ margin: 0, font: '400 12.5px/1.55 ' + SANS, color: ink(4), textWrap: 'pretty' }}>
+    <p style={{ margin: 0, font: '400 15px/1.55 ' + SANS, color: ink(4), textWrap: 'pretty' }}>
       No sentence in {title ? <em>{title}</em> : 'the cited page'} names this entry or its year. The page is cited for
       background, not as evidence for the claim.
     </p>

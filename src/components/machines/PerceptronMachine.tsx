@@ -90,13 +90,13 @@ export default function PerceptronMachine() {
             );
           })}
         </svg>
-        <p style={{ margin: '8px 0 0', font: '400 11px/1.6 ' + MONO, color: ink(4) }}>
+        <p style={{ margin: '8px 0 0', font: '400 13px/1.6 ' + MONO, color: ink(4) }}>
           Filled: should answer yes. Open: should answer no. Shaded light: where it says yes. Ringed: where it is wrong.
         </p>
       </div>
 
       <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <p role="status" style={{ margin: 0, minHeight: '3.2em', font: '400 12.5px/1.6 ' + MONO, color: ink(2), textWrap: 'pretty' }}>{status}</p>
+        <p role="status" style={{ margin: 0, minHeight: '3.2em', font: '400 14px/1.6 ' + MONO, color: ink(2), textWrap: 'pretty' }}>{status}</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button type="button" className="ix ix-btn" data-tone="loud" onClick={run} style={button('loud', 'lg')}>Train until it settles</button>
           <Btn size="lg" onClick={pass}>One pass</Btn>
@@ -110,7 +110,7 @@ export default function PerceptronMachine() {
             <Btn size="sm" aria-pressed={adding} onClick={() => setAdding((a) => !a)}>Clicks add: {adding ? 'filled ●' : 'open ○'}</Btn>
           </div>
         </div>
-        <div style={{ font: '400 11.5px/1.7 ' + MONO, color: ink(3) }}>
+        <div style={{ font: '400 13.5px/1.7 ' + MONO, color: ink(3) }}>
           <div style={label}>The weights</div>
           {p.w[0].toFixed(2)} × across + {p.w[1].toFixed(2)} × up + {p.b.toFixed(2)} {'≥'} 0 means yes
         </div>

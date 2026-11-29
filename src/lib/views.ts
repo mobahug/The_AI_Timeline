@@ -66,7 +66,7 @@ export const VIEWS: View[] = [
     description: 'Programs from the record rebuilt from their own papers and run in the browser: ELIZA with its 1965 script, Michie’s matchbox learner MENACE, Shannon’s approximations to English and the perceptron.' },
   { id: 'leads', path: 'leads', label: 'The leads', hint: 'One question at a time, followed up the years', tab: true, sitemap: true, shell: 'route',
     title: 'The leads',
-    description: 'The lines of inquiry: how far machines got at mathematics, at games, at gaming their own tests, and how cheap the answers became — one rung at a time, on the record.' },
+    description: 'The lines of inquiry: how far machines got at mathematics, at games, at gaming their own tests and at finding software flaws, and how cheap the answers became — one rung at a time, on the record.' },
   { id: 'lead', path: 'lead/:id', parent: 'leads', sitemap: false, shell: 'route' },
   { id: 'questions', path: 'questions', parent: 'leads', sitemap: true, shell: 'route',
     title: 'Plain questions',

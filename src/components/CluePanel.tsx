@@ -17,7 +17,7 @@ const chip = (activeRow: boolean): CSSProperties => ({
   border: '1px solid ' + (activeRow ? RED_LIT : 'rgba(243,240,234,0.16)'),
   background: activeRow ? 'rgba(255,80,60,0.08)' : 'transparent',
   color: activeRow ? INK : ink(3),
-  font: '400 10.5px/1.45 ' + MONO, whiteSpace: 'normal', overflowWrap: 'anywhere', textWrap: 'pretty'
+  font: '400 12px/1.45 ' + MONO, whiteSpace: 'normal', overflowWrap: 'anywhere', textWrap: 'pretty'
 });
 
 /** One end of a clue: the role word, the card's headline, and where it is cited. */
@@ -107,11 +107,11 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
             <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ ...micro(3), color: tone }}>{current.claim}</span>
               <CardTriple event={card} size="row" as="h3" />
-              <p style={{ margin: 0, font: '400 13px/1.55 ' + SANS, color: ink(4), maxWidth: '60ch', textWrap: 'pretty' }}>{card.summary}</p>
+              <p style={{ margin: 0, font: '400 15.5px/1.55 ' + SANS, color: ink(4), maxWidth: '60ch', textWrap: 'pretty' }}>{card.summary}</p>
             </div>
           </div>
 
-          <p style={{ margin: 0, font: '400 14.5px/1.6 ' + SERIF, color: ink(2), maxWidth: '68ch', textWrap: 'pretty', borderLeft: '2px solid ' + tone, paddingLeft: 12 }}>{current.note}</p>
+          <p style={{ margin: 0, font: '400 17px/1.6 ' + SERIF, color: ink(2), maxWidth: '68ch', textWrap: 'pretty', borderLeft: '2px solid ' + tone, paddingLeft: 12 }}>{current.note}</p>
 
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             {prev && current.string && (
@@ -177,7 +177,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
           </div>
 
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
-            <p style={{ margin: 0, flex: '1 1 300px', minWidth: 0, maxWidth: '78ch', font: '400 13.5px/1.62 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{note}</p>
+            <p style={{ margin: 0, flex: '1 1 300px', minWidth: 0, maxWidth: '78ch', font: '400 16px/1.62 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{note}</p>
             <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5, ...wells(190) }}>
               <Eyebrow tier="section">The whole chain</Eyebrow>
               {chain.map((s, i) => (
@@ -215,7 +215,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
             <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
               <CardTriple event={focus} size="panel" />
               {focus.firsts && <First>{focus.firsts}</First>}
-              <div style={{ font: '400 13.5px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{focus.summary}</div>
+              <div style={{ font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{focus.summary}</div>
               <Reading event={focus} style={{ marginTop: 2 }} />
               <EvidenceStrip event={focus} media={media} compact />
               {figures.length > 0 && <Figures figures={figures} style={{ marginTop: 4 }} />}
@@ -226,7 +226,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
                     <span style={micro(5)}>On a lead</span>
                     {on.map(({ lead, index }) => (
-                      <button key={lead.id} type="button" className="ix ix-chip" onClick={() => onOpenLead && onOpenLead(lead.id, index + 1)} style={{ ...micro(3), color: 'oklch(0.82 0.13 ' + lead.hue + ')', background: 'transparent', border: '1px solid oklch(0.6 0.1 ' + lead.hue + ')', borderRadius: 2, padding: '5px 8px', cursor: 'pointer', textTransform: 'none', letterSpacing: '0.08em', font: '400 11px/1 ' + MONO }}>
+                      <button key={lead.id} type="button" className="ix ix-chip" onClick={() => onOpenLead && onOpenLead(lead.id, index + 1)} style={{ ...micro(3), color: 'oklch(0.82 0.13 ' + lead.hue + ')', background: 'transparent', border: '1px solid oklch(0.6 0.1 ' + lead.hue + ')', borderRadius: 2, padding: '5px 8px', cursor: 'pointer', textTransform: 'none', letterSpacing: '0.08em', font: '400 13px/1 ' + MONO }}>
                         {lead.title} · rung {index + 1} →
                       </button>
                     ))}

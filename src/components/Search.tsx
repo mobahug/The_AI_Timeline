@@ -114,7 +114,7 @@ export default function SearchBox({ graph, value, onChange, narrow, id = 'site-s
   const showing = open && flat.length > 0;
 
   return (
-    <div ref={boxRef} style={{ position: 'relative', ...(narrow ? { width: '100%' } : { flex: '0 0 190px', width: 190 }), ...style }}>
+    <div ref={boxRef} style={{ position: 'relative', ...(narrow ? { width: '100%' } : { flex: '0 1 200px', width: 200, minWidth: 130, margin: '0 10px' }), ...style }}>
       <input
         ref={inputRef}
         value={value}
@@ -127,7 +127,7 @@ export default function SearchBox({ graph, value, onChange, narrow, id = 'site-s
           if (e.key === 'ArrowUp') { e.preventDefault(); setCursor((c) => Math.max(0, c - 1)); }
           if (e.key === 'Enter') { e.preventDefault(); if (flat[cursor]) go(flat[cursor]); }
         }}
-        placeholder={narrow ? 'search cards, names, terms…' : 'search…  ⌘K'}
+        placeholder={narrow ? 'Search cards, names, terms…' : 'Search…  ⌘K'}
         aria-label="Search the site"
         role="combobox"
         aria-expanded={showing}
@@ -135,8 +135,8 @@ export default function SearchBox({ graph, value, onChange, narrow, id = 'site-s
         aria-autocomplete="list"
         aria-activedescendant={showing && flat[cursor] ? listId + '-' + cursor : undefined}
         style={{
-          border: 'none', borderBottom: '1px solid rgba(243,240,234,0.2)', background: 'transparent', width: '100%', boxSizing: 'border-box',
-          padding: narrow ? '10px 2px' : '5px 2px', color: INK, font: '400 ' + (narrow ? 15 : 12) + 'px/1.2 ' + MONO
+          border: '1px solid rgba(243,240,234,0.22)', borderRadius: 5, background: 'rgba(243,240,234,0.04)', width: '100%', boxSizing: 'border-box',
+          padding: narrow ? '12px 12px' : '8px 11px', color: INK, font: '400 ' + (narrow ? 16 : 14) + 'px/1.2 ' + SANS
         }}
       />
       {showing && (
@@ -171,7 +171,7 @@ export default function SearchBox({ graph, value, onChange, narrow, id = 'site-s
                       background: on ? 'rgba(243,240,234,0.07)' : 'transparent'
                     }}
                   >
-                    <span style={{ flex: '1 1 auto', minWidth: 0, font: '400 14px/1.3 ' + SERIF, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                    <span style={{ flex: '1 1 auto', minWidth: 0, font: '400 16px/1.3 ' + SERIF, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
                     <span style={{ flex: '0 1 auto', minWidth: 0, font: '400 10.5px/1.3 ' + SANS, color: ink(5), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '55%' }}>{item.sub}</span>
                   </Link>
                 );

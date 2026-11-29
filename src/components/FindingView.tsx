@@ -64,10 +64,10 @@ function FindingView({ graph, route, navigate, onOpen, media }: FindingViewProps
         <h1 style={{ margin: '10px 0 0', ...pageTitle('detail'), textWrap: 'balance', maxWidth: '20ch' }}>
           {finding.title}
         </h1>
-        <p style={{ margin: '18px 0 0', font: '400 clamp(14px,1.5vw,17px)/1.6 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '18px 0 0', font: '400 clamp(16px,1.5vw,18.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>
           {finding.blurb}
         </p>
-        <p style={{ margin: '14px 0 0', font: '400 11.5px/1.75 ' + MONO, color: ink(4), maxWidth: '70ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '14px 0 0', font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '70ch', textWrap: 'pretty' }}>
           {readingOf(row)}
         </p>
       </div>
@@ -89,7 +89,7 @@ function FindingView({ graph, route, navigate, onOpen, media }: FindingViewProps
             <Link to={{ view: 'card', id: row.lead.id }} className="ix-ref">
               <CardTriple event={row.lead} size="panel" as="h2" />
             </Link>
-            <p style={{ margin: 0, font: '400 14px/1.6 ' + SANS, color: ink(3), maxWidth: '52ch', textWrap: 'pretty' }}>{row.lead.summary}</p>
+            <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '52ch', textWrap: 'pretty' }}>{row.lead.summary}</p>
             <Reading event={row.lead} maxWidth="48ch" />
             <EvidenceStrip event={row.lead} media={media} />
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -123,10 +123,10 @@ function FindingView({ graph, route, navigate, onOpen, media }: FindingViewProps
                   paddingLeft: 12
                 }}
               >
-                <span style={{ font: '400 12px/1.5 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{whenOf(e)}</span>
+                <span style={{ font: '400 14px/1.5 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{whenOf(e)}</span>
                 <span style={{ minWidth: 0 }}>
-                  <span style={{ display: 'block', font: '400 clamp(15px,1.8vw,18px)/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{e.title}</span>
-                  <span style={{ display: 'block', marginTop: 4, font: '400 12.5px/1.55 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{e.summary}</span>
+                  <span style={{ display: 'block', font: '400 clamp(17.5px,1.8vw,20px)/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{e.title}</span>
+                  <span style={{ display: 'block', marginTop: 4, font: '400 15px/1.55 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{e.summary}</span>
                 </span>
                 <span style={{ ...micro(linked ? 4 : 5), whiteSpace: 'nowrap' }}>
                   {linked ? linked + (linked === 1 ? ' string' : ' strings') : 'no string'}
