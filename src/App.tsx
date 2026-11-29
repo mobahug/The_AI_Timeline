@@ -270,11 +270,11 @@ export default function App({ initialRoute }: AppProps) {
 
       {view !== 'landing' && view !== 'board' && (
         <footer style={{ ...shell(footKind), padding: '26px ' + GUTTER + ' 90px', borderTop: RULE, display: 'flex', gap: 34, flexWrap: 'wrap' }}>
-          <p style={{ margin: 0, font: '400 11px/1.85 ' + MONO, color: ink(4), maxWidth: '46ch', textWrap: 'pretty' }}>
+          <p style={{ margin: 0, font: '400 13px/1.65 ' + MONO, color: ink(4), maxWidth: '46ch', textWrap: 'pretty' }}>
             The board's own text is CC BY-NC-ND 4.0; the code is PolyForm Noncommercial. Quoted sentences and photographs
             remain under their sources' licences — Wikipedia text is CC BY-SA 4.0.
           </p>
-          <p style={{ margin: 0, font: '400 11px/1.85 ' + MONO, color: ink(4), maxWidth: '40ch', textWrap: 'pretty' }}>
+          <p style={{ margin: 0, font: '400 13px/1.65 ' + MONO, color: ink(4), maxWidth: '40ch', textWrap: 'pretty' }}>
             Entries after {NOW} are scenarios, not forecasts. The confidence label is the point;
             the date is a placeholder.
           </p>

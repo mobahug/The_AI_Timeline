@@ -131,7 +131,7 @@ function HorizonView({ items, graph, route, navigate, onOpen }: HorizonViewProps
       {!visible.length && <Empty noun="scenario" route={route} navigate={navigate} />}
 
       <Section id="said-in-advance" eyebrow="Said in advance">
-        <p style={{ margin: '0 0 14px', font: '400 15px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '0 0 14px', font: '400 17.5px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>
           These scenarios carry a confidence and no date to be held to. The predictions other people made about AI, each with
           the year it named, are set beside what happened on a page of their own.
         </p>
@@ -162,7 +162,7 @@ function Strand({ event, strand, graph, onOpen }: { event: Event; strand: Strand
         {strand.parents.length === 0 && (
           <div>
             <Eyebrow tier="section">No string on the wall</Eyebrow>
-            <p style={{ margin: '9px 0 0', font: '400 13px/1.62 ' + SANS, color: ink(4), maxWidth: '44ch', textWrap: 'pretty' }}>
+            <p style={{ margin: '9px 0 0', font: '400 15.5px/1.62 ' + SANS, color: ink(4), maxWidth: '44ch', textWrap: 'pretty' }}>
               {why
                 ? 'The board gives a reason on the card, but has drawn nothing connecting it to the record.'
                 : 'Asserted, with no reason written down and nothing on the wall behind it.'}
@@ -183,7 +183,7 @@ function Strand({ event, strand, graph, onOpen }: { event: Event; strand: Strand
             </div>
 
             {p.noted && (
-              <p style={{ margin: '9px 0 0', font: '400 13px/1.62 ' + SANS, color: ink(3), maxWidth: '48ch', textWrap: 'pretty' }}>
+              <p style={{ margin: '9px 0 0', font: '400 15.5px/1.62 ' + SANS, color: ink(3), maxWidth: '48ch', textWrap: 'pretty' }}>
                 {noteOf(p.event.id, event.id)}
               </p>
             )}

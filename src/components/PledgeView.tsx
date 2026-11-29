@@ -57,7 +57,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
       <div style={{ marginTop: 28, display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap' }}>
         <Eyebrow as="span" tier="section" dim>Verdict</Eyebrow>
         <PledgeMark verdict={p.verdict} size="lg" />
-        <span style={{ font: '400 14px/1.5 ' + SANS, color: ink(3), flex: '1 1 240px', textWrap: 'pretty' }}>
+        <span style={{ font: '400 16px/1.5 ' + SANS, color: ink(3), flex: '1 1 240px', textWrap: 'pretty' }}>
           {PLEDGED[p.verdict].means}{p.settled ? ' Settled on the record on ' + dayText(p.settled) + '.' : ''}
         </span>
       </div>
@@ -69,13 +69,13 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
         <div style={{ ...micro(5), letterSpacing: '0.12em', marginTop: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
           <span>{p.who} · {dayText(p.said)}</span>
           {where && (
-            <a href={where.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ font: '400 14px/1.35 ' + SERIF, letterSpacing: 0, textTransform: 'none', color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>
+            <a href={where.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ font: '400 16px/1.35 ' + SERIF, letterSpacing: 0, textTransform: 'none', color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>
               {where.publisher}, {where.title} ↗
             </a>
           )}
         </div>
         {p.by && (
-          <p style={{ margin: '18px 0 0', font: '400 12px/1.6 ' + MONO, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>
+          <p style={{ margin: '18px 0 0', font: '400 14px/1.6 ' + MONO, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>
             It named a date, {p.by}{p.byWords ? <>, in the words “{p.byWords}”</> : null}.
           </p>
         )}
@@ -98,7 +98,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
       <Section id="verdict" eyebrow="The verdict">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '62ch' }}>
           {p.reading.map((para, i) => (
-            <p key={i} style={{ margin: 0, font: '400 clamp(16px,1.6vw,18px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{para}</p>
+            <p key={i} style={{ margin: 0, font: '400 clamp(18.5px,1.6vw,20px)/1.6 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{para}</p>
           ))}
         </div>
       </Section>
@@ -115,7 +115,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
                   <span style={micro(5)}>{catLabel(e.category)}</span>
                   {e.confidence && <span style={badge()}>Scenario · {e.confidence}</span>}
                 </div>
-                <p style={{ margin: 0, font: '400 15px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
+                <p style={{ margin: 0, font: '400 17.5px/1.5 ' + SERIF, color: ink(2), fontStyle: 'italic' }}>{r.note}</p>
               </li>
             );
           })}
@@ -123,7 +123,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
       </Section>
 
       <Section id="open" eyebrow="Not settled">
-        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 15px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{p.open}</p>
+        <p style={{ margin: 0, borderTop: DASHED_RULE, paddingTop: 14, font: '400 17.5px/1.6 ' + SERIF, color: ink(2), maxWidth: '60ch', textWrap: 'pretty' }}>{p.open}</p>
       </Section>
 
       <Section id="sources" eyebrow="The sources" title="Read them yourself" count={p.sources.length + (p.sources.length === 1 ? ' source' : ' sources')}>
@@ -134,7 +134,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
                 <span style={{ ...micro(3), border: '1px solid rgba(243,240,234,0.22)', borderRadius: 2, padding: '3px 7px' }}>{s.id === p.source ? 'Where it was promised' : kindLabel(s.kind)}</span>
                 <span style={{ ...micro(5), letterSpacing: '0.12em' }}>{s.publisher} · {dayText(s.date)}</span>
               </div>
-              <a href={s.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ display: 'inline-block', marginTop: 8, font: '400 15px/1.35 ' + SERIF, color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>{s.title} ↗</a>
+              <a href={s.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ display: 'inline-block', marginTop: 8, font: '400 17.5px/1.35 ' + SERIF, color: ink(2), textDecoration: 'none', overflowWrap: 'anywhere' }}>{s.title} ↗</a>
             </li>
           ))}
         </ul>
@@ -146,7 +146,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
             {leads.map((l) => (
               <div key={l.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderLeft: '2px solid oklch(0.8 0.12 ' + l.hue + ')', paddingLeft: 14 }}>
                 <span style={{ font: '400 clamp(19px,2.2vw,24px)/1.1 ' + SERIF, color: INK, letterSpacing: '-0.02em' }}>{l.title}</span>
-                <span style={{ font: '400 14.5px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
+                <span style={{ font: '400 17px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic', maxWidth: '58ch' }}>{l.question}</span>
                 <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <Btn size="sm" tone="loud" to={{ view: 'lead', id: l.id }}>Read the lead →</Btn>
                 </div>
@@ -162,7 +162,7 @@ function PledgeView({ graph, route }: { graph: Graph; route: Route }) {
 
       <Section>{nav}</Section>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
         Every quotation on this page is verbatim and was matched, character for character, against the page or document it
         links to on {dayText(p.checked)}. A verdict is about the words quoted, not about the people who gave them.
       </div>

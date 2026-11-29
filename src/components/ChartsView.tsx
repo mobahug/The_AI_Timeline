@@ -84,7 +84,7 @@ function PaceChart({ p, eras }: { p: Pace; eras: EraGrid['eras'] }) {
               );
             })}
           </div>
-          <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, height: 14, font: '400 10px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
+          <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, height: 14, font: '400 12px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
             {labels.map((y) => <span key={y} style={{ position: 'absolute', left: pct(y) + '%' }}>{y}</span>)}
             <span style={{ position: 'absolute', right: 0 }}>{NOW}</span>
           </div>
@@ -125,13 +125,13 @@ function EraHeat({ g }: { g: EraGrid }) {
             <span />
             {g.eras.map((era) => (
               <div key={era.year} style={{ padding: '0 2px 8px', minWidth: 0 }}>
-                <div style={{ font: '400 10px/1.3 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{era.year}</div>
+                <div style={{ font: '400 12px/1.3 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{era.year}</div>
                 <div className="chart-wide" style={{ marginTop: 3, font: '400 12px/1.25 ' + SERIF, color: ink(3), textWrap: 'balance' }}>{era.title}</div>
               </div>
             ))}
             {g.threads.map((t, ti) => (
               <React.Fragment key={t.id}>
-                <div style={{ display: 'flex', alignItems: 'center', font: '400 12px/1.25 ' + SANS, color: ink(3), paddingRight: 8, minHeight: 44 }}>{t.label}</div>
+                <div style={{ display: 'flex', alignItems: 'center', font: '400 15px/1.25 ' + SANS, color: ink(3), paddingRight: 8, minHeight: 44 }}>{t.label}</div>
                 {g.eras.map((era, ei) => {
                   const i = ti * E + ei;
                   const n = g.cells[ti][ei];
@@ -142,7 +142,7 @@ function EraHeat({ g }: { g: EraGrid }) {
                       minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 2,
                       background: s < 0 ? 'transparent' : RAMP[s],
                       boxShadow: lit ? 'inset 0 0 0 2px ' + INK : s < 0 ? 'inset 0 0 0 1px ' + CHART.grid : 'none',
-                      font: '400 13px/1 ' + MONO, fontVariantNumeric: 'tabular-nums',
+                      font: '400 14.5px/1 ' + MONO, fontVariantNumeric: 'tabular-nums',
                       color: s < 0 ? ink(5) : s >= RAMP_INK ? '#0a0a0b' : INK
                     }}>{n || '·'}</div>
                   );
@@ -152,7 +152,7 @@ function EraHeat({ g }: { g: EraGrid }) {
           </div>
         )}
       </Plot>
-      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 12, font: '400 11px/1 ' + MONO, color: ink(4) }}>
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 12, font: '400 13px/1 ' + MONO, color: ink(4) }}>
         <span>Fewer</span>
         {RAMP.map((c) => <span key={c} style={{ width: 22, height: 10, background: c, borderRadius: 1 }} />)}
         <span>More cards</span>
@@ -192,7 +192,7 @@ function PairChart({ rows, colors, names }: { rows: PairRow[]; colors: [string, 
                 const lit = walk.active === i;
                 const bar = (v: number, c: string, peak: boolean) => (
                   <div style={{ position: 'relative', width: 'min(40%, 14px)', height: (v / top) * 100 + '%', minHeight: v ? 2 : 0, background: lit ? CHART.lit : c, borderRadius: '2px 2px 0 0' }}>
-                    {peak && v > 0 && <span aria-hidden="true" style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 4, font: '400 11px/1 ' + MONO, color: ink(2) }}>{v}</span>}
+                    {peak && v > 0 && <span aria-hidden="true" style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 4, font: '400 13px/1 ' + MONO, color: ink(2) }}>{v}</span>}
                   </div>
                 );
                 return (
@@ -203,7 +203,7 @@ function PairChart({ rows, colors, names }: { rows: PairRow[]; colors: [string, 
                 );
               })}
             </div>
-            <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, display: 'flex', font: '400 10px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
+            <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, display: 'flex', font: '400 12px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>
               {rows.map((r, i) => (
                 <span key={r.year} className={i % 2 && i !== rows.length - 1 ? 'tick-minor' : undefined} style={{ flex: '1 1 0', minWidth: 0, textAlign: 'center' }}>
                   {i === 0 || i === rows.length - 1 ? r.year : '’' + String(r.year).slice(2)}
@@ -247,13 +247,13 @@ function SpanChart({ s }: { s: Spans }) {
               return (
                 <div key={b.label} {...markProps(i, walk)} style={{ flex: '1 1 0', minWidth: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: lit ? 'rgba(243,240,234,0.06)' : 'transparent' }}>
                   <div style={{ position: 'relative', width: 'min(56%, 24px)', height: (b.edges.length / top) * 100 + '%', minHeight: b.edges.length ? 2 : 0, background: lit ? CHART.lit : i === medianBin ? CHART.emphasis : CHART.mark, borderRadius: '2px 2px 0 0' }}>
-                    <span aria-hidden="true" style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 5, font: '400 11px/1 ' + MONO, color: ink(2), fontVariantNumeric: 'tabular-nums' }}>{b.edges.length}</span>
+                    <span aria-hidden="true" style={{ position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 5, font: '400 13px/1 ' + MONO, color: ink(2), fontVariantNumeric: 'tabular-nums' }}>{b.edges.length}</span>
                   </div>
                 </div>
               );
             })}
           </div>
-          <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, display: 'flex', font: '400 10px/1.2 ' + MONO, color: ink(5) }}>
+          <div aria-hidden="true" style={{ position: 'absolute', left: GUT, right: 0, top: H + 9, display: 'flex', font: '400 12px/1.2 ' + MONO, color: ink(5) }}>
             {s.bins.map((b) => <span key={b.label} style={{ flex: '1 1 0', minWidth: 0, textAlign: 'center' }}>{b.label}</span>)}
           </div>
         </div>
@@ -278,9 +278,9 @@ function NameBars({ title, rows, hue, kind }: { title: string; rows: NameCount[]
         {rows.map((r) => (
           <li key={r.entity.id} style={{ borderTop: ROW_RULE }}>
             <Link to={{ view: kind, id: r.entity.id }} className="ix-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,9fr) minmax(0,10fr) 28px', gap: 10, alignItems: 'center', padding: '8px 4px' }}>
-              <span style={{ font: '400 15px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.entity.label}</span>
+              <span style={{ font: '400 17.5px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.entity.label}</span>
               <span aria-hidden="true" style={{ display: 'block', height: 10, width: (r.cards / max) * 100 + '%', minWidth: 2, background: markOf(hue), borderRadius: '0 2px 2px 0' }} />
-              <span style={{ font: '400 12px/1 ' + MONO, color: ink(2), textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{r.cards}</span>
+              <span style={{ font: '400 14px/1 ' + MONO, color: ink(2), textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{r.cards}</span>
             </Link>
           </li>
         ))}
@@ -347,7 +347,7 @@ function ChartsView({ graph }: ChartsViewProps) {
             <dt style={{ ...micro(5), lineHeight: 1.5 }}>{label}</dt>
             <dd style={{ margin: '6px 0 0' }}>
               <span style={{ display: 'block', font: '400 clamp(36px,4.4vw,52px)/1 ' + SERIF, color: INK, letterSpacing: '-0.03em' }}>{n}</span>
-              <span style={{ display: 'block', marginTop: 6, font: '400 11.5px/1.5 ' + MONO, color: ink(4) }}>{sub}</span>
+              <span style={{ display: 'block', marginTop: 6, font: '400 13.5px/1.5 ' + MONO, color: ink(4) }}>{sub}</span>
             </dd>
           </div>
         ))}
@@ -423,7 +423,7 @@ function ChartsView({ graph }: ChartsViewProps) {
       </ChartSection>
 
       <div style={{ borderTop: RULE, marginTop: 56, paddingTop: 24, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-        <span style={{ font: '400 11.5px/1.8 ' + MONO, color: ink(4), maxWidth: '60ch', marginRight: 'auto' }}>
+        <span style={{ font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '60ch', marginRight: 'auto' }}>
           Every count above is made from the board’s own files when the site is built; when a card is added, the charts move.
         </span>
         <Btn to={{ view: 'archive' }}>Every card, in order</Btn>
@@ -438,11 +438,11 @@ function LongString({ edge, from, to, gap }: { edge: Edge; from: Event; to: Even
   return (
     <li style={{ borderTop: ROW_RULE }}>
       <Link to={{ view: 'board', clue: { from: edge.from, to: edge.to }, category: 'all', query: '' }} className="ix-row" style={{ display: 'flex', gap: '6px 16px', flexWrap: 'wrap', alignItems: 'baseline', padding: '10px 4px' }}>
-        <span style={{ flex: '0 0 72px', font: '400 12px/1.5 ' + MONO, color: ink(2), fontVariantNumeric: 'tabular-nums' }}>{gap} years</span>
-        <span style={{ flex: '1 1 300px', minWidth: 0, font: '400 15px/1.4 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>
-          <span style={{ font: '400 11px/1 ' + MONO, color: ink(4) }}>{from.year}</span> {from.title}{' '}
-          <span style={{ font: '400 10px/1 ' + MONO, letterSpacing: '0.12em', textTransform: 'uppercase', color: STRING_INK }}>{edge.claim} →</span>{' '}
-          <span style={{ font: '400 11px/1 ' + MONO, color: ink(4) }}>{to.year}</span> {to.title}
+        <span style={{ flex: '0 0 72px', font: '400 14px/1.5 ' + MONO, color: ink(2), fontVariantNumeric: 'tabular-nums' }}>{gap} years</span>
+        <span style={{ flex: '1 1 300px', minWidth: 0, font: '400 17.5px/1.4 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>
+          <span style={{ font: '400 13px/1 ' + MONO, color: ink(4) }}>{from.year}</span> {from.title}{' '}
+          <span style={{ font: '400 12px/1 ' + MONO, letterSpacing: '0.12em', textTransform: 'uppercase', color: STRING_INK }}>{edge.claim} →</span>{' '}
+          <span style={{ font: '400 13px/1 ' + MONO, color: ink(4) }}>{to.year}</span> {to.title}
         </span>
       </Link>
     </li>

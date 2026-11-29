@@ -55,7 +55,7 @@ function LineView({ graph }: LineViewProps) {
         <h1 style={{ margin: 0, ...pageTitle('index'), textWrap: 'balance', maxWidth: '18ch' }}>
           How a machine that could not add became something governments argue about.
         </h1>
-        <p style={{ margin: '20px 0 0', font: '400 clamp(14px,1.5vw,17px)/1.6 ' + SANS, color: ink(3), maxWidth: '54ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '20px 0 0', font: '400 clamp(16px,1.5vw,18.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '54ch', textWrap: 'pretty' }}>
           Here is the order it happened in, and where the trail goes cold. Every string below is a
           claim someone wrote on the board that one event made another possible — read it as the
           argument, not as decoration.
@@ -69,7 +69,7 @@ function LineView({ graph }: LineViewProps) {
           </div>
         )}
 
-        <div style={{ marginTop: 26, ...micro(5), letterSpacing: '0.12em', textTransform: 'none', font: '400 11.5px/1.7 ' + MONO }}>
+        <div style={{ marginTop: 26, ...micro(5), letterSpacing: '0.12em', textTransform: 'none', font: '400 13.5px/1.7 ' + MONO }}>
           {argued} of the {line.rows.length} findings carry an argument inside themselves ·
           {' '}{jointed} of the {line.joints.length} boundaries have a string crossing them ·
           {' '}the rest are said plainly rather than dressed up
@@ -103,10 +103,10 @@ function LineView({ graph }: LineViewProps) {
                     <h2 style={{ margin: 0, font: '400 clamp(21px,2.8vw,34px)/1.08 ' + SERIF, letterSpacing: '-0.025em', textWrap: 'balance', color: INK }}>
                       {f.title}
                     </h2>
-                    <p style={{ margin: 0, font: '400 clamp(13px,1.3vw,14.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '58ch', textWrap: 'pretty' }}>
+                    <p style={{ margin: 0, font: '400 clamp(15.5px,1.3vw,16.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '58ch', textWrap: 'pretty' }}>
                       {f.blurb}
                     </p>
-                    <p style={{ margin: '2px 0 0', font: '400 11.5px/1.7 ' + MONO, color: ink(4), maxWidth: '66ch', textWrap: 'pretty' }}>
+                    <p style={{ margin: '2px 0 0', font: '400 13.5px/1.7 ' + MONO, color: ink(4), maxWidth: '66ch', textWrap: 'pretty' }}>
                       {readingOf(row)}
                     </p>
                   </div>
@@ -117,7 +117,7 @@ function LineView({ graph }: LineViewProps) {
                         <Eyebrow tier="section" dim>The lead card</Eyebrow>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, flexWrap: 'wrap' }}>
                           <span style={{ width: 7, height: 7, borderRadius: '50%', background: accent(row.lead.category, 0), display: 'inline-block' }} />
-                          <span style={{ font: '400 15px/1.2 ' + SERIF, color: INK }}>{row.lead.title}</span>
+                          <span style={{ font: '400 17.5px/1.2 ' + SERIF, color: INK }}>{row.lead.title}</span>
                         </div>
                         <div style={micro(5)}>{row.lead.year} · {catLabel(row.lead.category)}</div>
                       </>
@@ -163,7 +163,7 @@ function LineView({ graph }: LineViewProps) {
 
       <OpenFile graph={graph} />
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         Everything after {NOW} is a scenario rather than a record. Where a boundary carries no
         string, the board has not argued that one stretch produced the next — only that one
         followed the other.

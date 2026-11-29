@@ -38,8 +38,8 @@ export default function ShannonMachine() {
           <li key={o.unit + o.n} style={{ borderTop: i === 6 ? '1px dashed rgba(243,240,234,0.28)' : i ? '1px solid rgba(243,240,234,0.08)' : 'none', padding: '12px 0', marginTop: i === 6 ? 10 : 0 }}>
             {i === 6 && <div style={{ ...label, margin: '2px 0 12px' }}>The next stage, which Shannon left undone</div>}
             <div style={{ display: 'flex', gap: 10, alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 6 }}>
-              <span style={{ font: '400 12px/1 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{i + 1}.</span>
-              <span style={{ font: '400 12px/1.4 ' + MONO, color: ink(3), flex: '1 1 220px' }}>{SAYS[o.unit + o.n]}</span>
+              <span style={{ font: '400 14px/1 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{i + 1}.</span>
+              <span style={{ font: '400 14px/1.4 ' + MONO, color: ink(3), flex: '1 1 220px' }}>{SAYS[o.unit + o.n]}</span>
               <button type="button" className="ix ix-btn" onClick={() => again(i)} aria-label={'Draw line ' + (i + 1) + ' again'} style={{ ...button('dim', 'sm') }}>Again</button>
             </div>
             <p style={{ ...printout, margin: 0, overflowWrap: 'anywhere' }}>{lines[i]}</p>

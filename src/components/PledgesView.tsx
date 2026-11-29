@@ -24,8 +24,8 @@ function PledgesView() {
       <dl style={{ margin: '34px 0 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))', gap: '14px clamp(16px,3vw,32px)' }}>
         {counts.map(([v, n]) => (
           <div key={v} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <dt style={{ display: 'flex', gap: 10, alignItems: 'center' }}><PledgeMark verdict={v} /><span style={{ font: '400 13px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{n}</span></dt>
-            <dd style={{ margin: 0, font: '400 13.5px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{PLEDGED[v].means}</dd>
+            <dt style={{ display: 'flex', gap: 10, alignItems: 'center' }}><PledgeMark verdict={v} /><span style={{ font: '400 14.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{n}</span></dt>
+            <dd style={{ margin: 0, font: '400 16px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{PLEDGED[v].means}</dd>
           </div>
         ))}
       </dl>
@@ -43,7 +43,7 @@ function PledgesView() {
                 <h2 style={{ margin: 0, font: '400 clamp(22px,3vw,32px)/1.1 ' + SERIF, letterSpacing: '-0.025em', textWrap: 'balance', color: INK }}>{p.title}</h2>
               </Link>
               {full && <Quote tone="claim">{full.words}</Quote>}
-              <p style={{ margin: 0, font: '400 clamp(14.5px,1.5vw,16px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{p.short}</p>
+              <p style={{ margin: 0, font: '400 clamp(16.5px,1.5vw,17.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{p.short}</p>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
                 <Btn size="sm" tone="loud" to={{ view: 'promise', id: p.id }}>Read the record →</Btn>
                 <Eyebrow as="span" dim style={{ ...micro(5) }}>{full ? full.evidence.length + ' quoted on what happened · ' : ''}{p.record.length} {p.record.length === 1 ? 'card' : 'cards'}</Eyebrow>
@@ -57,7 +57,7 @@ function PledgesView() {
         <Btn to={{ view: 'predictions' }}>What people predicted: Said in advance →</Btn>
       </div>
 
-      <div style={{ marginTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ marginTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         Every quotation here is verbatim, matched character for character against the page or document it links to on
         the day each entry gives. A promise's words are the promiser's own; what happened is quoted from the promiser
         where it says so, and from others where it does not.

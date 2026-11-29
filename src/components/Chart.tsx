@@ -42,10 +42,10 @@ export function ChartSection({ id, n, eyebrow, title, finding, how, table, after
       <h2 id={id + '-h'} className="anchored" style={{ margin: 0, font: '400 clamp(26px,3.4vw,40px)/1.05 ' + SERIF, letterSpacing: '-0.025em', color: INK, textWrap: 'balance', maxWidth: '24ch' }}>
         <Anchor id={id} label={typeof title === 'string' ? title : undefined}>{title}</Anchor>
       </h2>
-      <p style={{ margin: '14px 0 0', font: '400 clamp(17px,1.8vw,21px)/1.42 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty' }}>{finding}</p>
+      <p style={{ margin: '14px 0 0', font: '400 clamp(19.5px,1.8vw,23px)/1.42 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty' }}>{finding}</p>
       <figure style={{ margin: '26px 0 0' }}>
         {children}
-        {how && <figcaption style={{ marginTop: 14, font: '400 11.5px/1.75 ' + MONO, color: ink(4), maxWidth: '78ch', textWrap: 'pretty' }}>{how}</figcaption>}
+        {how && <figcaption style={{ marginTop: 14, font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '78ch', textWrap: 'pretty' }}>{how}</figcaption>}
       </figure>
       {after}
       {table && <Numbers>{table}</Numbers>}
@@ -73,7 +73,7 @@ export function Table({ head, rows, numeric = [], caption }: { head: ReactNode[]
     fontVariantNumeric: 'tabular-nums', borderBottom: '1px solid rgba(243,240,234,0.08)'
   });
   return (
-    <table style={{ borderCollapse: 'collapse', font: '400 12.5px/1.5 ' + MONO, color: ink(3), minWidth: 'min(100%, 420px)' }}>
+    <table style={{ borderCollapse: 'collapse', font: '400 14px/1.5 ' + MONO, color: ink(3), minWidth: 'min(100%, 420px)' }}>
       {caption && <caption className="sr-only">{caption}</caption>}
       <thead>
         <tr>{head.map((h, i) => <th key={i} scope="col" style={{ ...cell(i), ...micro(5), fontWeight: 400 }}>{h}</th>)}</tr>
@@ -189,8 +189,8 @@ export function Plot({ label, count, describe, open, style, children }: PlotProp
           padding: '9px 11px', boxShadow: '0 10px 24px rgba(0,0,0,0.5)'
         }}>
           <div style={{ font: '400 22px/1 ' + SERIF, color: INK, letterSpacing: '-0.02em' }}>{tip.value}</div>
-          <div style={{ marginTop: 5, font: '400 11px/1.45 ' + MONO, color: ink(3) }}>{tip.label}</div>
-          {tip.detail && <div style={{ marginTop: 6, font: '400 12px/1.45 ' + SANS, color: ink(4) }}>{tip.detail}</div>}
+          <div style={{ marginTop: 5, font: '400 13px/1.45 ' + MONO, color: ink(3) }}>{tip.label}</div>
+          {tip.detail && <div style={{ marginTop: 6, font: '400 15px/1.45 ' + SANS, color: ink(4) }}>{tip.detail}</div>}
         </div>
       )}
       <span className="sr-only" aria-live="polite" aria-atomic="true">{tip ? tip.text : ''}</span>
@@ -229,7 +229,7 @@ export function Grid({ ticks, top, height, gutter }: { ticks: number[]; top: num
     <div aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top, height, pointerEvents: 'none' }}>
       {ticks.map((t) => (
         <div key={t} style={{ position: 'absolute', left: gutter, right: 0, bottom: (t / max) * 100 + '%', borderTop: '1px solid ' + (t === 0 ? CHART.axis : CHART.grid) }}>
-          <span style={{ position: 'absolute', right: '100%', marginRight: 8, top: -7, font: '400 10px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>{t}</span>
+          <span style={{ position: 'absolute', right: '100%', marginRight: 8, top: -7, font: '400 12px/1 ' + MONO, color: ink(5), fontVariantNumeric: 'tabular-nums' }}>{t}</span>
         </div>
       ))}
     </div>
@@ -241,7 +241,7 @@ export function Legend({ items, style }: { items: { label: ReactNode; color: str
   return (
     <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'flex', gap: '8px 18px', flexWrap: 'wrap', ...style }}>
       {items.map((it, i) => (
-        <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 7, font: '400 11.5px/1.4 ' + MONO, color: ink(3) }}>
+        <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 7, font: '400 13.5px/1.4 ' + MONO, color: ink(3) }}>
           <span aria-hidden="true" style={it.shape === 'dot' || it.shape === 'ring'
             ? { width: 10, height: 10, borderRadius: '50%', background: it.shape === 'ring' ? 'transparent' : it.color, border: it.shape === 'ring' ? '1.5px dashed ' + it.color : 'none', flex: 'none' }
             : { width: 12, height: 10, borderRadius: '2px 2px 0 0', background: it.color, flex: 'none' }} />

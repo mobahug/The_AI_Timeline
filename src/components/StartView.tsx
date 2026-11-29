@@ -47,9 +47,9 @@ function PaperCard({ e, media }: { e: Event; media: Media }) {
         border: '1px solid rgba(0,0,0,0.35)', boxShadow: '0 2px 4px rgba(0,0,0,0.6)'
       }} />
       <span style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <span style={{ font: '500 10px/1 ' + MONO, letterSpacing: '0.14em', color: paperInk(0.72), fontVariantNumeric: 'tabular-nums' }}>{e.year}</span>
-        <span style={{ font: '400 18px/1.12 ' + SERIF, color: '#17161a' }}>{e.title}</span>
-        <span style={{ marginTop: 2, font: '400 9px/1 ' + MONO, letterSpacing: '0.18em', textTransform: 'uppercase', color: e.future ? 'oklch(0.45 0.16 25)' : paperInk(0.65) }}>
+        <span style={{ font: '500 12px/1 ' + MONO, letterSpacing: '0.14em', color: paperInk(0.72), fontVariantNumeric: 'tabular-nums' }}>{e.year}</span>
+        <span style={{ font: '400 20.5px/1.12 ' + SERIF, color: '#17161a' }}>{e.title}</span>
+        <span style={{ marginTop: 2, font: '400 11px/1 ' + MONO, letterSpacing: '0.18em', textTransform: 'uppercase', color: e.future ? 'oklch(0.45 0.16 25)' : paperInk(0.65) }}>
           {e.future ? 'Scenario · ' + (e.confidence || 'Uncertain') : catLabel(e.category)}
         </span>
       </span>
@@ -64,10 +64,10 @@ function Annotated({ n, piece, title, children }: { n: number; piece: ReactNode;
     <div style={{ display: 'flex', gap: '14px clamp(20px,4vw,48px)', flexWrap: 'wrap', alignItems: 'center', padding: '14px 0' }}>
       <div style={{ flex: '0 1 300px', minWidth: 0, alignSelf: 'stretch', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{piece}</div>
       <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-        <span aria-hidden="true" style={{ flex: 'none', width: 28, height: 28, borderRadius: '50%', border: '1px solid ' + STRING_INK, color: STRING_INK, display: 'flex', alignItems: 'center', justifyContent: 'center', font: '400 12px/1 ' + MONO }}>{n}</span>
+        <span aria-hidden="true" style={{ flex: 'none', width: 28, height: 28, borderRadius: '50%', border: '1px solid ' + STRING_INK, color: STRING_INK, display: 'flex', alignItems: 'center', justifyContent: 'center', font: '400 14px/1 ' + MONO }}>{n}</span>
         <div style={{ minWidth: 0 }}>
           <h3 style={{ margin: '3px 0 6px', font: '400 21px/1.15 ' + SERIF, color: INK, letterSpacing: '-0.015em' }}>{title}</h3>
-          <div style={{ font: '400 14px/1.65 ' + SANS, color: ink(3), textWrap: 'pretty', maxWidth: '54ch' }}>{children}</div>
+          <div style={{ font: '400 16px/1.65 ' + SANS, color: ink(3), textWrap: 'pretty', maxWidth: '54ch' }}>{children}</div>
         </div>
       </div>
     </div>
@@ -97,8 +97,8 @@ function Vocabulary({ graph }: { graph: Graph }) {
     <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '0 clamp(18px,3vw,36px)' }}>
       {words.map(([w, d]) => (
         <div key={w} style={{ borderTop: ROW_RULE, padding: '12px 0' }}>
-          <dt style={{ font: '400 17px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>{w}</dt>
-          <dd style={{ margin: '5px 0 0', font: '400 13.5px/1.6 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{d}</dd>
+          <dt style={{ font: '400 19.5px/1.2 ' + SERIF, color: INK, letterSpacing: '-0.01em' }}>{w}</dt>
+          <dd style={{ margin: '5px 0 0', font: '400 16px/1.6 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{d}</dd>
         </div>
       ))}
     </dl>
@@ -180,20 +180,20 @@ function StartView({ graph, media }: StartViewProps) {
             <li key={c.id} style={{ borderTop: ROW_RULE, padding: '11px 0', display: 'flex', gap: 12, alignItems: 'baseline' }}>
               <span aria-hidden="true" style={{ flex: 'none', width: 9, height: 9, borderRadius: '50%', background: accent(c.id, 0), transform: 'translateY(-1px)' }} />
               <span style={{ minWidth: 0 }}>
-                <Link to={{ view: 'archive', category: c.id, query: '' }} className="ix-ref" style={{ font: '400 10px/1 ' + MONO, letterSpacing: '0.16em', textTransform: 'uppercase', color: accent(c.id, 0) }}>{c.label}</Link>
-                <span style={{ display: 'block', marginTop: 5, font: '400 13.5px/1.55 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{c.blurb}</span>
+                <Link to={{ view: 'archive', category: c.id, query: '' }} className="ix-ref" style={{ font: '400 12px/1 ' + MONO, letterSpacing: '0.16em', textTransform: 'uppercase', color: accent(c.id, 0) }}>{c.label}</Link>
+                <span style={{ display: 'block', marginTop: 5, font: '400 16px/1.55 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{c.blurb}</span>
               </span>
             </li>
           ))}
         </ul>
-        <p style={{ margin: '18px 0 0', font: '400 13.5px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '18px 0 0', font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>
           At the top of every page, <strong style={{ color: INK, fontWeight: 400 }}>Brief</strong> shows the outline (the landmark cards, one
           quote each) and <strong style={{ color: INK, fontWeight: 400 }}>Full</strong> shows everything: every card, string, figure and source.
         </p>
       </Section>
 
       <Section id="ideas" eyebrow="The ideas" title="AI in plain words" count={IDEAS.length + ' ideas, each building on the last'}>
-        <p style={{ margin: '0 0 8px', font: '400 13.5px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '0 0 8px', font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>
           The story turns on a few ideas. Here they are without the jargon, each with the cards where it enters the record and a
           link to the glossary, which defines it in the board’s own words.
         </p>
@@ -208,12 +208,12 @@ function StartView({ graph, media }: StartViewProps) {
                   <h3 style={{ margin: 0, font: '400 clamp(21px,2.4vw,27px)/1.1 ' + SERIF, color: INK, letterSpacing: '-0.02em' }}>
                     {term ? <Link to={{ view: 'term', id: term.id }} className="ix-ref">{term.term}</Link> : idea.term}
                   </h3>
-                  <p style={{ margin: 0, font: '400 15px/1.65 ' + SANS, color: ink(2), maxWidth: '64ch', textWrap: 'pretty' }}>{idea.plain}</p>
+                  <p style={{ margin: 0, font: '400 17px/1.65 ' + SANS, color: ink(2), maxWidth: '64ch', textWrap: 'pretty' }}>{idea.plain}</p>
                   {cards.length > 0 && (
                     <div style={{ display: 'flex', gap: '6px 8px', flexWrap: 'wrap', alignItems: 'baseline' }}>
                       <span style={micro(5)}>On the board</span>
                       {cards.map((e) => (
-                        <Link key={e.id} to={{ view: 'card', id: e.id }} className="ix-chip" style={{ font: '400 12px/1.2 ' + MONO, color: ink(2), border: '1px solid rgba(243,240,234,0.16)', borderLeft: '2px solid ' + accent(e.category, 0), borderRadius: 2, padding: '5px 8px' }}>
+                        <Link key={e.id} to={{ view: 'card', id: e.id }} className="ix-chip" style={{ font: '400 14px/1.2 ' + MONO, color: ink(2), border: '1px solid rgba(243,240,234,0.16)', borderLeft: '2px solid ' + accent(e.category, 0), borderRadius: 2, padding: '5px 8px' }}>
                           <span style={{ color: ink(4) }}>{e.year}</span> {e.title}
                         </Link>
                       ))}
@@ -244,7 +244,7 @@ function StartView({ graph, media }: StartViewProps) {
           <Door eyebrow="Twenty minutes" title="Read the line" to={{ view: 'line' }}
             body={'The whole story in ' + line.rows.length + ' findings, oldest first: how a machine that could not add became something governments argue about.'} />
           <Door eyebrow="Half an hour" title="Follow a lead" to={{ view: 'leads' }}
-            body={LEADS.length + ' questions followed up the years, ' + rungs + ' rungs in all: mathematics, games, gaming the test, the price of an answer, the confidant.'} />
+            body={LEADS.length + ' questions followed up the years, ' + rungs + ' rungs in all: mathematics, games, gaming the test, the price of an answer, the confidant, finding the hole.'} />
           <Door eyebrow="For the numbers" title="Look at the charts" to={{ view: 'charts' }}
             body="How fast it moved, what each era was about, harm and the response, how long a cause takes: the record, counted." />
           <Door eyebrow="As long as you like" title="Open the board" to={{ view: 'board' }}
@@ -265,7 +265,7 @@ function StartView({ graph, media }: StartViewProps) {
           ] as [string, string][]).map(([t, d]) => (
             <div key={t} style={{ borderTop: ROW_RULE, paddingTop: 12 }}>
               <Eyebrow tier="section" style={{ marginBottom: 8 }}>{t}</Eyebrow>
-              <p style={{ margin: 0, font: '400 13.5px/1.6 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{d}</p>
+              <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{d}</p>
             </div>
           ))}
         </div>

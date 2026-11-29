@@ -20,8 +20,8 @@ const Row = ({ entity, cards, sub }: { entity: Entity; cards: Event[]; sub?: Rea
     className="ix-row"
     style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', alignItems: 'baseline', padding: '11px 4px', borderBottom: ROW_RULE }}
   >
-    <span style={{ flex: '0 1 220px', minWidth: 0, font: '400 16px/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em' }}>{entity.label}</span>
-    <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 12.5px/1.5 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{sub}</span>
+    <span style={{ flex: '0 1 220px', minWidth: 0, font: '400 18.5px/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em' }}>{entity.label}</span>
+    <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{sub}</span>
     <span style={{ flex: '0 0 auto', marginLeft: 'auto', ...micro(cards.length ? 4 : 5), whiteSpace: 'nowrap' }}>
       {cards.length ? cards.length + (cards.length === 1 ? ' card' : ' cards') : 'no card yet'}
     </span>
@@ -71,7 +71,7 @@ function FilesView({ graph }: FilesViewProps) {
         )}
       </Section>
 
-      <div style={{ borderTop: RULE, marginTop: 44, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 44, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         A card counts as carrying a name if the card is tagged with it or if the name appears in the card's own text.
         Quoted sources are never searched — their words belong to someone else.
       </div>

@@ -53,10 +53,10 @@ function LeadView({ graph, route, media }: LeadViewProps) {
       </PageHead>
 
       <div style={{ marginTop: 26, display: 'flex', gap: 'clamp(16px,3vw,40px)', flexWrap: 'wrap' }}>
-        <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, font: '400 14.5px/1.65 ' + SANS, color: ink(3), maxWidth: '60ch', textWrap: 'pretty' }}>{lead.blurb}</p>
+        <p style={{ margin: 0, flex: '1 1 320px', minWidth: 0, font: '400 16.5px/1.65 ' + SANS, color: ink(3), maxWidth: '60ch', textWrap: 'pretty' }}>{lead.blurb}</p>
         <div style={{ flex: '1 1 300px', minWidth: 0, borderLeft: '2px solid ' + tone, paddingLeft: 14 }}>
           <Eyebrow tier="section" style={{ marginBottom: 8 }}>Where it stands · {NOW}</Eyebrow>
-          <p style={{ margin: 0, font: '400 15px/1.55 ' + SERIF, color: ink(2), maxWidth: '54ch', textWrap: 'pretty' }}>{lead.standing}</p>
+          <p style={{ margin: 0, font: '400 17.5px/1.55 ' + SERIF, color: ink(2), maxWidth: '54ch', textWrap: 'pretty' }}>{lead.standing}</p>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ function LeadView({ graph, route, media }: LeadViewProps) {
           reached, on the board's own axis, the scenarios dashed. */}
       <Section id="in-time" eyebrow="The ladder in time" title="When each rung was reached" count={b.span ? b.span.from + ' — ' + b.span.to : undefined}>
         <LadderChart ladders={ladders(graph).ladders.filter((x) => x.lead.id === lead.id)} labels={false} legend={false} />
-        <p style={{ margin: '12px 0 0', font: '400 11.5px/1.75 ' + MONO, color: ink(4), maxWidth: '78ch', textWrap: 'pretty' }}>
+        <p style={{ margin: '12px 0 0', font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '78ch', textWrap: 'pretty' }}>
           A dot is a rung; a hollow, dashed one is a scenario. Time runs as it does on the board, the recent years drawn wider.
           Pick a dot to read the rung, and open it to jump to it below. <Link to={{ view: 'charts', hash: 'ladders' }} className="ix-ref" style={{ color: ink(2) }}>Every lead in time →</Link>
         </p>
@@ -114,8 +114,8 @@ function LeadView({ graph, route, media }: LeadViewProps) {
                       <span style={micro(5)}>{catLabel(e.category)}</span>
                       {e.confidence && <span style={badge()}>{e.confidence}</span>}
                     </div>
-                    <p style={{ margin: 0, font: '400 13.5px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
-                    <p style={{ margin: 0, font: '400 15px/1.55 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty', borderLeft: '2px solid ' + tone, paddingLeft: 12 }}>{r.text}</p>
+                    <p style={{ margin: 0, font: '400 16px/1.55 ' + SANS, color: ink(4), maxWidth: '62ch', textWrap: 'pretty' }}>{e.summary}</p>
+                    <p style={{ margin: 0, font: '400 17.5px/1.55 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty', borderLeft: '2px solid ' + tone, paddingLeft: 12 }}>{r.text}</p>
                     <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 2 }}>
                       <Btn size="sm" to={{ view: 'card', id: e.id }}>Open the dossier →</Btn>
                       <Btn size="sm" tone="dim" to={{ view: 'board', lead: lead.id, rung: r.n, category: 'all', query: '' }}>This rung on the board</Btn>
@@ -131,13 +131,13 @@ function LeadView({ graph, route, media }: LeadViewProps) {
       <Section id="share" eyebrow="Share">
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           <CopyLink label="Copy link to this lead" size="md" />
-          <span style={{ ...micro(5), textTransform: 'none', letterSpacing: '0.06em', font: '400 11px/1.6 ' + MONO }}>Every rung has its own address — hover a number for the # link.</span>
+          <span style={{ ...micro(5), textTransform: 'none', letterSpacing: '0.06em', font: '400 13px/1.6 ' + MONO }}>Every rung has its own address — hover a number for the # link.</span>
         </div>
       </Section>
 
       <Section>{nav}</Section>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
         Rungs are ordered by the author, not by year: a lead may step sideways to the card that explains the next
         step. Everything past {NOW} is a scenario, drawn dashed. <span style={{ color: INK }}>Where the lead disagrees with the board's strings, the strings win</span> — they are the claims a contributor was willing to write down.
       </div>

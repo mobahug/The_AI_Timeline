@@ -1,5 +1,5 @@
 import React from 'react';
-import { AS_OF, FIRST, NOW, THREADS, accent, buildGraph, catLabel, forwardLedger, whenOf } from '../lib/data';
+import { AS_OF, FIRST, NOW, accent, buildGraph, catLabel, forwardLedger, whenOf } from '../lib/data';
 import { buildLine } from '../lib/spine';
 import { BASE } from '../lib/url';
 import { LEADS } from '../lib/leads';
@@ -10,7 +10,7 @@ import { MACHINES } from '../lib/machines';
 import { PEOPLE, ORGS, TERMS } from '../lib/files';
 import { dateOf, lately, watchList } from '../lib/latest';
 import { pace } from '../lib/stats';
-import { CARD_PHOTO_FILTER, GOLD, INK, MONO, PLACEHOLDER, RULE, SANS, SERIF, frame, ink, shell, tag } from '../lib/styles';
+import { CARD_PHOTO_FILTER, GOLD, INK, MONO, ROW_RULE, RULE, SANS, SERIF, frame, ink, shell, tag } from '../lib/styles';
 import { Btn, Door, Doors, Eyebrow, Link } from './kit';
 import { PaceSpark } from './SharedCharts';
 import { ForetoldMark } from './PredictionKit';
@@ -26,8 +26,10 @@ const asOf = whenOf({ year: Number(AS_OF.slice(0, 4)), date: AS_OF });
 
 /* What happened lately: the newest cards on the record, and the next date the
    record knows is coming. The pace: the record counted, drawn small. */
-const newest = lately(graph).flatMap((s) => s.items).slice(0, 4);
-const soonest = watchList().ahead[0] || null;
+const newest = lately(graph).flatMap((s) => s.items).slice(0, 7);
+const top = newest[0] || null;
+const rest = newest.slice(1);
+const coming = watchList().ahead.slice(0, 3);
 const pulse = pace(graph);
 const peakYears = pulse.rows.filter((r) => r.total === pulse.peak.total).map((r) => r.year);
 
@@ -41,7 +43,7 @@ const foretold = (['late', 'overdue', 'disputed', 'open'] as const).map((v) => P
 const machines = MACHINES.filter((m) => graph.index[m.event]).sort((a, b) => graph.index[a.event].year - graph.index[b.event].year);
 const doors: { eyebrow: string; title: string; body: string; to: RoutePatch }[] = [
   { eyebrow: 'How it got here', title: 'The line', body: line.rows.length + ' findings, oldest first: the story in order.', to: { view: 'line' } },
-  { eyebrow: 'Follow a question', title: 'The leads', body: LEADS.length + ' lines of inquiry, ' + rungs + ' rungs — maths, games, gaming the test, the price of an answer, the confidant.', to: { view: 'leads' } },
+  { eyebrow: 'Follow a question', title: 'The leads', body: LEADS.length + ' lines of inquiry, ' + rungs + ' rungs — maths, games, gaming the test, the price of an answer, the confidant, finding the hole.', to: { view: 'leads' } },
   { eyebrow: 'Where it stands, and why', title: 'The case as it stands', body: fwd.crossing + ' of ' + graph.edges.length + ' strings cross ' + NOW + '.', to: { view: 'case' } },
   { eyebrow: 'What comes next', title: 'The horizon', body: fwd.argued + ' of ' + fwd.total + ' scenarios carry a string.', to: { view: 'horizon' } },
   { eyebrow: 'The record, counted', title: 'The charts', body: 'How fast it moved, what each era was about, harm and the response, how long a cause takes, and whose names recur.', to: { view: 'charts' } },
@@ -70,79 +72,88 @@ function Part({ id, eyebrow, title, more, children }: { id: string; eyebrow: str
 export interface LandingProps { media: Media }
 
 function Landing({ media }: LandingProps) {
-  // No footer follows the landing, so it keeps its own, shorter bottom; and it
-  // is a hero, not an interior page — the one exception to the 30px head.
+  // No footer follows the landing, so it keeps its own, shorter bottom. The
+  // page opens with a short statement of what the site is and goes straight
+  // to the news: a returning reader sees what changed without scrolling past
+  // a poster, and a new one has Start here as the loud button.
+  const lead = top ? media(top) : null;
   return (
     <div style={{ ...shell('wide'), paddingBottom: 90 }}>
-      <header style={{ padding: '112px 0 72px' }}>
-        <Eyebrow tier="page" dim style={{ marginBottom: 30 }}>
-          {graph.all.length} entries · {graph.edges.length} strings · {notes} case notes · current to {asOf}
+      <header style={{ padding: 'clamp(36px,6vw,72px) 0 clamp(32px,4vw,52px)' }}>
+        <Eyebrow tier="page" dim style={{ marginBottom: 18 }}>
+          An investigation board · {FIRST} to today · current to {asOf}
         </Eyebrow>
-        <h1 tabIndex={-1} style={{ margin: '0 0 28px', outline: 'none', font: '400 clamp(48px,10vw,150px)/0.9 ' + SERIF, letterSpacing: '-0.035em', maxWidth: '15ch', textWrap: 'balance' }}>
+        <h1 tabIndex={-1} style={{ margin: '0 0 20px', outline: 'none', font: '400 clamp(36px,5.4vw,72px)/1 ' + SERIF, letterSpacing: '-0.03em', maxWidth: '20ch', textWrap: 'balance' }}>
           Everything that led here, <em style={{ color: GOLD }}>where it stands, and what comes next.</em>
         </h1>
-        <div style={{ display: 'flex', gap: 44, flexWrap: 'wrap', maxWidth: 940 }}>
-          <p style={{ margin: 0, font: '400 16px/1.62 ' + SANS, color: ink(3), maxWidth: '46ch', textWrap: 'pretty' }}>
-            A history of artificial intelligence from {FIRST} to today, and the scenarios that
-            might follow. Breakthroughs, boardroom coups, lawsuits, breaches and fiction are pinned
-            to a wall, with a string from each event to the ones it made possible, and {notes} of
-            the {graph.edges.length} strings carry a written case note that argues the link.
-            No technical background is needed: start with a plain question, see what happened
-            lately, or open the board and follow the string.
-          </p>
-          <p style={{ margin: 0, font: '400 11.5px/1.85 ' + MONO, color: ink(5), maxWidth: '34ch', textWrap: 'pretty' }}>
-            {THREADS.length} threads run at once — {THREADS.map((t) => t.label).join(' · ')}.
-            Everything past {NOW} is a scenario on manila stock — it carries a confidence,
-            never a citation.
-          </p>
-        </div>
-        {/* The newcomer's door is the loud one: the board is a click further,
-            in the header and at the foot of Start here. */}
-        <div style={{ display: 'flex', gap: 12, marginTop: 40, flexWrap: 'wrap' }}>
+        <p style={{ margin: 0, font: '400 clamp(17px,1.5vw,19px)/1.6 ' + SANS, color: ink(2), maxWidth: '62ch', textWrap: 'pretty' }}>
+          A history of artificial intelligence, kept current: {graph.all.length} events, each one
+          sourced and quoted, with a string from every event to the ones it made possible.
+          No technical background is needed.
+        </p>
+        <div style={{ display: 'flex', gap: 12, marginTop: 28, flexWrap: 'wrap' }}>
           <Btn tone="loud" size="hero" to={{ view: 'start' }}>New here? Start here →</Btn>
+          <Btn size="hero" to={{ view: 'line' }}>Read the story in order</Btn>
           <Btn size="hero" to={{ view: 'board' }}>Open the board</Btn>
-          <Btn size="hero" to={{ view: 'latest' }}>What happened lately</Btn>
-          <Btn tone="dim" size="hero" to={{ view: 'charts' }}>The record in charts</Btn>
         </div>
       </header>
 
-      {/* For a reader who came to follow AI as it happens: the newest cards on
-          the record, and the next day the record knows is coming. */}
-      <Part id="lately-head" eyebrow={'On the record · current to ' + asOf} title="What happened lately."
-        more={<Btn to={{ view: 'latest' }}>All the latest, and what to watch →</Btn>}>
-        {/* Two to a row on a phone, four on a desk: a column of four photographs
-            would push the questions below a long scroll. */}
-        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,148px),1fr))', gap: 'clamp(10px,2vw,20px)' }}>
-          {newest.map((e) => {
-            const shot = media(e);
-            return (
-              <li key={e.id} style={{ minWidth: 0 }}>
-                <Link to={{ view: 'card', id: e.id }} className="ix-door" style={{
-                  display: 'flex', flexDirection: 'column', height: '100%', boxSizing: 'border-box',
-                  background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.1)', borderRadius: 3, overflow: 'hidden'
-                }}>
-                  <span style={{ ...frame(false), border: 'none', borderRadius: 0, display: 'block', aspectRatio: '16 / 9', overflow: 'hidden' }}>
-                    {shot.img
-                      ? <img src={shot.img} alt="" crossOrigin="anonymous" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: CARD_PHOTO_FILTER }} />
-                      : <span aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%', backgroundImage: PLACEHOLDER }} />}
+      {/* The news first: the newest card large, the next six as a list beside
+          it, and the dates the record knows are coming. */}
+      <Part id="lately-head" eyebrow={'The latest · on the record to ' + asOf} title="What happened lately."
+        more={<Btn to={{ view: 'latest' }}>All the latest →</Btn>}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', gap: 'clamp(24px,4vw,56px)', alignItems: 'start' }}>
+          {top && lead && (
+            <Link to={{ view: 'card', id: top.id }} className="ix-door" style={{
+              display: 'flex', flexDirection: 'column', textDecoration: 'none',
+              background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 6, overflow: 'hidden'
+            }}>
+              {/* A card with no photograph opens on its words: a hatched
+                  placeholder this size would be the largest thing on the page. */}
+              {lead.img && (
+                <span style={{ ...frame(false), border: 'none', borderRadius: 0, display: 'block', aspectRatio: '16 / 9', overflow: 'hidden' }}>
+                  <img src={lead.img} alt="" crossOrigin="anonymous" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: CARD_PHOTO_FILTER }} />
+                </span>
+              )}
+              <span style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 'clamp(16px,2.2vw,26px)' }}>
+                <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <span style={{ font: '400 14px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{whenOf(top)}</span>
+                  <span style={tag(top.category, accent)}>{catLabel(top.category)}</span>
+                </span>
+                <span style={{ font: '400 clamp(26px,3vw,38px)/1.08 ' + SERIF, color: INK, letterSpacing: '-0.02em', textWrap: 'balance' }}>{top.title}</span>
+                <span style={{ font: '400 clamp(16px,1.3vw,17.5px)/1.6 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{top.summary}</span>
+              </span>
+            </Link>
+          )}
+          <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {rest.map((e, i) => (
+              <li key={e.id} style={{ borderTop: i ? ROW_RULE : 'none' }}>
+                <Link to={{ view: 'card', id: e.id }} className="ix-row" style={{ display: 'block', padding: i ? '16px 8px' : '0 8px 16px', margin: '0 -8px', borderRadius: 4, textDecoration: 'none' }}>
+                  <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginBottom: 7 }}>
+                    <span style={{ font: '400 13.5px/1 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{whenOf(e)}</span>
+                    <span style={tag(e.category, accent)}>{catLabel(e.category)}</span>
                   </span>
-                  <span style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 'clamp(12px,1.6vw,16px)' }}>
-                    <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                      <span style={{ font: '400 11.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{whenOf(e)}</span>
-                      <span style={tag(e.category, accent)}>{catLabel(e.category)}</span>
-                    </span>
-                    <span style={{ font: '400 clamp(16px,1.7vw,21px)/1.15 ' + SERIF, color: INK, letterSpacing: '-0.02em', textWrap: 'balance' }}>{e.title}</span>
-                  </span>
+                  <span style={{ display: 'block', font: '400 clamp(19px,1.9vw,23px)/1.2 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{e.title}</span>
                 </Link>
               </li>
-            );
-          })}
-        </ul>
-        {soonest && (
-          <p style={{ margin: '20px 0 0', font: '400 12px/1.7 ' + MONO, color: ink(4), textWrap: 'pretty' }}>
-            <span style={{ color: GOLD }}>Next date to watch · {dateOf(soonest)}</span> — {soonest.what}{' '}
-            <Link to={{ view: 'latest', hash: 'watch' }} className="ix-ref" style={{ color: ink(2) }}>Every date →</Link>
-          </p>
+            ))}
+          </ol>
+        </div>
+        {coming.length > 0 && (
+          <div style={{ marginTop: 'clamp(28px,4vw,44px)', padding: 'clamp(16px,2.2vw,24px)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+              <h3 style={{ margin: 0, marginRight: 'auto', font: '400 clamp(20px,2vw,24px)/1.1 ' + SERIF, color: INK }}>Dates to watch</h3>
+              <Link to={{ view: 'latest', hash: 'watch' }} className="ix-ref" style={{ font: '400 15px/1.4 ' + SANS, color: ink(2) }}>Every date →</Link>
+            </div>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))', gap: 'clamp(14px,2.4vw,32px)' }}>
+              {coming.map((w) => (
+                <li key={w.id}>
+                  <div style={{ font: '500 14px/1.3 ' + MONO, color: GOLD, fontVariantNumeric: 'tabular-nums', marginBottom: 6 }}>{dateOf(w)}</div>
+                  <div style={{ font: '400 16px/1.55 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{w.what}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Part>
 
@@ -154,7 +165,7 @@ function Landing({ media }: LandingProps) {
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '0 clamp(16px,3vw,32px)' }}>
           {QUESTIONS.map((q) => (
             <li key={q.id} style={{ borderTop: '1px solid rgba(243,240,234,0.08)' }}>
-              <Link to={{ view: 'question', id: q.id }} className="ix-ref" style={{ display: 'block', padding: '13px 0', font: '400 clamp(17px,1.8vw,20px)/1.3 ' + SERIF, color: INK, textWrap: 'balance' }}>
+              <Link to={{ view: 'question', id: q.id }} className="ix-ref" style={{ display: 'block', padding: '13px 0', font: '400 clamp(19.5px,1.8vw,22px)/1.3 ' + SERIF, color: INK, textWrap: 'balance' }}>
                 {q.question} <span aria-hidden="true" style={{ color: GOLD }}>→</span>
               </Link>
             </li>
@@ -177,10 +188,10 @@ function Landing({ media }: LandingProps) {
                 <Link to={{ view: 'prediction', id: p.id }} className="ix-door" style={{ display: 'flex', flexDirection: 'column', gap: 10, height: '100%', padding: 'clamp(12px,1.6vw,16px)', background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.1)', borderRadius: 3 }}>
                   <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                     <ForetoldMark verdict={p.verdict} />
-                    <span style={{ font: '400 11.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{p.said.slice(0, 4)} · named {p.by}</span>
+                    <span style={{ font: '400 13.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{p.said.slice(0, 4)} · named {p.by}</span>
                   </span>
-                  <span style={{ font: '400 clamp(16px,1.7vw,20px)/1.2 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{p.title}</span>
-                  <span style={{ font: '400 11.5px/1.5 ' + MONO, color: ink(4) }}>{p.who}</span>
+                  <span style={{ font: '400 clamp(18.5px,1.7vw,22px)/1.2 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{p.title}</span>
+                  <span style={{ font: '400 13.5px/1.5 ' + MONO, color: ink(4) }}>{p.who}</span>
                 </Link>
               </li>
             ))}
@@ -196,9 +207,9 @@ function Landing({ media }: LandingProps) {
             {machines.map((m) => (
               <li key={m.id}>
                 <Link to={{ view: 'card', id: m.event, hash: 'machine' }} className="ix-door" style={{ display: 'flex', flexDirection: 'column', gap: 8, height: '100%', padding: 'clamp(12px,1.6vw,16px)', background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.1)', borderRadius: 3 }}>
-                  <span style={{ font: '400 11.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{graph.index[m.event].year}</span>
-                  <span style={{ font: '400 clamp(16px,1.7vw,20px)/1.2 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{m.title}</span>
-                  <span style={{ font: '400 13px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{m.short}</span>
+                  <span style={{ font: '400 13.5px/1 ' + MONO, color: ink(3), fontVariantNumeric: 'tabular-nums' }}>{graph.index[m.event].year}</span>
+                  <span style={{ font: '400 clamp(18.5px,1.7vw,22px)/1.2 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{m.title}</span>
+                  <span style={{ font: '400 15.5px/1.5 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{m.short}</span>
                 </Link>
               </li>
             ))}
@@ -211,9 +222,9 @@ function Landing({ media }: LandingProps) {
       <Part id="counted-head" eyebrow={'The charts · cards per year, ' + FIRST + '–' + NOW} title="The record, counted."
         more={<Btn to={{ view: 'charts' }}>All the charts →</Btn>}>
         <Link to={{ view: 'charts', hash: 'pace' }} className="ix-door" style={{ display: 'flex', gap: '18px clamp(20px,4vw,48px)', flexWrap: 'wrap', alignItems: 'flex-end', padding: 'clamp(14px,2vw,20px)', background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.1)', borderRadius: 3 }}>
-          <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 clamp(17px,1.8vw,21px)/1.42 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>
+          <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 clamp(19.5px,1.8vw,23px)/1.42 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>
             {peakYears.length === 1 ? pulse.peak.year + ' alone has' : peakYears.join(' and ') + ' each have'} {pulse.peak.total} cards, {pulse.before.cards === pulse.peak.total ? 'as many as' : 'more than'} the board holds for every year from {FIRST} to {pulse.before.to} together.
-            <span style={{ display: 'block', marginTop: 10, font: '400 11px/1.6 ' + MONO, color: ink(4) }}>Gold: the busiest {peakYears.length === 1 ? 'year' : 'years'}, and the present. How fast it moved →</span>
+            <span style={{ display: 'block', marginTop: 10, font: '400 13px/1.6 ' + MONO, color: ink(4) }}>Gold: the busiest {peakYears.length === 1 ? 'year' : 'years'}, and the present. How fast it moved →</span>
           </span>
           <span style={{ flex: '2 1 360px', minWidth: 0 }}><PaceSpark p={pulse} /></span>
         </Link>
@@ -228,7 +239,7 @@ function Landing({ media }: LandingProps) {
       {/* For a reader who wants to know when the board moves without coming
           back to look: the latest page, and the feed, written at build time
           (scripts/feed.ts). */}
-      <p style={{ margin: '36px 0 0', font: '400 11.5px/1.85 ' + MONO, color: ink(5), maxWidth: '64ch', textWrap: 'pretty' }}>
+      <p style={{ margin: '36px 0 0', font: '400 13.5px/1.65 ' + MONO, color: ink(5), maxWidth: '64ch', textWrap: 'pretty' }}>
         To follow the board: <Link to={{ view: 'latest', hash: 'follow' }} style={{ color: GOLD, textDecoration: 'underline', textDecorationThickness: 1, textUnderlineOffset: '0.16em' }}>what changed lately, and how to follow along</Link>,
         or <a href={BASE + 'feed.xml'} type="application/atom+xml">the feed</a> — paste its address into any feed reader.
       </p>

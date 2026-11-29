@@ -26,7 +26,7 @@ export default function PlatesView({ items, media }: PlatesViewProps) {
             <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 10 }}>
               <Eyebrow tier="section" dim>{era.range}</Eyebrow>
               <h2 style={{ margin: 0, font: '400 clamp(34px,6vw,74px)/0.94 ' + SERIF, letterSpacing: '-0.03em' }}>{era.title}</h2>
-              <div style={{ font: '400 13.5px/1.55 ' + SANS, color: ink(5), maxWidth: '46ch', textWrap: 'pretty' }}>{era.subtitle}</div>
+              <div style={{ font: '400 16px/1.55 ' + SANS, color: ink(5), maxWidth: '46ch', textWrap: 'pretty' }}>{era.subtitle}</div>
             </div>
           </div>
 
@@ -68,7 +68,7 @@ export default function PlatesView({ items, media }: PlatesViewProps) {
                     {e.confidence && <span style={badge()}>{e.confidence}</span>}
                   </div>
                   <h3 style={{ margin: 0, color: INK, font: '400 ' + (featured ? 'clamp(30px,3.6vw,46px)' : 'clamp(22px,2.3vw,29px)') + '/1.04 ' + SERIF, letterSpacing: '-0.025em', textWrap: 'balance' }}>{e.title}</h3>
-                  <p style={{ margin: 0, font: '400 14.5px/1.6 ' + SANS, color: ink(4), maxWidth: '56ch', textWrap: 'pretty' }}>{e.summary}</p>
+                  <p style={{ margin: 0, font: '400 16.5px/1.6 ' + SANS, color: ink(4), maxWidth: '56ch', textWrap: 'pretty' }}>{e.summary}</p>
                   <div style={micro(5)}>Open on the board →</div>
                 </div>
               </Link>

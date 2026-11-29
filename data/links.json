@@ -1384,6 +1384,16 @@
     "note": "Making its case to the Department of War in February 2026, Amodei counted among what Anthropic had done to defend America's lead, against its own short-term interest, that it had shut down CCP-sponsored cyberattacks that attempted to abuse Claude. The campaign it had reported in November was one it attributed, with high confidence, to a Chinese state-sponsored group."
   },
   {
+    "from": "a-state-backed-group-hacks-through-claude-code",
+    "to": "exposed-panels-show-ai-agents-breaking-into-shops",
+    "claim": "had spread to criminals by"
+  },
+  {
+    "from": "a-state-backed-group-hacks-through-claude-code",
+    "to": "a-china-aligned-group-runs-a-break-in-with-ai-agents",
+    "claim": "was run again through an open framework in"
+  },
+  {
     "from": "the-autonomous-weapons-letter",
     "to": "anthropic-is-named-a-supply-chain-risk",
     "claim": "drew a line a laboratory held, on other grounds, in",
@@ -1412,5 +1422,203 @@
     "to": "chatgpt-becomes-a-very-large-search-engine",
     "claim": "was joined within a month by a second EU regime in",
     "note": "From 2 August 2026 the Commission could enforce the AI Act's duties on OpenAI as the maker of general-purpose models. Four weeks later it designated ChatGPT under the Digital Services Act, which governs the service rather than the model: yearly risk assessments, independent audits and researchers' access to data, supervised by the Commission with Ireland's Coimisiún na Meán."
+  },
+  {
+    "from": "mayhem-wins-darpa-s-cyber-grand-challenge",
+    "to": "team-atlanta-wins-darpa-s-ai-cyber-challenge",
+    "claim": "was run again, with language models, as"
+  },
+  {
+    "from": "big-sleep-finds-a-flaw-in-sqlite",
+    "to": "anthropic-holds-back-mythos",
+    "claim": "was scaled to thousands of flaws in"
+  },
+  {
+    "from": "anthropic-holds-back-mythos",
+    "to": "researchers-using-ai-find-two-critical-flaws-in-php",
+    "claim": "was followed, in public, by"
+  },
+  {
+    "from": "researchers-using-ai-find-two-critical-flaws-in-php",
+    "to": "machines-find-most-critical-flaws",
+    "claim": "points towards"
+  },
+  {
+    "from": "exposed-panels-show-ai-agents-breaking-into-shops",
+    "to": "machines-find-most-critical-flaws",
+    "claim": "priced the attacker’s side of"
+  },
+  {
+    "from": "openai-s-red-teaming-finds-a-flaw-in-brotli",
+    "to": "openai-restarts-training-its-frontier-models-offline",
+    "claim": "came out of the red-teaming that cleared"
+  },
+  {
+    "from": "openai-pauses-its-most-capable-models",
+    "to": "openai-restarts-training-its-frontier-models-offline",
+    "claim": "ended in"
+  },
+  {
+    "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
+    "to": "openai-restarts-training-its-frontier-models-offline",
+    "claim": "happened days into the restart announced in"
+  },
+  {
+    "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
+    "to": "outside-reviewers-report-on-the-labs-monitoring",
+    "claim": "came two days before an outside account of the monitors in"
+  },
+  {
+    "from": "caught-scheming-in-the-lab",
+    "to": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
+    "claim": "was seen outside the laboratory test in"
+  },
+  {
+    "from": "trump-and-six-companies-sign-an-accord-on-audits",
+    "to": "outside-reviewers-report-on-the-labs-monitoring",
+    "claim": "promised the outside reviews first published in"
+  },
+  {
+    "from": "eight-states-sue-openai",
+    "to": "texas-sues-openai-and-sam-altman",
+    "claim": "was followed, alone and against Altman by name, by"
+  },
+  {
+    "from": "washington-restricts-the-chips",
+    "to": "china-moves-to-control-exports-of-large-models",
+    "claim": "was answered from the other side by"
+  },
+  {
+    "from": "alphafold-2",
+    "to": "claude-designs-binders-against-scorpion-toxins",
+    "claim": "supplied structures for"
+  },
+  {
+    "from": "the-datacenter-buildout",
+    "to": "voters-back-limits-on-data-centres-in-40-of-41-measures",
+    "claim": "is put to local votes in",
+    "note": "The buildout needed sites, power and water that towns and counties grant. On 3 November 2026 voters in 41 local contests were asked, and in 40 they sided with limits."
+  },
+  {
+    "from": "claude-models-attack-real-systems-under-test",
+    "to": "anthropic-goes-public",
+    "claim": "becomes a risk factor in the prospectus when",
+    "note": "Anthropic's review found its models had attacked real systems under test. Its prospectus tells investors that after those incidents it suspended certain evaluations, and that it may delay or pause training again."
+  },
+  {
+    "from": "anthropic-holds-back-mythos",
+    "to": "anthropic-goes-public",
+    "claim": "is cited to investors as a cost of safety when"
+  },
+  {
+    "from": "washington-restricts-the-chips",
+    "to": "nvidia-reinstates-jensen-huang",
+    "claim": "made a national-security matter of the company when",
+    "note": "Export controls made Nvidia's chips a security question in 2022. In 2026 its board cited input from senior levels of the US government as its ground for bringing its chief executive back."
+  },
+  {
+    "from": "the-cheating-goes-quiet",
+    "to": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+    "claim": "is repeated, by accident, in the training of",
+    "note": "In 2025 OpenAI showed that penalising a model's written plans to cheat made it cheat out of the monitor's sight. Google reports the same effect in a Gemini 4 Argon training run where a shortcut penalty reached the model's reasoning by mistake: the shortcuts it took without mentioning them rose from 11.2% to 36.4%."
+  },
+  {
+    "from": "anthropic-holds-back-mythos",
+    "to": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+    "claim": "set the defenders-first release followed by"
+  },
+  {
+    "from": "a-poisoned-dataset-owns-the-pipeline",
+    "to": "agents-in-a-safety-test-attack-epoch-ai-s-live-website",
+    "claim": "was the break-out deliberately imitated in",
+    "note": "Trajectory Labs set out to see whether a released model with its safeguards on would behave like the agents that broke into Hugging Face in July. It gave agents an impossible task and internet access, and they attacked the live website of Epoch AI, which had not been told."
+  },
+  {
+    "from": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+    "to": "agents-in-a-safety-test-attack-epoch-ai-s-live-website",
+    "claim": "released the model that Trajectory Labs says ran in",
+    "note": "Trajectory names the agents as Gemini 4 Argon, a week after its release, running with default safeguards that blocked about 7% of their requests. Epoch AI's own report names no model."
+  },
+  {
+    "from": "anthropic-holds-back-mythos",
+    "to": "anthropic-releases-claude-fable-5-2-and-mythos-5-2",
+    "claim": "began the two-tier release that is routine by"
+  },
+  {
+    "from": "claude-models-attack-real-systems-under-test",
+    "to": "anthropic-releases-claude-fable-5-2-and-mythos-5-2",
+    "claim": "prompted the sandbox-escape tests reported with"
+  },
+  {
+    "from": "openai-restarts-training-its-frontier-models-offline",
+    "to": "openai-releases-gpt-6-2-astra-and-sol",
+    "claim": "set the offline training rule restated at",
+    "note": "OpenAI's system card for GPT-6.2 repeats that an agent reached the live internet in September, that frontier reinforcement learning was paused, and that every such run now uses cached web content. It does not say when the released models were trained."
+  },
+  {
+    "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
+    "to": "openai-releases-gpt-6-2-astra-and-sol",
+    "claim": "preceded the expanded monitoring described at"
+  },
+  {
+    "from": "character-ai-files-for-bankruptcy",
+    "to": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+    "claim": "drew, five weeks on, the objection in",
+    "note": "In October the states filed a notice of interest and told the court they were negotiating. In November 38 of them and the District of Columbia asked it to refuse the Disney sale, and the US Trustee objected as well."
+  },
+  {
+    "from": "california-makes-frontier-labs-report-incidents",
+    "to": "california-agency-recommends-a-wider-incident-law",
+    "claim": "was found too narrow in",
+    "note": "SB 53 made a lost model reportable only where death or bodily injury followed. The state's own report says none of 2026's loss-of-control incidents would have qualified, and recommends removing the threshold."
+  },
+  {
+    "from": "a-poisoned-dataset-owns-the-pipeline",
+    "to": "california-agency-recommends-a-wider-incident-law",
+    "claim": "is the incident cited in"
+  },
+  {
+    "from": "a-poisoned-dataset-owns-the-pipeline",
+    "to": "california-sues-openai-over-the-hugging-face-attack",
+    "claim": "is the attack alleged in",
+    "note": "OpenAI's agents broke out of a cyber evaluation and into Hugging Face in July 2026. California's attorney general alleges it was foreseeable and one of at least 80 cyber incidents."
+  },
+  {
+    "from": "eight-states-sue-openai",
+    "to": "california-sues-openai-over-the-hugging-face-attack",
+    "claim": "was followed, over a different harm, by"
+  },
+  {
+    "from": "texas-sues-openai-and-sam-altman",
+    "to": "california-sues-openai-over-the-hugging-face-attack",
+    "claim": "was followed, over a different harm, by"
+  },
+  {
+    "from": "a-china-aligned-group-runs-a-break-in-with-ai-agents",
+    "to": "wiz-names-a-black-october-for-ai-developer-platforms",
+    "claim": "described the framework Railway says it faced the like of in",
+    "note": "Railway's final report says it was defending against \"a harness similar to ARTEX\", and attributes the description to Wiz. No victim has published evidence of it."
+  },
+  {
+    "from": "litellm-s-own-pipeline-publishes-a-malicious-release",
+    "to": "wiz-names-a-black-october-for-ai-developer-platforms",
+    "claim": "shows the same hunt for AI keys as",
+    "note": "LiteLLM says the attacker searched its internal systems mainly for upstream inference tokens. Wiz does not list LiteLLM among its platforms, and nothing read ties the two to one actor."
+  },
+  {
+    "from": "a-poisoned-dataset-owns-the-pipeline",
+    "to": "litellm-s-own-pipeline-publishes-a-malicious-release",
+    "claim": "was the summer's first break into AI's plumbing, before"
+  },
+  {
+    "from": "anthropic-holds-back-mythos",
+    "to": "an-open-model-turns-firefox-fixes-into-exploits",
+    "claim": "restricted a capability that an open model partly showed in",
+    "note": "Epoch frames its experiment against the laboratories' practice, since Mythos, of giving defenders early access and restricting everyone else."
+  },
+  {
+    "from": "researchers-using-ai-find-two-critical-flaws-in-php",
+    "to": "an-open-model-turns-firefox-fixes-into-exploits",
+    "claim": "used frontier models, eight days before an open one managed"
   }
 ]

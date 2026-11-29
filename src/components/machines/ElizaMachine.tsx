@@ -45,7 +45,7 @@ function HowItAnswered({ w }: { w: Workings }) {
       {rows.map(([k, v], i) => (
         <React.Fragment key={i}>
           <dt style={{ ...label, paddingTop: 2 }}>{k}</dt>
-          <dd style={{ margin: 0, font: '400 11.5px/1.5 ' + MONO, color: ink(3), overflowWrap: 'anywhere' }}>{v}</dd>
+          <dd style={{ margin: 0, font: '400 13.5px/1.5 ' + MONO, color: ink(3), overflowWrap: 'anywhere' }}>{v}</dd>
         </React.Fragment>
       ))}
     </dl>
@@ -94,7 +94,7 @@ export default function ElizaMachine() {
             {l.who === 'eliza' ? (
               <p style={{ ...printout, margin: 0, textWrap: 'pretty' }}><span className="sr-only">ELIZA: </span>{l.text}</p>
             ) : (
-              <p style={{ margin: 0, font: '400 13px/1.6 ' + MONO, color: ink(3), textWrap: 'pretty' }}>
+              <p style={{ margin: 0, font: '400 14.5px/1.6 ' + MONO, color: ink(3), textWrap: 'pretty' }}>
                 <span aria-hidden="true" style={{ color: ink(5) }}>&gt; </span><span className="sr-only">You: </span>{l.text}
               </p>
             )}
@@ -116,7 +116,7 @@ export default function ElizaMachine() {
           spellCheck={false}
           maxLength={240}
           placeholder="Type, then press Enter"
-          style={{ ...field, flex: '1 1 220px', minWidth: 0, padding: '9px 10px', font: '400 13px/1.2 ' + MONO }}
+          style={{ ...field, flex: '1 1 220px', minWidth: 0, padding: '9px 10px', font: '400 14.5px/1.2 ' + MONO }}
         />
         <button type="submit" className="ix ix-btn" data-tone="loud" style={button('loud', 'lg')}>Send</button>
         <Btn size="lg" aria-pressed={show} onClick={() => setShow((s) => !s)}>{show ? 'Hide the workings' : 'Show the workings'}</Btn>
@@ -126,7 +126,7 @@ export default function ElizaMachine() {
       <div style={{ padding: '0 clamp(12px,2vw,16px) clamp(12px,2vw,16px)', display: 'flex', gap: '8px 10px', flexWrap: 'wrap', alignItems: 'center' }}>
         <span style={label}>Try</span>
         {TRY.map((t) => (
-          <button key={t} type="button" className="ix ix-btn" onClick={() => send(t)} style={{ ...button('quiet', 'sm'), textTransform: 'none', letterSpacing: '0.02em', font: '400 11.5px/1.2 ' + MONO }}>
+          <button key={t} type="button" className="ix ix-btn" onClick={() => send(t)} style={{ ...button('quiet', 'sm'), textTransform: 'none', letterSpacing: '0.02em', font: '400 13.5px/1.2 ' + MONO }}>
             {t}
           </button>
         ))}

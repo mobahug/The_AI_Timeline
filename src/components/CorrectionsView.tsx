@@ -55,20 +55,20 @@ function Entry({ c, graph }: { c: Correction; graph: Graph }) {
         <span style={{ ...micro(5), letterSpacing: '0.12em' }}>{dayText(c.date)}</span>
       </div>
       {card ? <Ref event={card} size="clamp(17px,2vw,21px)" to={{ view: 'card', id: card.id }} />
-        : place ? <Link to={place.to} className="ix-ref" style={{ font: '400 clamp(17px,2vw,21px)/1.3 ' + SERIF, color: INK }}>{place.label}</Link>
+        : place ? <Link to={place.to} className="ix-ref" style={{ font: '400 clamp(19.5px,2vw,23px)/1.3 ' + SERIF, color: INK }}>{place.label}</Link>
         : null}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,280px),1fr))', gap: '10px clamp(16px,3vw,28px)' }}>
         <div>
           <div style={{ ...micro(5), marginBottom: 6 }}>It said</div>
-          <p style={{ margin: 0, font: '400 14.5px/1.55 ' + SERIF, color: ink(4), textDecoration: 'line-through', textDecorationColor: 'rgba(243,240,234,0.3)', textWrap: 'pretty' }}>{c.was}</p>
+          <p style={{ margin: 0, font: '400 17px/1.55 ' + SERIF, color: ink(4), textDecoration: 'line-through', textDecorationColor: 'rgba(243,240,234,0.3)', textWrap: 'pretty' }}>{c.was}</p>
         </div>
         <div>
           <div style={{ ...micro(5), marginBottom: 6 }}>It says</div>
-          <p style={{ margin: 0, font: '400 14.5px/1.55 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{c.now}</p>
+          <p style={{ margin: 0, font: '400 17px/1.55 ' + SERIF, color: ink(2), textWrap: 'pretty' }}>{c.now}</p>
         </div>
       </div>
-      <p style={{ margin: 0, font: '400 14px/1.6 ' + SANS, color: ink(3), maxWidth: '68ch', textWrap: 'pretty' }}>{c.why}</p>
-      <p style={{ margin: 0, font: '400 11.5px/1.7 ' + MONO, color: ink(4), overflowWrap: 'anywhere' }}>
+      <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '68ch', textWrap: 'pretty' }}>{c.why}</p>
+      <p style={{ margin: 0, font: '400 13.5px/1.7 ' + MONO, color: ink(4), overflowWrap: 'anywhere' }}>
         {c.source && <>Settled by <a href={c.source.url} target="_blank" rel="noopener" className="ix-ref" style={{ color: ink(2) }}>{c.source.publisher}, {c.source.title} ↗</a>. </>}
         {also.length > 0 && <>The same fix in {also.map((a, i) => (
           <React.Fragment key={i}>{i ? (i === also.length - 1 ? ' and ' : ', ') : ''}<Link to={a.to} className="ix-ref" style={{ color: ink(2) }}>{a.label}</Link></React.Fragment>

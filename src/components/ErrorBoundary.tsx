@@ -38,7 +38,7 @@ export default class ErrorBoundary extends React.Component<ErrorBoundaryProps, E
         <h1 tabIndex={-1} style={{ margin: 0, outline: 'none', font: '400 clamp(26px,4vw,40px)/1.1 ' + SERIF, letterSpacing: '-0.025em' }}>
           This view failed to render.
         </h1>
-        <pre style={{ margin: '18px 0 0', font: '400 12px/1.6 ' + MONO, color: ink(4), whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{message}</pre>
+        <pre style={{ margin: '18px 0 0', font: '400 14px/1.6 ' + MONO, color: ink(4), whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{message}</pre>
         <div style={{ display: 'flex', gap: 10, marginTop: 26, flexWrap: 'wrap' }}>
           {/* A plain full-load anchor on purpose: the router itself may be what threw. */}
           <Btn href={import.meta.env.BASE_URL} tone="loud">← Front page</Btn>

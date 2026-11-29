@@ -95,9 +95,9 @@ function EntityView({ graph, route }: EntityViewProps) {
           {entity.label}
         </h1>
         {line && (
-          <p style={{ margin: '14px 0 0', font: '400 clamp(14px,1.5vw,17px)/1.5 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>{line}</p>
+          <p style={{ margin: '14px 0 0', font: '400 clamp(16px,1.5vw,18.5px)/1.5 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>{line}</p>
         )}
-        <p style={{ margin: '18px 0 0', font: '400 clamp(15px,1.6vw,18px)/1.6 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty', borderLeft: '2px solid ' + (kind === 'person' ? 'oklch(0.8 0.12 85)' : kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)'), paddingLeft: 14 }}>
+        <p style={{ margin: '18px 0 0', font: '400 clamp(17.5px,1.6vw,20px)/1.6 ' + SERIF, color: ink(2), maxWidth: '58ch', textWrap: 'pretty', borderLeft: '2px solid ' + (kind === 'person' ? 'oklch(0.8 0.12 85)' : kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)'), paddingLeft: 14 }}>
           {body}
         </p>
         {entity.aka && entity.aka.length > 0 && (
@@ -125,10 +125,10 @@ function EntityView({ graph, route }: EntityViewProps) {
                 paddingLeft: 12
               }}
             >
-              <span style={{ font: '400 12px/1.5 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{e.year}</span>
+              <span style={{ font: '400 14px/1.5 ' + MONO, color: ink(4), fontVariantNumeric: 'tabular-nums' }}>{e.year}</span>
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: 'block', font: '400 clamp(15px,1.8vw,18px)/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{e.title}</span>
-                <span style={{ display: 'block', marginTop: 4, font: '400 12.5px/1.55 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{e.summary}</span>
+                <span style={{ display: 'block', font: '400 clamp(17.5px,1.8vw,20px)/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em', textWrap: 'balance' }}>{e.title}</span>
+                <span style={{ display: 'block', marginTop: 4, font: '400 15px/1.55 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{e.summary}</span>
               </span>
               <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
                 <span style={micro(5)}>{catLabel(e.category)}</span>
@@ -182,7 +182,7 @@ function EntityView({ graph, route }: EntityViewProps) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {leads.map(({ lead, n }) => (
               <Link key={lead.id} to={{ view: 'lead', id: lead.id }} className="ix-ref" style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ font: '400 17px/1.25 ' + SERIF, color: INK }}>{lead.title} →</span>
+                <span style={{ font: '400 19.5px/1.25 ' + SERIF, color: INK }}>{lead.title} →</span>
                 <span style={micro(5)}>{n} {n === 1 ? 'rung' : 'rungs'}</span>
               </Link>
             ))}
@@ -196,7 +196,7 @@ function EntityView({ graph, route }: EntityViewProps) {
             {said.map((p) => (
               <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span style={{ ...micro(4), letterSpacing: '0.12em' }}>{p.said.slice(0, 4)} · named {p.by} · {FORETOLD[p.verdict].label}</span>
-                <Link to={{ view: 'prediction', id: p.id }} className="ix-ref" style={{ font: '400 17px/1.3 ' + SERIF, color: INK }}>{p.title} →</Link>
+                <Link to={{ view: 'prediction', id: p.id }} className="ix-ref" style={{ font: '400 19.5px/1.3 ' + SERIF, color: INK }}>{p.title} →</Link>
               </div>
             ))}
           </div>
@@ -209,7 +209,7 @@ function EntityView({ graph, route }: EntityViewProps) {
             {promised.map((p) => (
               <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span style={{ ...micro(4), letterSpacing: '0.12em' }}>{p.said.slice(0, 4)}{p.by ? ' · by ' + p.by : ''} · {PLEDGED[p.verdict].label}</span>
-                <Link to={{ view: 'promise', id: p.id }} className="ix-ref" style={{ font: '400 17px/1.3 ' + SERIF, color: INK }}>{p.title} →</Link>
+                <Link to={{ view: 'promise', id: p.id }} className="ix-ref" style={{ font: '400 19.5px/1.3 ' + SERIF, color: INK }}>{p.title} →</Link>
               </div>
             ))}
           </div>
@@ -218,7 +218,7 @@ function EntityView({ graph, route }: EntityViewProps) {
 
       <Section>{nav}</Section>
 
-      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         This page is derived: the cards are every card whose own text names {entity.label}, and the strings are the ones already drawn between them. Nothing here is written about {entity.label} that a card does not say.
       </div>
     </div>
@@ -242,7 +242,7 @@ function CoChips({ label, rows, cap }: { label: string; rows: CoOccurrence[]; ca
             to={{ view: entity.kind, id: entity.id }}
             className="ix-chip"
             style={{
-              ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 11px/1 ' + MONO,
+              ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 13px/1 ' + MONO,
               border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '7px 9px', whiteSpace: 'nowrap',
               borderLeft: '2px solid ' + (entity.kind === 'person' ? 'oklch(0.8 0.12 85)' : entity.kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)')
             }}

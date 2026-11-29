@@ -63,8 +63,8 @@ function GlossaryView({ graph }: GlossaryViewProps) {
                 className="ix-row"
                 style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 16px', alignItems: 'baseline', padding: '11px 4px', borderBottom: ROW_RULE }}
               >
-                <span style={{ flex: '0 1 220px', minWidth: 0, font: '400 16px/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em' }}>{term.label}</span>
-                <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 12.5px/1.5 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{term.short}</span>
+                <span style={{ flex: '0 1 220px', minWidth: 0, font: '400 18.5px/1.25 ' + SERIF, color: INK, letterSpacing: '-0.015em' }}>{term.label}</span>
+                <span style={{ flex: '1 1 260px', minWidth: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), textWrap: 'pretty' }}>{term.short}</span>
                 <span style={{ flex: '0 0 auto', marginLeft: 'auto', ...micro(cards ? 4 : 5), whiteSpace: 'nowrap' }}>{cards ? cards + (cards === 1 ? ' card' : ' cards') : 'defined, unused'}</span>
               </Link>
             ))}
@@ -72,7 +72,7 @@ function GlossaryView({ graph }: GlossaryViewProps) {
         ))}
       </div>
 
-      <div style={{ borderTop: RULE, marginTop: 44, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 11.5px/1.8 ' + MONO, maxWidth: '72ch' }}>
+      <div style={{ borderTop: RULE, marginTop: 44, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
         Definitions are the board's own, written for a reader with no background. Where a term is contested — hallucination, AGI — the definition says so rather than picking a side.
       </div>
     </div>

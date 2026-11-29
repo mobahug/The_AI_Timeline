@@ -64,7 +64,7 @@ export default function EvidenceStrip({ event, media, compact }: EvidenceStripPr
   if (!cited.wikipedia || !cited.extract) {
     return (
       <div style={box}>
-        <div style={{ font: '400 11px/1.7 ' + MONO, color: ink(4), overflowWrap: 'anywhere' }}>
+        <div style={{ font: '400 13px/1.7 ' + MONO, color: ink(4), overflowWrap: 'anywhere' }}>
           {event.source || cited.title || 'Source'}
           {' · '}<a href={cited.url} target="_blank" rel="noopener" style={{ color: ink(3) }}>read at source ↗</a>
         </div>
@@ -91,7 +91,7 @@ export default function EvidenceStrip({ event, media, compact }: EvidenceStripPr
     <div style={box}>
       <Gap title={cited.title} />
       <Disclosure>
-        <p style={{ margin: '8px 0 0', font: '400 13px/1.55 ' + SERIF, color: ink(3), textWrap: 'pretty' }}>
+        <p style={{ margin: '8px 0 0', font: '400 15.5px/1.55 ' + SERIF, color: ink(3), textWrap: 'pretty' }}>
           {cited.extract}
         </p>
       </Disclosure>

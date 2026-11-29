@@ -43,7 +43,7 @@ const Lead = ({ event, extract }: { event: Event; extract: string }) => {
   const set = new Set(hits);
   const parts = splitSentences(extract);
   return (
-    <p style={{ margin: '10px 0 0', font: '400 14px/1.65 ' + SERIF, color: ink(3), textWrap: 'pretty' }}>
+    <p style={{ margin: '10px 0 0', font: '400 16px/1.65 ' + SERIF, color: ink(3), textWrap: 'pretty' }}>
       {parts.map((s, i) => (
         <span key={i} style={set.has(s) ? { background: 'rgba(243,240,234,0.1)', color: INK, padding: '1px 3px', borderRadius: 2 } : undefined}>{s}{' '}</span>
       ))}
@@ -64,7 +64,7 @@ const SourceBlock = ({ src, event, page }: { src: Source; event: Event; page: Sh
         {supports && <span style={{ ...micro(1), color: STRING_INK, letterSpacing: '0.14em' }}>supports the claim</span>}
         {src.legacy && <span style={micro(5)}>cited, not yet quoted</span>}
       </div>
-      <a href={src.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ display: 'inline-block', marginTop: 8, font: '400 16px/1.3 ' + SERIF, color: INK, letterSpacing: '-0.015em', textDecoration: 'none' }}>
+      <a href={src.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ display: 'inline-block', marginTop: 8, font: '400 18.5px/1.3 ' + SERIF, color: INK, letterSpacing: '-0.015em', textDecoration: 'none' }}>
         {src.title || src.publisher} ↗
       </a>
       {src.quote && <Quote tone={supports ? 'claim' : 'context'} top={9}>{src.quote}</Quote>}
@@ -183,10 +183,10 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           <div style={{ flex: '1 1 340px', minWidth: 0 }}>
             <CardTriple event={event} size={embedded ? 'panel' : 'page'} as={embedded ? 'h2' : 'h1'} />
             {event.firsts && <div style={{ marginTop: 12 }}><First>{event.firsts}</First></div>}
-            <p style={{ margin: '16px 0 0', font: '400 clamp(15px,1.6vw,18px)/1.6 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>{event.summary}</p>
+            <p style={{ margin: '16px 0 0', font: '400 clamp(17px,1.6vw,19.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>{event.summary}</p>
             <Reading event={event} size="lg" maxWidth="50ch" style={{ margin: '16px 0 0' }} />
             {basedOn && (
-              <div style={{ margin: '16px 0 0', ...micro(5), textTransform: 'none', letterSpacing: '0.06em', font: '400 11px/1.6 ' + MONO, overflowWrap: 'anywhere' }}>
+              <div style={{ margin: '16px 0 0', ...micro(5), textTransform: 'none', letterSpacing: '0.06em', font: '400 13px/1.6 ' + MONO, overflowWrap: 'anywhere' }}>
                 Based on · <a href={basedOn.url} target="_blank" rel="noopener" className="ix" style={{ color: ink(3) }}>{basedOn.publisher || basedOn.title}{basedOn.title && basedOn.publisher ? ', ' + basedOn.title : ''}</a>{basedOn.date ? ' · ' + dayText(basedOn.date) : ''}
               </div>
             )}
@@ -205,13 +205,13 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {detail.length > 0 && (
         <Section id="file" eyebrow="The file" title="What happened, at length" count={detail.length + (detail.length === 1 ? ' paragraph' : ' paragraphs')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '68ch' }}>
-            <p style={{ margin: 0, font: '400 clamp(14.5px,1.3vw,16px)/1.68 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{detail[0]}</p>
+            <p style={{ margin: 0, font: '400 clamp(16.5px,1.3vw,17.5px)/1.68 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{detail[0]}</p>
             {detail.length > 1 && (
               <>
                 <Full>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     {detail.slice(1).map((para, k) => (
-                      <p key={k} style={{ margin: 0, font: '400 clamp(14.5px,1.3vw,16px)/1.68 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{para}</p>
+                      <p key={k} style={{ margin: 0, font: '400 clamp(16.5px,1.3vw,17.5px)/1.68 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{para}</p>
                     ))}
                   </div>
                 </Full>
@@ -241,10 +241,10 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
               return (
                 <div key={lead.id} style={{ borderLeft: '2px solid ' + hue, paddingLeft: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap' }}>
-                    <Link to={{ view: 'lead', id: lead.id, hash: 'rung-' + (index + 1) }} className="ix-ref" style={{ font: '400 18px/1.25 ' + SERIF, color: INK }}>{lead.title} →</Link>
+                    <Link to={{ view: 'lead', id: lead.id, hash: 'rung-' + (index + 1) }} className="ix-ref" style={{ font: '400 20.5px/1.25 ' + SERIF, color: INK }}>{lead.title} →</Link>
                     <span style={{ ...micro(4), color: hue }}>Rung {index + 1} of {lead.rungs.length} · {rung.label}</span>
                   </div>
-                  <p style={{ margin: 0, font: '400 14px/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{full && full.rungs[index].text}</p>
+                  <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '62ch', textWrap: 'pretty' }}>{full && full.rungs[index].text}</p>
                   <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'baseline' }}>
                     {prevR && graph.index[prevR.event] && <Link to={{ view: 'card', id: prevR.event }} className="ix-ref" style={micro(4)}>← {graph.index[prevR.event].year} · {prevR.label}</Link>}
                     {nextR && graph.index[nextR.event] && <Link to={{ view: 'card', id: nextR.event }} className="ix-ref" style={micro(4)}>{graph.index[nextR.event].year} · {nextR.label} →</Link>}
@@ -262,8 +262,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {asked.map(({ question, note }) => (
               <li key={question.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <Link to={{ view: 'question', id: question.id }} className="ix-ref" style={{ font: '400 18px/1.3 ' + SERIF, color: INK }}>{question.question} →</Link>
-                <span style={{ font: '400 14px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
+                <Link to={{ view: 'question', id: question.id }} className="ix-ref" style={{ font: '400 20.5px/1.3 ' + SERIF, color: INK }}>{question.question} →</Link>
+                <span style={{ font: '400 16px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
               </li>
             ))}
           </ul>
@@ -275,8 +275,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {checked.map(({ check, note }) => (
               <li key={check.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <Link to={{ view: 'check', id: check.id }} className="ix-ref" style={{ font: '400 18px/1.3 ' + SERIF, color: INK }}>{check.title} →</Link>
-                <span style={{ font: '400 14px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
+                <Link to={{ view: 'check', id: check.id }} className="ix-ref" style={{ font: '400 20.5px/1.3 ' + SERIF, color: INK }}>{check.title} →</Link>
+                <span style={{ font: '400 16px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
               </li>
             ))}
           </ul>
@@ -289,8 +289,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
             {foretold.map(({ prediction, note }) => (
               <li key={prediction.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span style={{ ...micro(4), letterSpacing: '0.12em' }}>{prediction.who} · {prediction.said.slice(0, 4)} · {FORETOLD[prediction.verdict].label}</span>
-                <Link to={{ view: 'prediction', id: prediction.id }} className="ix-ref" style={{ font: '400 18px/1.3 ' + SERIF, color: INK }}>{prediction.title} →</Link>
-                <span style={{ font: '400 14px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
+                <Link to={{ view: 'prediction', id: prediction.id }} className="ix-ref" style={{ font: '400 20.5px/1.3 ' + SERIF, color: INK }}>{prediction.title} →</Link>
+                <span style={{ font: '400 16px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
               </li>
             ))}
           </ul>
@@ -303,8 +303,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
             {pledged.map(({ pledge, note }) => (
               <li key={pledge.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span style={{ ...micro(4), letterSpacing: '0.12em' }}>{pledge.who} · {pledge.said.slice(0, 4)} · {PLEDGED[pledge.verdict].label}</span>
-                <Link to={{ view: 'promise', id: pledge.id }} className="ix-ref" style={{ font: '400 18px/1.3 ' + SERIF, color: INK }}>{pledge.title} →</Link>
-                <span style={{ font: '400 14px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
+                <Link to={{ view: 'promise', id: pledge.id }} className="ix-ref" style={{ font: '400 20.5px/1.3 ' + SERIF, color: INK }}>{pledge.title} →</Link>
+                <span style={{ font: '400 16px/1.5 ' + SERIF, color: ink(3), fontStyle: 'italic' }}>{note}</span>
               </li>
             ))}
           </ul>
@@ -322,7 +322,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
                   <Link to={{ view: 'board', clue: { from: a.id, to: event.id } }}>
                     <Claim tone={accent(graph.index[a.id].category, 0)}>{a.claim}</Claim>
                   </Link>
-                  {a.noted && <p style={{ margin: 0, font: '400 12.5px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(a.id, event.id)}</p>}
+                  {a.noted && <p style={{ margin: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(a.id, event.id)}</p>}
                 </div>
               )) : <div style={micro(5)}>Nothing on the board is argued to have caused this.</div>}
             </div>
@@ -334,7 +334,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
                     <Claim tone={tone}>{a.claim}</Claim>
                   </Link>
                   <Ref event={graph.index[a.id]} to={{ view: 'card', id: a.id }} />
-                  {a.noted && <p style={{ margin: 0, font: '400 12.5px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(event.id, a.id)}</p>}
+                  {a.noted && <p style={{ margin: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(event.id, a.id)}</p>}
                 </div>
               )) : <div style={micro(5)}>Nothing on the board is argued to follow from this.</div>}
             </div>
@@ -389,7 +389,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
             </>
           )}
           {strength.state !== 'quoted' && sources.length > 0 && (
-            <p style={{ margin: '16px 0 0', font: '400 11.5px/1.7 ' + MONO, color: ink(5), maxWidth: '70ch' }}>
+            <p style={{ margin: '16px 0 0', font: '400 13.5px/1.7 ' + MONO, color: ink(5), maxWidth: '70ch' }}>
               This entry is cited but not yet quoted: no source on it carries a verbatim line supporting the claim. Until a source has been read and the line chosen, treat the citations as background.
             </p>
           )}
@@ -398,7 +398,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
 
       {event.future && (
         <Section id="scenario" eyebrow="A scenario" title="Not a record">
-          <p style={{ margin: 0, font: '400 14px/1.6 ' + SANS, color: ink(4), maxWidth: '60ch' }}>
+          <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '60ch' }}>
             Everything past {NOW} is a scenario. It carries a confidence rather than a citation, and the year is a placeholder — read the confidence, not the date. Whether anything on the board argues for it is shown above.
           </p>
         </Section>
@@ -407,13 +407,13 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {/* How to cite it: the credit the licence asks for, written out. */}
       {!embedded && (
         <Section id="cite" eyebrow="On the record" title="Cite this card">
-          <p style={{ margin: 0, font: '400 13.5px/1.6 ' + SANS, color: ink(3), maxWidth: '72ch', overflowWrap: 'anywhere' }}>{citation(event, kept)}</p>
-          <pre tabIndex={0} aria-label="The citation as BibTeX" style={{ margin: '14px 0 0', padding: '12px 14px', font: '400 11.5px/1.6 ' + MONO, color: ink(3), background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 2, overflowX: 'auto', maxWidth: '100%' }}>{bibtex(event, kept)}</pre>
+          <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '72ch', overflowWrap: 'anywhere' }}>{citation(event, kept)}</p>
+          <pre tabIndex={0} aria-label="The citation as BibTeX" style={{ margin: '14px 0 0', padding: '12px 14px', font: '400 13.5px/1.6 ' + MONO, color: ink(3), background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 2, overflowX: 'auto', maxWidth: '100%' }}>{bibtex(event, kept)}</pre>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
             <CopyText text={citation(event, kept)} label="Copy citation" />
             <CopyText text={bibtex(event, kept)} label="Copy BibTeX" />
           </div>
-          <p style={{ margin: '14px 0 0', font: '400 11.5px/1.7 ' + MONO, color: ink(5), maxWidth: '72ch' }}>
+          <p style={{ margin: '14px 0 0', font: '400 13.5px/1.7 ' + MONO, color: ink(5), maxWidth: '72ch' }}>
             The board's own words are <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener" className="ix-ref" style={{ color: ink(3) }}>CC BY-NC-ND 4.0</a>: share them with credit, and do not sell or alter them. Quoted sentences remain their publishers'.
           </p>
         </Section>
@@ -424,13 +424,13 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {(kept || !embedded) && (
         <Section>
           {kept && (
-            <p style={{ margin: embedded ? 0 : '0 0 20px', font: '400 11.5px/1.8 ' + MONO, color: ink(4), maxWidth: '72ch', textWrap: 'pretty' }}>
+            <p style={{ margin: embedded ? 0 : '0 0 20px', font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '72ch', textWrap: 'pretty' }}>
               Filed on the board on {dayOf(kept.filed)}{kept.changed !== kept.filed ? <>; last revised on {dayOf(kept.changed)}</> : null}.{' '}
               <Link to={{ view: 'latest', hash: 'changes' }} className="ix-ref" style={{ color: ink(2) }}>What changed lately →</Link>
             </p>
           )}
           {corrected && (
-            <p style={{ margin: embedded ? '12px 0 0' : '0 0 20px', font: '400 11.5px/1.8 ' + MONO, color: ink(4), maxWidth: '72ch', textWrap: 'pretty' }}>
+            <p style={{ margin: embedded ? '12px 0 0' : '0 0 20px', font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '72ch', textWrap: 'pretty' }}>
               Corrected {corrected.n === 1 ? 'once' : corrected.n + ' times'}, most recently on {dayOf(corrected.date)}.{' '}
               <Link to={atRegister(corrected.id, corrected.page)} className="ix-ref" style={{ color: ink(2) }}>What was corrected, and why →</Link>
             </p>

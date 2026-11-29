@@ -67,7 +67,7 @@ export function ClockKey({ from, to }: { from?: number; to?: number }) {
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}>{el}{text}</span>
   );
   return (
-    <p style={{ margin: 0, display: 'flex', gap: '6px 16px', flexWrap: 'wrap', alignItems: 'center', font: '400 11px/1.6 ' + MONO, color: ink(4) }}>
+    <p style={{ margin: 0, display: 'flex', gap: '6px 16px', flexWrap: 'wrap', alignItems: 'center', font: '400 13px/1.6 ' + MONO, color: ink(4) }}>
       {item(<span style={{ width: 8, height: 8, borderRadius: '50%', background: ink(2) }} />, 'said')}
       {item(<span style={{ width: 1, height: 12, background: ink(2) }} />, 'the year it named')}
       {item(<span style={{ width: 8, height: 8, background: GOLD, transform: 'rotate(45deg)' }} />, 'when it came')}

@@ -13,7 +13,7 @@ import { Link, PageHead } from './kit';
 const Section = ({ title, children }: { title: ReactNode; children?: ReactNode }) => (
   <section style={{ marginBottom: 44, maxWidth: '68ch' }}>
     <h2 style={{ margin: '0 0 14px', font: '400 clamp(20px,2.4vw,26px)/1.1 ' + SERIF, letterSpacing: '-0.02em', color: INK }}>{title}</h2>
-    <div style={{ font: '400 14.5px/1.7 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{children}</div>
+    <div style={{ font: '400 16.5px/1.7 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{children}</div>
   </section>
 );
 
@@ -48,8 +48,8 @@ function About() {
 
         <Section title="The leads">
           A lead follows one question through the record, rung by rung: how far machines got at
-          mathematics, at games, at gaming their own tests, how cheap an answer became, and what
-          people tell a machine that talks like a friend.
+          mathematics, at games, at gaming their own tests and at finding the flaws in software, how
+          cheap an answer became, and what people tell a machine that talks like a friend.
           There are {LEADS.length}, with {LEADS.reduce((n, l) => n + l.rungs.length, 0)} rungs between them, and every rung is a card
           on the board. A rung is a level reached, not a cause: where two rungs are also joined by a
           string, the step carries the string's claim; where they are not, the lead is the only
@@ -121,7 +121,7 @@ function About() {
         </Section>
       </div>
 
-      <div style={{ borderTop: RULE, paddingTop: 20, font: '400 11px/1.8 ' + MONO, color: ink(5), maxWidth: '64ch' }}>
+      <div style={{ borderTop: RULE, paddingTop: 20, font: '400 13px/1.65 ' + MONO, color: ink(5), maxWidth: '64ch' }}>
         <span style={{ color: INK }}>Licence.</span> The board's own text — entries, readings, case notes, leads, files, glossary —
         is <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>:
         share it with credit, do not sell it, do not alter it. The code is
