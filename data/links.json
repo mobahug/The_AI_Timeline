@@ -1620,5 +1620,35 @@
     "from": "researchers-using-ai-find-two-critical-flaws-in-php",
     "to": "an-open-model-turns-firefox-fixes-into-exploits",
     "claim": "used frontier models, eight days before an open one managed"
+  },
+  {
+    "from": "the-four-colour-theorem-by-computer",
+    "to": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+    "claim": "first asked the question, checked but unread, put to",
+    "note": "Appel and Haken's proof could be checked only by running it, and many mathematicians would not call it a proof. Alpöge's is the same case at scale: 17 million lines that programs accept and no person has read through; its author says he has not yet mastered the mathematics around it."
+  },
+  {
+    "from": "navier-stokes-falls-to-ten-thousand-agents",
+    "to": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+    "claim": "taught the checkers what to ask of",
+    "note": "The Navier–Stokes formalisation was challenged on whether the Lean statement matched the written theorem. Ten weeks on, the Lean bodies' first certified point was that the statement proved is the one Mathlib already held, compared by two independent tools. Alpöge is on both cards: with Tristan Buckmaster he announced the Euler result twelve hours before OpenAI's claim."
+  },
+  {
+    "from": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+    "to": "a-machine-assisted-proof",
+    "claim": "leaves acceptance, not checking, as the open question in",
+    "note": "The scenario turns on who referees and who is credited when a machine finds a proof. Here the checking took a day and the refereeing has not begun; the Clay Institute's rules wait for publication, two years and general acceptance."
+  },
+  {
+    "from": "alphafold-2",
+    "to": "alphagenome-2-predicts-variants-by-cell-type",
+    "claim": "set the pattern, a lab's model handed to biologists, for",
+    "note": "AlphaFold 2 predicted a protein's shape from its sequence and was given to researchers as a tool. AlphaGenome 2 comes from the same laboratory and works the same way on a different question: what a change in non-coding DNA does, in which cell."
+  },
+  {
+    "from": "alphagenome-2-predicts-variants-by-cell-type",
+    "to": "an-ai-designed-drug-is-approved",
+    "claim": "narrows the search for targets ahead of",
+    "note": "Knowing which variant acts on which gene in which cell is the step before choosing a drug target. The model is a research tool, not validated for clinical use, and nothing on this card is a drug."
   }
 ]

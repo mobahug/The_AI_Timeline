@@ -260,6 +260,12 @@
       "what": "Whether any of the breached platforms publishes technical evidence that AI agents ran the break-ins.",
       "event": "wiz-names-a-black-october-for-ai-developer-platforms",
       "evidence": "none of them had published technical evidence for it"
+    },
+    {
+      "id": "clay-rules-on-riemann",
+      "what": "Whether a readable account of the Lean proof of the Riemann hypothesis is published and refereed, and what the Clay Institute then does.",
+      "event": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+      "evidence": "its published rules consider a solution only after publication in a qualifying outlet, two years, and general acceptance"
     }
   ]
 }

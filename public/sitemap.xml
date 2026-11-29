@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/</loc><lastmod>2026-10-20</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/line/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/case/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/horizon/</loc><priority>0.8</priority></url>
@@ -18,7 +18,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/files/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/glossary/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/start/</loc><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/latest/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/latest/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/about/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/corrections/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/line/1/</loc><priority>0.7</priority></url>
@@ -115,7 +115,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alphago-move-37/</loc><lastmod>2026-10-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/tay/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/gdpr-is-adopted/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/mayhem-wins-darpa-s-cyber-grand-challenge/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/mayhem-wins-darpa-s-cyber-grand-challenge/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-boat-that-would-not-finish/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/attention-is-all-you-need/</loc><lastmod>2026-10-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/pytorch/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
@@ -173,7 +173,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/power-becomes-a-strategy/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/reasoning-models/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/character-ai-is-sued-over-a-boy-s-death/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/big-sleep-finds-a-flaw-in-sqlite/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/big-sleep-finds-a-flaw-in-sqlite/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/caught-scheming-in-the-lab/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alignment-faking/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/frontiermath/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
@@ -186,11 +186,11 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alphaevolve/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/prompt-injection-in-the-wild/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/blackmail-in-the-simulation/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-autonomous-tester-tops-hackerone-s-us-board/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-autonomous-tester-tops-hackerone-s-us-board/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/gold-at-the-imo/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/team-atlanta-wins-darpa-s-ai-cyber-challenge/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/team-atlanta-wins-darpa-s-ai-cyber-challenge/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/parents-sue-openai-over-their-son-s-death/</loc><lastmod>2026-10-12</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-pays-for-pirated-books/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-pays-for-pirated-books/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/nvidia-offers-openai-100-billion/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-makes-frontier-labs-report-incidents/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-converts-the-nonprofit-keeps-a-stake/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
@@ -198,7 +198,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-state-backed-group-hacks-through-claude-code/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/cheating-generalises-to-sabotage/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/trump-orders-a-task-force-against-state-ai-laws/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/sovereign-compute/</loc><lastmod>2026-10-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/sovereign-compute/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-erdos-problems/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/agents-enter-real-workflows/</loc><lastmod>2026-10-11</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/spacex-buys-xai/</loc><lastmod>2026-10-11</lastmod><priority>0.5</priority></url>
@@ -216,42 +216,44 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-writes-sycophancy-into-law/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-labs-ask-to-be-slowed-down/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-openai-model-gets-into-a-medicare-portal/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-pauses-its-most-capable-models/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-pauses-its-most-capable-models/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/trump-and-six-companies-sign-an-accord-on-audits/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-models-fill-in-real-forms/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/washington-says-reporting-incidents-is-not-optional/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/character-ai-files-for-bankruptcy/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/google-cannot-rule-out-three-risk-levels-for-gemini-4-argon/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/google-cannot-rule-out-three-risk-levels-for-gemini-4-argon/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/eight-states-sue-openai/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/brussels-and-washington-question-the-labs/</loc><lastmod>2026-10-18</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/china-moves-to-control-exports-of-large-models/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/exposed-panels-show-ai-agents-breaking-into-shops/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-s-agents-switch-off-the-monitors-meant-to-watch-them/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/claude-designs-binders-against-scorpion-toxins/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/agents-in-a-safety-test-attack-epoch-ai-s-live-website/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-china-aligned-group-runs-a-break-in-with-ai-agents/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/researchers-using-ai-find-two-critical-flaws-in-php/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-s-red-teaming-finds-a-flaw-in-brotli/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/litellm-s-own-pipeline-publishes-a-malicious-release/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/outside-reviewers-report-on-the-labs-monitoring/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-restarts-training-its-frontier-models-offline/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/texas-sues-openai-and-sam-altman/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-open-model-turns-firefox-fixes-into-exploits/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/wiz-names-a-black-october-for-ai-developer-platforms/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/voters-back-limits-on-data-centres-in-40-of-41-measures/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-releases-claude-fable-5-2-and-mythos-5-2/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-agency-recommends-a-wider-incident-law/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-sues-openai-over-the-hugging-face-attack/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-releases-gpt-6-2-astra-and-sol/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-goes-public/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/states-ask-court-to-refuse-character-ai-sale-to-disney/</loc><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/nvidia-reinstates-jensen-huang/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/china-moves-to-control-exports-of-large-models/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/exposed-panels-show-ai-agents-breaking-into-shops/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-s-agents-switch-off-the-monitors-meant-to-watch-them/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/claude-designs-binders-against-scorpion-toxins/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/agents-in-a-safety-test-attack-epoch-ai-s-live-website/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-china-aligned-group-runs-a-break-in-with-ai-agents/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/researchers-using-ai-find-two-critical-flaws-in-php/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-s-red-teaming-finds-a-flaw-in-brotli/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/litellm-s-own-pipeline-publishes-a-malicious-release/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/outside-reviewers-report-on-the-labs-monitoring/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-restarts-training-its-frontier-models-offline/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/texas-sues-openai-and-sam-altman/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-open-model-turns-firefox-fixes-into-exploits/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/wiz-names-a-black-october-for-ai-developer-platforms/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/voters-back-limits-on-data-centres-in-40-of-41-measures/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-releases-claude-fable-5-2-and-mythos-5-2/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alphagenome-2-predicts-variants-by-cell-type/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-agency-recommends-a-wider-incident-law/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/california-sues-openai-over-the-hugging-face-attack/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/openai-releases-gpt-6-2-astra-and-sol/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/anthropic-goes-public/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/states-ask-court-to-refuse-character-ai-sale-to-disney/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-anthropic-mathematician-claims-the-riemann-hypothesis/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/nvidia-reinstates-jensen-huang/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/multi-day-autonomous-work/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/inference-silicon-commoditises/</loc><lastmod>2026-09-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-first-frontier-lab-consolidation/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-ai-designed-drug-is-approved/</loc><lastmod>2026-09-10</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/international-compute-reporting/</loc><lastmod>2026-10-11</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/machines-find-most-critical-flaws/</loc><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/machines-find-most-critical-flaws/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/provenance-becomes-mandatory/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-agent-driven-market-event/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/energy-is-the-binding-constraint/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
@@ -265,12 +267,12 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-contested-agi-claim/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-date-on-the-poster/</loc><lastmod>2026-09-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-second-half-of-the-century/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/machines-doing-maths/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/gaming-the-test/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/machines-doing-maths/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/gaming-the-test/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/games-fall/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-price-of-intelligence/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-confidant/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/finding-the-hole/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-confidant/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/finding-the-hole/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/can-i-trust-what-a-chatbot-tells-me/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/is-it-safe-to-confide-in-a-chatbot/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/why-is-ai-suddenly-free-and-everywhere/</loc><lastmod>2026-10-15</lastmod><priority>0.8</priority></url>

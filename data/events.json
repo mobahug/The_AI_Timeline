@@ -16626,6 +16626,96 @@
     ]
   },
   {
+    "id": "alphagenome-2-predicts-variants-by-cell-type",
+    "year": 2026,
+    "date": "2026-11-11",
+    "category": "research",
+    "title": "AlphaGenome 2 predicts what DNA variants do in specific cell types",
+    "summary": "Google DeepMind's DNA model, trained on more than 100 million single-cell profiles, finds about twice as many expression-changing variants as its predecessor. At high precision it still misses most of them.",
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+    "why": "Most variants tied to disease lie outside genes, in DNA that controls when genes are switched on, and they act in some cells and not in others. The first AlphaGenome could not say which cells; this one takes the cell type as an input. It is a prediction tool for research, and its own authors set out the limits: a minority of known causal variants recovered at high precision, and patterns learned from cells at rest. \"Virtual cell\" is where the team's leader says such models could one day feed in. It does not describe this one.",
+    "figures": [
+      {
+        "label": "Trained on",
+        "value": "more than 100 million single-cell profiles across 68 tissues, with bulk data, human and mouse"
+      },
+      {
+        "label": "Input",
+        "value": "a million letters of DNA and one condition: a tissue, a cell type or a cell state"
+      },
+      {
+        "label": "Causal variants found",
+        "value": "30% against 16% for the earlier model, on a map of 28 immune cell types"
+      },
+      {
+        "label": "Cell types",
+        "value": "637 human and 311 mouse in training, Nature reports"
+      },
+      {
+        "label": "Access",
+        "value": "an API for non-commercial research; commercial use in private preview"
+      },
+      {
+        "label": "Not shown",
+        "value": "clinical use, which DeepMind rules out; responses to a gene knockout"
+      }
+    ],
+    "detail": [
+      "On 11 November 2026 Google DeepMind announced AlphaGenome 2, the successor to the DNA sequence model it launched in 2025. The first model read a million letters of DNA and predicted, all at once, what thousands of experiments would measure in bulk tissue, which averages over many kinds of cell. The new one is conditional: alongside the same million letters it is given one tissue, cell type or cell state, and predicts for that alone. A scientist can also supply a small single-cell sample of a state the model never saw in training and have it predict for that. DeepMind says the model was trained on more than 100 million individual cell profiles across 68 tissues; the same post elsewhere says over 107 million, which is the preprint's figure for human profiles. Demis Hassabis is among the preprint's authors.",
+      "The headline claim is DeepMind's own: nearly twice as many variants that change gene expression identified as by its previous model. On a single-cell map of 28 immune cell types, the company says, that is 30% of causal variants against 16% for the first AlphaGenome fine-tuned on single-cell data; the preprint adds that both figures are recall at 90% precision. As a demonstration the team reproduced a finding of 2024, that a variant far from any gene drives inflammatory bowel disease by overactivating the gene ETS2 in immune cells of the gut. James Lee of the Francis Crick Institute, who led that study and is not an author of this one, told Nature that the model reached in 30 minutes an answer that took his team a year and a half of experiments, and that the first model's blindness to cell type had made it of little use to them. DeepMind dates the release to 11 November; bioRxiv's page says the preprint was posted on 17 November. It has not been peer reviewed.",
+      "The limits are in the preprint. At high precision the model recovers only a minority of the variants that fine-mapping studies single out as causal. It can underestimate effects for variants outside accessible chromatin, at very distant elements, or acting after transcription. And because it learns from cells observed at steady state, the authors write, it remains unclear whether it can predict how a cell responds to a gene knockout or a change of state. DeepMind says the model is for research use only and has not been validated or approved for clinical or diagnostic purposes. \"Virtual cell\" belongs to the future tense: Žiga Avsec, who leads the team, told The Verge that models like this one could in the longer term feed into efforts to build virtual cells, and that the new model costs more to run than the old and does not replace it. Predicting how one cell type reads a stretch of DNA is not simulating a cell. The board strings the card from AlphaFold 2, the same laboratory's first model handed to biologists as a working tool."
+    ],
+    "people": [
+      "demis-hassabis"
+    ],
+    "orgs": [
+      "google-deepmind"
+    ],
+    "terms": [
+      "deep-learning",
+      "training-data"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Google DeepMind",
+        "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+        "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+        "date": "2026-11-11",
+        "quote": "AlphaGenome 2 identifies nearly twice as many variants that change gene expression in cells, compared to our previous state-of-the-art model.",
+        "supports": "claim"
+      },
+      {
+        "kind": "paper",
+        "publisher": "bioRxiv (Gayoso et al., Google DeepMind)",
+        "title": "AlphaGenome 2 predicts regulatory activity and variant effects across cell states",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857v1.full",
+        "date": "2026-11-17",
+        "quote": "At high precision, AlphaGenome 2 recovers only a minority of fine-mapped eQTLs and putatively causal GWAS variants.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Nature",
+        "title": "DeepMind’s ultra-powerful AI for genome mapping wows scientists",
+        "url": "https://www.nature.com/articles/d41586-026-03673-0",
+        "date": "2026-11-11",
+        "quote": "They’ve managed to figure out the answer in 30 minutes, and it took us a year and a half of experiments",
+        "supports": "context"
+      },
+      {
+        "kind": "article",
+        "publisher": "The Verge",
+        "title": "Google’s AlphaGenome 2 zooms in on the cellular roots of disease",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1031524/google-deepmind-alphagenome-2-genetic-ai-model",
+        "date": "2026-11-11",
+        "quote": "Longer term, he said models like AlphaGenome 2 could feed into efforts to create “virtual cells,” digital simulations designed to mimic biological systems.",
+        "supports": "context"
+      }
+    ]
+  },
+  {
     "id": "california-agency-recommends-a-wider-incident-law",
     "year": 2026,
     "date": "2026-11-16",
@@ -17040,6 +17130,109 @@
         "url": "https://blog.character.ai/chapter-11-update-and-transaction-notice/",
         "date": "2026-11-05",
         "quote": "The deadline to submit a bid for any Assets is November 24, 2026 at 12:00 p.m. (ET).",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+    "year": 2026,
+    "date": "2026-11-20",
+    "category": "research",
+    "title": "An Anthropic mathematician claims the Riemann hypothesis, in Lean",
+    "summary": "Levent Alpöge says he and Claude proved the Riemann hypothesis, and releases only Lean code. Lean's keepers certify the code within a day; no mathematician has read the proof, and Clay has not ruled.",
+    "source": "Levent Alpöge",
+    "url": "https://alpo.ge/remark.pdf",
+    "why": "Three things are being called proof here, and they are not the same. The claim is Alpöge's. The machine check is the Lean community's, and it ties the theorem to a statement written and vetted before the proof existed, which is the point on which the Navier–Stokes formalisation was challenged. Acceptance is a third thing: no person has read the argument through, there is no paper and no referee, and the Clay Institute's rules start their clock at publication. The question of 1976, whether a proof nobody can read is a proof, is now being asked of the best-known open problem in mathematics.",
+    "figures": [
+      {
+        "label": "Claimed",
+        "value": "20 November 2026, by Levent Alpöge of Anthropic, in a four-page note; no written proof"
+      },
+      {
+        "label": "Size",
+        "value": "17 million lines of Lean as released; about 300,000, or 76,000 compact, in the version of 25 November"
+      },
+      {
+        "label": "Machine-checked",
+        "value": "21 November: the Lean FRO and the Mathlib Initiative certify the statement and the proof"
+      },
+      {
+        "label": "Read by a mathematician",
+        "value": "not yet, by the shorter version's own README; no paper comes with it"
+      },
+      {
+        "label": "Covers",
+        "value": "the Riemann hypothesis and the generalised one for Dirichlet L-functions; the extended hypothesis is not claimed"
+      },
+      {
+        "label": "Prize",
+        "value": "$1 million; Clay has made no ruling, and its rules ask for publication, two years and general acceptance"
+      }
+    ],
+    "detail": [
+      "On 20 November 2026 Levent Alpöge, a number theorist on Anthropic's technical staff, posted a four-page note saying he believed he had, working with Claude, found a proof of the Riemann hypothesis, the conjecture of 1859 about the zeros of the zeta function, which governs how the primes are spread. The method, he wrote, reached the generalised hypothesis for Dirichlet L-functions as well; the extended hypothesis he expected to follow with more time. He published no written argument, only Lean code: 17 million lines of it, by the Lean community's count. The note says he was presenting a complete argument before he had mastered the mathematics around it, and that he chose to release Lean alone in place of a machine-written text. Its footnote about a draft of more than 250,000 pages was reported as fact until, Quanta Magazine reports, he said he had been joking. The note dates the work from 6 October and says the proof came together late on the Sunday before the announcement, when he messaged Dario Amodei to ask about announcing it. He writes of Claude and names no version; Terence Tao describes it as an internal AI model. Anthropic did not answer the Associated Press's request for comment, and the board found no announcement of the proof on Anthropic's own site.",
+      "What has been verified is the code. On 21 November the Lean Focused Research Organization and the Mathlib Initiative, the bodies that look after the Lean language and its mathematics library, said in a joint statement that they had full confidence the proof was correct. They certified four things: that the statement proved is the Riemann hypothesis as Mathlib already defined it, a definition vetted by experts in Lean and number theory; that the library compiles, as dozens of people had reproduced; that two independent comparison tools found the theorem proved to be exactly that statement; and that Lean's own kernel and several independently written checkers accept the exported proof. Andrew Sutherland of MIT published the logs of his own runs. That is every logical step checked by programs against a fixed formal statement, and reproduced by many hands. It is not a mathematician following the argument. On 25 November Luke Sernau of Anthropic published a shorter version made with colleagues and Claude, about 300,000 lines in a readable edition and 76,000 in a compact one, proving the same five theorems; its README says the proof has passed machine checks only. The joint statement speaks of the Riemann hypothesis alone; the generalised result is among the five.",
+      "The coverage splits on one word. Scientific American headed its report that the proof is true and that independent mathematicians confirm it. The Conversation, in an article phys.org republished, answered the question of whether the hypothesis has been proven with \"Not quite\", and Nature wrote that the claims would need rigorous checking. The two sides are describing different things, and the card follows the primary accounts: machine-checked, yes; understood or accepted by mathematicians, not yet. Martin Bridson, president of the Clay Mathematics Institute, said in a statement the Associated Press carried that the journey from the announcement to real understanding would be long and difficult. The Institute has posted no ruling, and its published rules consider a solution only after publication in a qualifying outlet, two years, and general acceptance. Hours after Alpöge's note, Nature reports, Ravi Vakil of Stanford, president of the American Mathematical Society, released a 940-page manuscript by Alessandro Masullo, a proposed proof of the generalised hypothesis made, he said, with no AI; by Vakil's account in Quanta Magazine, Brian Conrad had been reading it for months, and The Conversation reports that potential problems were found within hours. Neither proof has been refereed. The board strings the card from the four-colour theorem, where the argument about unread proofs began, and from the Navier–Stokes claim of September, where a Lean check was first disputed."
+    ],
+    "people": [
+      "terence-tao",
+      "dario-amodei"
+    ],
+    "orgs": [
+      "anthropic",
+      "clay-mathematics-institute",
+      "mit",
+      "stanford"
+    ],
+    "terms": [
+      "formal-verification",
+      "large-language-model"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Levent Alpöge",
+        "title": "Untitled note announcing the proof (remark.pdf)",
+        "url": "https://alpo.ge/remark.pdf",
+        "date": "2026-11-20",
+        "quote": "I am presenting the world with a complete argument before having mastered a massive neighbourhood around its mathematics.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Lean FRO and Mathlib Initiative (Lean community blog)",
+        "title": "Lean verification of the Riemann Hypothesis",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "date": "2026-11-21",
+        "quote": "We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Luke Sernau, Anthropic (GitHub)",
+        "title": "GRH for Dirichlet L-functions, in Lean 4",
+        "url": "https://github.com/lsernau/grh-lean",
+        "date": "2026-11-25",
+        "quote": "The proof has passed machine checks only, listed in each folder's README. No mathematician has read it through, and no paper comes with it.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Associated Press (ABC News)",
+        "title": "Anthropic worker claims to have solved a Holy Grail of math problems with AI's help",
+        "url": "https://abcnews.com/Technology/wireStory/anthropic-worker-claims-solved-holy-grail-math-problems-138338426",
+        "date": "2026-11-20",
+        "quote": "But the journey from today’s announcement to a place of real understanding will be long and difficult.",
+        "supports": "context"
+      },
+      {
+        "kind": "article",
+        "publisher": "The Conversation",
+        "title": "‘The sacred object in mathematics’: the Riemann hypothesis, AI and a proof no human can read",
+        "url": "https://theconversation.com/the-sacred-object-in-mathematics-the-riemann-hypothesis-ai-and-a-proof-no-human-can-read-297276",
+        "date": "2026-11-23",
+        "quote": "There may be problems with how a proof is formalised, and mathematicians generally agree that a Lean formalisation alone is not enough to confirm a proof.",
         "supports": "context"
       }
     ]
