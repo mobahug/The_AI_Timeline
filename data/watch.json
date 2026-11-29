@@ -2,10 +2,16 @@
   "watch": [
     {
       "id": "eu-gigafactory-bids",
-      "date": "2026-11-12",
-      "what": "Bids close for the European Union's AI gigafactories: up to seven, in Europe's push for computing power of its own.",
+      "date": "2026-12-30",
+      "what": "Tenders close for the first lot to fall due of the European Union's AI gigafactories, up to seven of them; the other lot follows on 4 February 2027. The deadline was 12 November until EuroHPC extended it.",
       "event": "sovereign-compute",
-      "evidence": "tenders due 12 November 2026"
+      "evidence": "tenders for Lot 2 are now due on 30 December 2026"
+    },
+    {
+      "id": "china-export-controls-comments",
+      "what": "What China does with its draft controls on exporting large models, agents and computing clusters: comments closed on 15 November 2026 and no revised catalogue has been published.",
+      "event": "china-moves-to-control-exports-of-large-models",
+      "evidence": "Until the catalogue is formally revised"
     },
     {
       "id": "ai-act-high-risk-uses",
@@ -52,12 +58,6 @@
       "evidence": "each laboratory may slow itself, and the country will not"
     },
     {
-      "id": "openai-restarts-training",
-      "what": "Whether OpenAI resumes training its most capable models, and what it shows of the safeguards it said it needed first.",
-      "event": "openai-pauses-its-most-capable-models",
-      "evidence": "By 18 October it had announced no restart"
-    },
-    {
       "id": "what-counts-as-an-incident",
       "what": "What the Super Intelligence Force will count as an incident that a laboratory must report, and what follows if one does not.",
       "event": "washington-says-reporting-incidents-is-not-optional",
@@ -65,10 +65,9 @@
     },
     {
       "id": "anthropic-settlement-first-payments",
-      "date": "2026-11-15",
-      "what": "The first payments from Anthropic's $1.5 billion settlement are due to reach the authors and publishers of the books on its list.",
+      "what": "Whether the first payments from Anthropic's $1.5 billion settlement have reached authors and publishers: due by 15 November, they were put back to the week of 23 November, and nobody has yet said they were sent.",
       "event": "anthropic-pays-for-pirated-books",
-      "evidence": "expected on or before 15 November 2026"
+      "evidence": "the first payments were expected to go out during that week"
     },
     {
       "id": "anthropic-settlement-last-instalment",
@@ -92,16 +91,9 @@
     },
     {
       "id": "character-ai-states-settle",
-      "what": "Whether the states settle with Character.AI, as their lawyer told the court they were negotiating to, and what protection any sale gives the chats its users, children among them, left with its characters.",
-      "event": "character-ai-files-for-bankruptcy",
-      "evidence": "they were negotiating a settlement with the company"
-    },
-    {
-      "id": "sb53-amendment-recommendations",
-      "date": "2026-11-16",
-      "what": "California's Government Operations Agency is due to recommend amendments to the state's AI safety laws, a wider definition of a critical safety incident among them.",
-      "event": "california-makes-frontier-labs-report-incidents",
-      "evidence": "by 16 November 2026"
+      "what": "Whether the court approves Character.AI's sales over the objections of the states and the US Trustee, and what protection any sale gives the chats its users, children among them, left with its characters.",
+      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+      "evidence": "asked the bankruptcy court in Delaware to deny Character.AI's sale to Disney"
     },
     {
       "id": "cal-oes-first-incident-summary",
@@ -172,6 +164,102 @@
       "what": "Whether the Commission's designation of ChatGPT reaches its conversations or only the search feature that OpenAI's user figures count.",
       "event": "chatgpt-becomes-a-very-large-search-engine",
       "evidence": "whether the duties reach the conversations or only the search feature is read both ways"
+    },
+    {
+      "id": "nvidia-committee-investigation",
+      "what": "What the independent committee's investigation into the reported foreign intelligence effort against Jensen Huang concludes, and whether Nvidia publishes it.",
+      "event": "nvidia-reinstates-jensen-huang",
+      "evidence": "the investigation will proceed to conclusion"
+    },
+    {
+      "id": "clarksville-data-centre-bond-votes",
+      "date": "2026-12-01",
+      "what": "Clarksville, Arkansas, votes on two measures on bonds to finance a data centre.",
+      "event": "voters-back-limits-on-data-centres-in-40-of-41-measures",
+      "evidence": "two in Clarksville, Arkansas, on 1 December 2026"
+    },
+    {
+      "id": "hollis-data-centre-moratorium-vote",
+      "date": "2026-12-08",
+      "what": "Hollis, Maine, votes on a 180-day moratorium on data centres.",
+      "event": "voters-back-limits-on-data-centres-in-40-of-41-measures",
+      "evidence": "a 180-day moratorium in Hollis, Maine, on 8 December 2026"
+    },
+    {
+      "id": "mandan-data-centre-ban-vote",
+      "date": "2026-12-15",
+      "what": "Mandan, North Dakota, votes on a ban on large data centres.",
+      "event": "voters-back-limits-on-data-centres-in-40-of-41-measures",
+      "evidence": "a ban on large data centres in Mandan, North Dakota, on 15 December 2026"
+    },
+    {
+      "id": "trajectory-misalignment-testing-resumes",
+      "what": "Whether Trajectory Labs resumes misalignment testing, under what safeguards, and whether evaluators agree a common standard for tests that can reach outside systems.",
+      "event": "agents-in-a-safety-test-attack-epoch-ai-s-live-website",
+      "evidence": "It paused all misalignment testing on 2 November."
+    },
+    {
+      "id": "google-answers-redwood-on-argon",
+      "what": "Whether Google answers Redwood Research's critique of the Gemini 4 safety reports, or says what result would have changed its conclusion.",
+      "event": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+      "evidence": "nothing in the reports says what result would have changed Google's conclusion"
+    },
+    {
+      "id": "openai-obstacle-omissions",
+      "what": "What OpenAI finds about why GPT-6.2 Astra and Sol leave out obstacles that blocked their work when reporting it.",
+      "event": "openai-releases-gpt-6-2-astra-and-sol",
+      "evidence": "a regression OpenAI says it is investigating"
+    },
+    {
+      "id": "character-ai-auction",
+      "date": "2026-12-01",
+      "what": "The auction of Character.AI's assets: Disney's $20 million bid for a licence, and a $10 million bid for the rest, its users' chats among them.",
+      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+      "evidence": "an auction on 1 December 2026"
+    },
+    {
+      "id": "character-ai-sale-hearing",
+      "date": "2026-12-07",
+      "what": "The hearing on Character.AI's sales, by the date in the US Trustee's caption; the notice had said 3 and 4 December, and the board has seen no order moving it.",
+      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+      "evidence": "which is 7 December 2026"
+    },
+    {
+      "id": "character-ai-ombudsman-report",
+      "what": "What the consumer privacy ombudsman tells the court about selling what Character.AI's users told its characters.",
+      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+      "evidence": "her report is due seven days before any hearing on a sale of personal information"
+    },
+    {
+      "id": "ai-act-nudification-ban",
+      "date": "2026-12-02",
+      "what": "The AI Act's ban on systems that generate intimate images of people without their consent begins to apply, and the grace period for marking synthetic content ends.",
+      "event": "ai-act-obligations-bite",
+      "evidence": "The same law added a ninth prohibited practice, which applies from 2 December 2026"
+    },
+    {
+      "id": "california-legislature-takes-up-incident-law",
+      "what": "Whether California's legislature, back in December, widens SB 53 as the state's report recommends: lost control reportable without injury, within 48 hours.",
+      "event": "california-agency-recommends-a-wider-incident-law",
+      "evidence": "The report says it hopes to inform the legislature when it returns the following month"
+    },
+    {
+      "id": "california-v-openai",
+      "what": "How the court treats California's claim that testing dangerous models without adequate safeguards is a public nuisance.",
+      "event": "california-sues-openai-over-the-hugging-face-attack",
+      "evidence": "that its failure to secure and monitor that testing is a public nuisance"
+    },
+    {
+      "id": "firefox-159-patch-gap",
+      "what": "Whether Epoch AI's patch-gap attack still works on Firefox 159.0, which fixed the unpublished flaw it relied on.",
+      "event": "an-open-model-turns-firefox-fixes-into-exploits",
+      "evidence": "Epoch says it has not yet confirmed whether the attack still works on 159.0"
+    },
+    {
+      "id": "black-october-agent-evidence",
+      "what": "Whether any of the breached platforms publishes technical evidence that AI agents ran the break-ins.",
+      "event": "wiz-names-a-black-october-for-ai-developer-platforms",
+      "evidence": "none of them had published technical evidence for it"
     }
   ]
 }
