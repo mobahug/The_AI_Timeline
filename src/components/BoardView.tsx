@@ -143,6 +143,11 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const current = chain && chain.length ? chain[Math.min(step, chain.length - 1)] : null;
   const chainIds = chain ? [...new Set(chain.flatMap((s) => [s.from, s.to]))] : null;
   const focusId = chain ? null : (pinned || hover);
+  // The drawer opens for a card that was clicked, never for one the pointer
+  // is only passing over: a hover lights the card and its strings on the wall
+  // and leaves the drawer shut, so moving across the board does not throw a
+  // panel up under the pointer.
+  const openId = chain ? null : pinned;
   const active = chain ? chainIds : (focusId ? [focusId, ...(graph.adjacency[focusId] || []).map((a) => a.id)] : null);
   // A walked lead: the ladder is drawn through its rungs in the lead's own hue,
   // and every rung card wears its number.
@@ -744,14 +749,14 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const keys = canHover ? ' · ← → to step · Esc to close' : '';
   const hint = chain
     ? (lead ? 'Following a lead · ' + lead.title : 'Walking a chain') + keys
-    : focusId
-      ? 'Card selected · ' + ((graph.adjacency[focusId] || []).length) + ' strings attached'
+    : openId
+      ? 'Card selected · ' + ((graph.adjacency[openId] || []).length) + ' strings attached'
       : graph.edges.length + ' strings · click a card for what led to it and what followed';
   // A card reached by keyboard: Tab no longer goes card to card, so the hint
   // says what does. Shown, not spoken — the wall's description says it once.
   const wallKeys = keyed && !chain ? ' · ← → ↑ ↓ to move · Enter to open' : '';
 
-  const panelOpen = !!(current || focusId);
+  const panelOpen = !!(current || openId);
   // The room past the wall's end is kept while anything is open, and given
   // back once nothing is.
   endHeld.current = panelOpen;
@@ -791,9 +796,9 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     if (had && !had.isConnected) { toHeading(); setSaid(''); }
     else setSaid(words);
   }, [step, toHeading]);
-  // A hover preview must never steal the hover that produced it, so it lets the
-  // pointer straight through.
-  const preview = !current && !pinned && !!hover;
+  // There is no hover preview any more (see openId): the panel only ever
+  // holds what was clicked, so it always takes the pointer.
+  const preview = false;
 
   // The context panel is always in one place, whatever card is selected and
   // whether it was hovered or clicked. On a wide screen it is a rail down the
@@ -886,11 +891,11 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     read();
     return () => ro.disconnect();
   }, [fileOpen]);
-  const subject = current ? positions[current.to] : (focusId ? positions[focusId] : null);
+  const subject = current ? positions[current.to] : (openId ? positions[openId] : null);
   // The sheet opens at half, with the selected card centred in what it
   // leaves; the reader pulls it up to read, or down to the peek strip. The
   // file always takes the full height.
-  const subjectId = current ? current.to : focusId;
+  const subjectId = current ? current.to : openId;
   useEffect(() => {
     if (railMode) return;
     const opening = panelOpen && !wasOpen.current;
@@ -1022,8 +1027,8 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     ? 'Rung ' + current.rung + ' / ' + current.of + ' · ' + (leadById[current.lead] ? leadById[current.lead].title : '')
     : current
       ? 'Clue ' + (step + 1) + ' / ' + chain!.length + ' · ' + graph.index[current.from].year + ' → ' + graph.index[current.to].year + ' ' + graph.index[current.to].title
-      : focusId && graph.index[focusId]
-        ? graph.index[focusId].year + ' · ' + graph.index[focusId].title
+      : openId && graph.index[openId]
+        ? graph.index[openId].year + ' · ' + graph.index[openId].title
         : '';
   railInset.current = RAIL_W;
   // How wide the lanes run: on a desk, the record and whatever room past its
@@ -1392,7 +1397,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
               chain={chain}
               step={step}
               current={current}
-              focus={focusId ? graph.index[focusId] : null}
+              focus={openId ? graph.index[openId] : null}
               media={media}
               full={full}
               nested={railMode}
