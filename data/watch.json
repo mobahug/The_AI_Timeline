@@ -84,10 +84,10 @@
     },
     {
       "id": "character-ai-sale-closes",
-      "date": "2026-12-17",
-      "what": "The outside date for closing the sale of Character.AI's assets, to Disney or a higher bidder; without a buyer to run it, the platform is to be wound down.",
-      "event": "character-ai-files-for-bankruptcy",
-      "evidence": "an outside date of 17 December 2026 for closing"
+      "date": "2026-12-31",
+      "what": "Character.AI expects to close both sales, the platform to Smirks and Pangs and the licence to Disney, if the court approves them.",
+      "event": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+      "evidence": "on or about 31 December 2026"
     },
     {
       "id": "character-ai-states-settle",
@@ -140,13 +140,6 @@
       "evidence": "In Congress the preemption the order asked for had not passed by October 2026"
     },
     {
-      "id": "anthropic-rehearing-response",
-      "date": "2026-10-30",
-      "what": "The government's answer is due to Anthropic's petition for a rehearing of the ruling that upheld its exclusion from the Pentagon.",
-      "event": "anthropic-is-named-a-supply-chain-risk",
-      "evidence": "to 30 October 2026"
-    },
-    {
       "id": "anthropic-exclusion-review",
       "what": "Whether the full D.C. Circuit or the Supreme Court reviews the Pentagon's exclusion of Anthropic, which two courts have judged in opposite ways.",
       "event": "anthropic-is-named-a-supply-chain-risk",
@@ -170,13 +163,6 @@
       "what": "What the independent committee's investigation into the reported foreign intelligence effort against Jensen Huang concludes, and whether Nvidia publishes it.",
       "event": "nvidia-reinstates-jensen-huang",
       "evidence": "the investigation will proceed to conclusion"
-    },
-    {
-      "id": "clarksville-data-centre-bond-votes",
-      "date": "2026-12-01",
-      "what": "Clarksville, Arkansas, votes on two measures on bonds to finance a data centre.",
-      "event": "voters-back-limits-on-data-centres-in-40-of-41-measures",
-      "evidence": "two in Clarksville, Arkansas, on 1 December 2026"
     },
     {
       "id": "hollis-data-centre-moratorium-vote",
@@ -211,31 +197,17 @@
       "evidence": "a regression OpenAI says it is investigating"
     },
     {
-      "id": "character-ai-auction",
-      "date": "2026-12-01",
-      "what": "The auction of Character.AI's assets: Disney's $20 million bid for a licence, and a $10 million bid for the rest, its users' chats among them.",
-      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
-      "evidence": "an auction on 1 December 2026"
-    },
-    {
       "id": "character-ai-sale-hearing",
       "date": "2026-12-07",
-      "what": "The hearing on Character.AI's sales, by the date in the US Trustee's caption; the notice had said 3 and 4 December, and the board has seen no order moving it.",
-      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
-      "evidence": "which is 7 December 2026"
+      "what": "The court hears Character.AI's sales to Smirks and Pangs and to Disney on 7 and 8 December, unless it grants the states' and the ombudsman's request to move it to the week of 14 December.",
+      "event": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+      "evidence": "is now set for 7 December 2026 and the day after"
     },
     {
       "id": "character-ai-ombudsman-report",
-      "what": "What the consumer privacy ombudsman tells the court about selling what Character.AI's users told its characters.",
-      "event": "states-ask-court-to-refuse-character-ai-sale-to-disney",
-      "evidence": "her report is due seven days before any hearing on a sale of personal information"
-    },
-    {
-      "id": "ai-act-nudification-ban",
-      "date": "2026-12-02",
-      "what": "The AI Act's ban on systems that generate intimate images of people without their consent begins to apply, and the grace period for marking synthetic content ends.",
-      "event": "ai-act-obligations-bite",
-      "evidence": "The same law added a ninth prohibited practice, which applies from 2 December 2026"
+      "what": "What the consumer privacy ombudsman tells the court about the chats moving to Smirks and Pangs; she asked to file her report by 4 December, or four days before any later hearing.",
+      "event": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+      "evidence": "Thomson had asked the day before for her report to be due on 4 December, or four days before any later hearing"
     },
     {
       "id": "california-legislature-takes-up-incident-law",
@@ -266,6 +238,30 @@
       "what": "Whether a readable account of the Lean proof of the Riemann hypothesis is published and refereed, and what the Clay Institute then does.",
       "event": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
       "evidence": "its published rules consider a solution only after publication in a qualifying outlet, two years, and general acceptance"
+    },
+    {
+      "id": "nvidia-board-subpoena",
+      "what": "Whether the Senate Banking Committee subpoenas Nvidia's board or the Commerce Secretary over Huang's affair and the chips that reached China.",
+      "event": "jensen-huang-tells-senators-nvidia-chips-are-smuggled",
+      "evidence": "some called for Nvidia's board and the Commerce Secretary, Howard Lutnick, to be subpoenaed"
+    },
+    {
+      "id": "anthropic-rehearing-decision",
+      "what": "Whether the D.C. Circuit grants Anthropic a rehearing of the ruling that upheld its exclusion, by the panel or the full court.",
+      "event": "anthropic-is-named-a-supply-chain-risk",
+      "evidence": "asking for rehearing to be denied"
+    },
+    {
+      "id": "anthropic-next-pretraining-run",
+      "what": "Whether Anthropic begins pretraining its next model in January 2027, as planned, or extends the delay.",
+      "event": "anthropic-delays-pretraining-its-next-model",
+      "evidence": "We will extend the delay if we are not satisfied with our safety and security progress by January"
+    },
+    {
+      "id": "structured-lattice-attack-improved",
+      "what": "Whether the quantum attack on structured lattices is improved to the point of reducing the cost of breaking ML-KEM or ML-DSA.",
+      "event": "claude-finds-a-quantum-attack-on-structured-lattices",
+      "evidence": "The group expects the attack to be improved; whether it will come to threaten the standards is the open question."
     }
   ]
 }

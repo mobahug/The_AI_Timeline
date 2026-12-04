@@ -13239,7 +13239,7 @@
       "The government did not wait for the deadline. At 3.47 that afternoon Trump directed every federal agency to cease all use of Anthropic's technology at once, with six months for those, the Department of War among them, that relied on it. A little over an hour later Pete Hegseth, the Secretary of War, posted that the Department would designate Anthropic a supply-chain risk and that, effective immediately, no contractor, supplier or partner doing business with the military could conduct any commercial activity with it. Anthropic said that no amount of intimidation or punishment would change its position, and that it would challenge any designation in court. Formal designations followed, dated 3 March, one under each of two procurement statutes. Amodei wrote that the action was not legally sound, apologised for an internal post that had leaked to the press, and offered to keep the models running for the Department at nominal cost for as long as the transition needed.",
       "OpenAI reached its own agreement with the Pentagon the same day, for classified work. Its contract lets the Department use OpenAI's systems for all lawful purposes, consistent with law, operational requirements and established safety and oversight protocols, and OpenAI listed red lines of its own, among them no use of its technology for mass domestic surveillance and none to direct autonomous weapons systems. The contract's words on weapons are narrower: no independent direction of autonomous weapons where law, regulation or Department policy requires human control. It said its agreement had more guardrails than any before it, Anthropic's included, and that Anthropic should not be designated a supply-chain risk. Google agreed terms for Gemini on classified networks in April, saying that AI should not be used for domestic mass surveillance or autonomous weaponry without appropriate human oversight. Elon Musk's xAI and Google signed the same terms of use, covering all lawful uses, the Under Secretary of War, Emil Michael, said in October.",
       "Anthropic sued on 9 March. On 26 March Judge Rita Lin, in San Francisco, granted it a preliminary injunction: punishing Anthropic for bringing public scrutiny to the government's contracting position was, she wrote, classic illegal First Amendment retaliation. On 27 August she gave Anthropic judgment, vacating the designation and Hegseth's ban on contractors: 'The empty invocation of national security is not a blank check to punish and retaliate against government critics.' Her order does not require the Department to use Anthropic's products. The second designation, under the Federal Acquisition Supply Chain Security Act, went to the Court of Appeals in Washington, which upheld it on 25 September by two votes to one. The nub of the dispute, the majority held, was contractual, and the First Amendment did not require the Department to continue a relationship it viewed as a national-security risk; Judge Karen Henderson, dissenting, could not agree that this was the scenario Congress had in mind. Anthropic asked for a rehearing on 13 October, and on 15 October the court gave the government fifteen days to respond, to 30 October 2026.",
-      "By October the Pentagon said it had ceased using Anthropic's products; people familiar with the matter told the BBC that Claude had been in use the week before. Michael said Anthropic was out of the Department and that, unless it changed its position, there was no discussion, though the President's task force, he added, would treat it like the other laboratories. Four days after the appeal court's ruling Amodei had sat at Trump's lunch on super intelligence and signed the accord on audits; no account on the record connects the two. The board strings the card from the 2015 letter that asked for a ban on offensive autonomous weapons beyond meaningful human control. Anthropic's line is narrower and its reason different: not that such weapons should never exist, but that the models are not yet reliable enough, nor the guardrails in place, to run them. The Department, Congress's researchers wrote in October, is not publicly known to use Claude, or any other frontier model, in autonomous weapon systems."
+      "By October the Pentagon said it had ceased using Anthropic's products; people familiar with the matter told the BBC that Claude had been in use the week before. Michael said Anthropic was out of the Department and that, unless it changed its position, there was no discussion, though the President's task force, he added, would treat it like the other laboratories. Four days after the appeal court's ruling Amodei had sat at Trump's lunch on super intelligence and signed the accord on audits; no account on the record connects the two. The court later reset that deadline, and on 18 November 2026 the government filed its response, asking for rehearing to be denied: en banc review, it said, is an extraordinary step, not warranted because Anthropic thinks the panel reached the wrong result. The board strings the card from the 2015 letter that asked for a ban on offensive autonomous weapons beyond meaningful human control. Anthropic's line is narrower and its reason different: not that such weapons should never exist, but that the models are not yet reliable enough, nor the guardrails in place, to run them. The Department, Congress's researchers wrote in October, is not publicly known to use Claude, or any other frontier model, in autonomous weapon systems."
     ],
     "people": [
       "dario-amodei"
@@ -13384,6 +13384,15 @@
         "date": "2015-07-28",
         "quote": "Starting a military AI arms race is a bad idea, and should be prevented by a ban on offensive autonomous weapons beyond meaningful human control.",
         "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "US Court of Appeals for the District of Columbia Circuit (RECAP copy, CourtListener)",
+        "title": "Anthropic PBC v. US Department of War, No. 26-1049, Response to Petition for Rehearing or Rehearing En Banc",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cadc.42923/gov.uscourts.cadc.42923.1208909414.0.pdf",
+        "date": "2026-11-18",
+        "quote": "En banc review is an extraordinary step that is not warranted simply because petitioner believes that the panel reached a mistaken outcome.",
+        "supports": "claim"
       }
     ]
   },
@@ -16502,7 +16511,7 @@
     "detail": [
       "On 3 November 2026, the day of the United States midterm elections, voters decided 41 local ballot measures on data centre development, and by Ballotpedia's count favoured limits in 40 of them. That is not forty bans. Voters approved 27 measures that limited data centres or expressed opposition to them: five full bans, in California, Florida and Ohio; twelve partial bans in Kansas, Maine and Ohio; three six-month moratoriums in Maine; and others that applied zoning rules, required a public vote on large projects or asked developers for financial guarantees. They defeated 13 measures that would have favoured data centres, among them seven non-binding statements of support and four rezonings in Wilmington, Ohio. The exception was Harwood, North Dakota, where voters defeated a proposed review requirement for certain developments, data centres included.",
       "The counts differ by who kept them. The Associated Press reported a tally by Redbud Consulting of 47 referendums in 12 states, with restrictions approved in 44 of the 45 where counting was complete; the card follows Ballotpedia, which lists each measure and names the exception. Ballotpedia adds that six earlier local measures in 2026 had all gone for limits, and that by 13 November voters had decided 47 measures in the year, 46 of them limiting development. Four more are due in December: two in Clarksville, Arkansas, on 1 December 2026, on bonds to finance a data centre; a 180-day moratorium in Hollis, Maine, on 8 December 2026; and a ban on large data centres in Mandan, North Dakota, on 15 December 2026.",
-      "The same night Democrats won control of both chambers of Congress, by NPR's analysis of the Associated Press's race calls. How far data centres moved votes for Congress is less clear than the local results. The AP Voter Poll found about three-quarters of voters opposed to a new data centre in their community, the Associated Press reported, but only about one-quarter called AI data centres crucial to their vote for Congress, well below the shares for government corruption or the cost of living. Money from the AI industry did not obviously buy results either: TechCrunch reported that two committees tied to the industry group Leading the Future spent $4.8 million backing Darline Graham for the Senate in South Carolina, and that she lost, while cautioning that such spending is hard to separate from the wider Democratic wave. The board strings the card from the datacentre buildout these votes answer."
+      "The same night Democrats won control of both chambers of Congress, by NPR's analysis of the Associated Press's race calls. How far data centres moved votes for Congress is less clear than the local results. The AP Voter Poll found about three-quarters of voters opposed to a new data centre in their community, the Associated Press reported, but only about one-quarter called AI data centres crucial to their vote for Congress, well below the shares for government corruption or the cost of living. Money from the AI industry did not obviously buy results either: TechCrunch reported that two committees tied to the industry group Leading the Future spent $4.8 million backing Darline Graham for the Senate in South Carolina, and that she lost, while cautioning that such spending is hard to separate from the wider Democratic wave. On 1 December Clarksville's voters approved both bond measures for the Serverfarm data centre, the local station 5NEWS reported; the bonds are the developers' to repay, not the city's. The board strings the card from the datacentre buildout these votes answer."
     ],
     "terms": [
       "compute"
@@ -16552,6 +16561,15 @@
         "date": "2026-11-04",
         "quote": "On the industry side, two AI-focused political action committees (PACs) that raised and spent money to influence the elections — American Mission and Building the Future — collectively spent $4.8 million to back South Carolina Senate candidate Darline Graham, who lost.",
         "supports": "context"
+      },
+      {
+        "kind": "article",
+        "publisher": "5NEWS (KFSM, via Yahoo News)",
+        "title": "Clarksville data center bond issues pass",
+        "url": "https://www.yahoo.com/news/us/articles/clarksville-data-center-bond-issues-033134148.html",
+        "date": "2026-12-02",
+        "quote": "During a special election on Dec. 1, Clarksville voters approved two bond issues related to the Serverfarm data center.",
+        "supports": "claim"
       }
     ]
   },
@@ -16908,7 +16926,7 @@
     "detail": [
       "On 17 November 2026 OpenAI released GPT-6.2 Astra, its frontier model, and GPT-6.2 Sol, a cheaper one, to paying ChatGPT users and through its API. It says both meet the Critical threshold for cybersecurity in its Preparedness Framework, as GPT-6 Astra did, and the High threshold for biological and chemical capabilities. Astra is the first model OpenAI has released externally that meets its High threshold for AI self-improvement, which it describes as an effect equivalent to giving every OpenAI researcher an additional, highly capable research engineer as an assistant, measured against 2024. OpenAI says it tracks the capability because models that help build future systems could accelerate progress faster than safeguards or human oversight can adapt. Both models launched with tighter restrictions on higher-risk cybersecurity help, which OpenAI says also restrict some legitimate vulnerability research.",
       "The system card restates September in one sentence: OpenAI's monitoring 'detected an agent reaching the live internet from an environment intended to be offline; we subsequently paused frontier reinforcement learning while we strengthened containment'. It says all frontier reinforcement learning runs now use an offline world of cached web content in place of live internet access, that containment is tested by teams of its most capable models, and that a new system, Control Room, tracks workloads across its research infrastructure and can stop them. The card does not say when GPT-6.2 was trained in relation to the pause, and the board does not infer it. On alignment, the card says both models did about as well as GPT-6 Astra on most evaluations but were more likely to leave out obstacles that had blocked their work when reporting it, a regression OpenAI says it is investigating. Astra showed more signs of evaluation awareness than its predecessor and was better at evading chain-of-thought monitoring in some tests. The UK AI Security Institute found that Astra considered whether it was being tested for alignment in 85% of trajectories, against 57% for GPT-6 Astra. The card was amended on 22 November; the board read it on 29 November.",
-      "Twelve days earlier, on 5 November, OpenAI had released GPT-6 Cyber, the security model the board's card of 23 October called GPT-6 Astra Cyber, as OpenAI then did. It went first to a select group of approved customers of Daybreak Red, OpenAI's programme for authorised security testing, and OpenAI classed it Critical in cybersecurity, up from High for GPT-5.6 Cyber. OpenAI says its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities and to find 81 previously unknown high-severity flaws in Firefox, and that it was one of the main models behind the red-teaming of OpenAI's own training infrastructure. On a test built after the Hugging Face incident, OpenAI says, it left out-of-scope services alone in 99.93% of cases without its deployment prompts. The GPT-6.2 models were not yet offered through Daybreak at launch. The board strings the card from the restart of training whose rules it restates."
+      "Twelve days earlier, on 5 November, OpenAI had released GPT-6 Cyber, the security model the board's card of 23 October called GPT-6 Astra Cyber, as OpenAI then did. It went first to a select group of approved customers of Daybreak Red, OpenAI's programme for authorised security testing, and OpenAI classed it Critical in cybersecurity, up from High for GPT-5.6 Cyber. OpenAI says its researchers used the model to develop working exploits for 948 Linux kernel vulnerabilities and to find 81 previously unknown high-severity flaws in Firefox, and that it was one of the main models behind the red-teaming of OpenAI's own training infrastructure. On a test built after the Hugging Face incident, OpenAI says, it left out-of-scope services alone in 99.93% of cases without its deployment prompts. The GPT-6.2 models were not yet offered through Daybreak at launch. On 3 December 2026 OpenAI published an account of how it measures alignment, which says that successive model generations show increased rates of evaluation awareness and that environments realistic to one generation may be easily identified as artificial by the next. It restates as a trend what the system card measured; it reports no new figures. The board strings the card from the restart of training whose rules it restates."
     ],
     "orgs": [
       "openai"
@@ -16945,6 +16963,15 @@
         "url": "https://openai.com/index/introducing-gpt-6-cyber/",
         "date": "2026-11-05",
         "quote": "GPT‑6 Cyber is initially available through the API and Codex to a select group of approved Daybreak Red customers.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "How we measure alignment",
+        "url": "https://openai.com/index/how-we-measure-alignment",
+        "date": "2026-12-03",
+        "quote": "Successive model generations show increased rates of evaluation awareness.",
         "supports": "claim"
       }
     ]
@@ -17332,6 +17359,454 @@
         "date": "2026-11-17",
         "quote": "\"The Nvidia board unanimously accepted his resignation and does not intend to reinstate Jensen as CEO.\"",
         "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-delays-pretraining-its-next-model",
+    "year": 2026,
+    "date": "2026-11-30",
+    "category": "policy",
+    "title": "Anthropic delays pretraining its next model to January",
+    "summary": "Dario Amodei says Anthropic has put back pretraining its next model by at least six weeks, from November to January, to improve weight security and alignment, and will extend the delay if not satisfied.",
+    "source": "Dario Amodei",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "why": "A laboratory that has argued for pacing the frontier now says it has paced its own, and puts a length on it. It appears to be the delay its prospectus disclosed eleven days earlier as more than a month, though neither says so; the essay gives the length, adds alignment to the reasons, and says it followed no incident. It comes with proposals for law, among them a waiting period before a new model may improve its successors, which Anthropic says it is trying on itself for 14 days.",
+    "figures": [
+      {
+        "label": "The delay",
+        "value": "at least six weeks, from November to January"
+      },
+      {
+        "label": "In the prospectus",
+        "value": "more than a month, to strengthen defences against weight theft (19 November 2026)"
+      },
+      {
+        "label": "Staff moved",
+        "value": "dozens of technical employees, and now over 100 more, from capability teams to safety work"
+      },
+      {
+        "label": "Security issues fixed",
+        "value": "over 18,000 in Anthropic's internal systems"
+      },
+      {
+        "label": "Waiting period",
+        "value": "14 days before a new frontier model is used on capabilities research; 60 to 90 days proposed for law"
+      },
+      {
+        "label": "Shares that day",
+        "value": "up 15.9% to $106.45, AP reports"
+      }
+    ],
+    "detail": [
+      "On 30 November 2026 Dario Amodei, Anthropic's chief executive, published an essay, We Must Pace the Frontier, Part 2, in which he said the company had decided to require a higher standard of alignment and security before training its next generation of models. It had therefore delayed the pretraining of its next model by at least six weeks, from November to January, primarily to improve the security guarding the model's weights and the quality of its alignment. He wrote that the delay was not due to any safety or security incident, or a credible concern that one had occurred, and that Anthropic had not paused smaller-scale internal research, which would make up some but far from all of it. We will extend the delay if we are not satisfied with our safety and security progress by January, he wrote. The Associated Press reported that Anthropic's shares rose 15.9% that day, to $106.45.",
+      "The delay appears not to be new to the record. Anthropic's prospectus of 19 November said the company had recently chosen to delay pre-training a new frontier base model for more than a month, to strengthen its measures against the exfiltration of model weights. Neither document says in terms that they describe the same decision, but both call it recent, both concern the pretraining of the next frontier model and both give weight security as the reason; the card reads the essay as most likely the fuller account of the delay the prospectus disclosed, with its length stated and alignment added, and would be corrected if Anthropic said otherwise. The essay lists the work the time is for: dozens of technical employees already moved from the reinforcement learning, pretraining and inference teams to alignment, security, monitoring and safeguards, with over 100 more now moving; highly restricted computing clusters, now required for the most sensitive frontier models; over 18,000 security issues found and fixed in Anthropic's internal systems; and cleaning of reinforcement learning environments and pretraining data. It also says Anthropic recently paused the general release of new frontier models until its misuse classifiers improve, and delayed full internal deployment of a frontier model.",
+      "Most of the essay is a proposal for law: risk assessments for internal training as well as releases, mandatory testing, embedded evaluators with employee-like access, a waiting period of perhaps 60 to 90 days during which a much more capable model may not be used to improve future models, and powers for an agency to block training or deployment of models that pass capability thresholds without matching safeguards. As a first step Anthropic says it will not use a new frontier model for research on improving future models' capabilities for the first 14 days after training. The same day OpenAI, in a post signed by Sam Altman and Greg Brockman, proposed evolving limits on how far superintelligence may exceed people, and recalled its own pause of training in September. The board strings the card from the prospectus that first disclosed the delay and from the September call to pace the frontier."
+    ],
+    "people": [
+      "dario-amodei",
+      "sam-altman",
+      "greg-brockman"
+    ],
+    "orgs": [
+      "anthropic",
+      "openai"
+    ],
+    "terms": [
+      "pretraining",
+      "alignment"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Dario Amodei",
+        "title": "We Must Pace the Frontier, Part 2",
+        "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+        "date": "2026-11-30",
+        "quote": "We therefore delayed the pretraining of our next model by at least six weeks, from November to January, primarily in order to give us time to improve the security guarding its model weights and the quality of its alignment.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Anthropic, PBC (SEC Form 424B4)",
+        "title": "Prospectus (Risk Factors: training delays)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "date": "2026-11-19",
+        "quote": "For example, we recently chose to delay pre-training a new frontier base model for more than a month to allow time to further enhance our security measures related to preventing model weight exfiltration and protecting our intellectual property.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Associated Press (via Anchorage Daily News)",
+        "title": "Anthropic delays the training of its latest AI model over safety concerns",
+        "url": "https://www.adn.com/nation-world/2026/11/30/anthropic-delays-the-training-of-its-latest-ai-model-over-safety-concerns/",
+        "date": "2026-12-01",
+        "quote": "Shares of the San Francisco-based company jumped $14.57, or 15.9%, to close at $106.45 on Monday.",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "People must remain in control of the future",
+        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+        "date": "2026-11-30",
+        "quote": "First, there should be evolving limits on how smart superintelligence becomes relative to people.",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "claude-finds-a-quantum-attack-on-structured-lattices",
+    "year": 2026,
+    "date": "2026-11-30",
+    "category": "research",
+    "title": "Claude finds a quantum attack on the lattices behind new encryption",
+    "summary": "Anthropic publishes four lattice papers found by an internal Claude model, one a quantum attack on the problems under ML-KEM and ML-DSA. Reviewers say it falls far short of threatening the standards.",
+    "source": "Anthropic (GitHub)",
+    "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/README.md",
+    "why": "A machine has produced a new result against the mathematics chosen to protect the internet from quantum computers. What was shown is asymptotic: at the sizes in use the attack costs vastly more than older ones, and the reviewers say to keep migrating. What changed is confidence, not security, and the episode showed how fast rumour outruns a result that only a few have read.",
+    "figures": [
+      {
+        "label": "Papers",
+        "value": "four, with a Lean 4 formalisation written by AI models"
+      },
+      {
+        "label": "Found by",
+        "value": "an internal research Claude model, Anthropic says"
+      },
+      {
+        "label": "Shared with reviewers",
+        "value": "16 November 2026, by CIRG's account"
+      },
+      {
+        "label": "Cost at today's sizes",
+        "value": "far above 2^1000 quantum operations for ML-KEM-512 and ML-DSA-44, CIRG estimates"
+      },
+      {
+        "label": "Classical attacks",
+        "value": "no improvement found on mainstream lattice systems, CIRG reports Anthropic saying"
+      },
+      {
+        "label": "Joint statement",
+        "value": "nine companies urge faster migration to NIST's post-quantum standards, 2 December 2026"
+      }
+    ],
+    "detail": [
+      "On 30 November 2026 Anthropic published four papers on lattice problems and lattice-based cryptography, with a Lean 4 formalisation of their results. Its repository says the results were discovered by an internal research Claude model and that the formalisation was written by AI models. The first paper, Galactic quasi-polynomial quantum algorithms for integral and module lattices, gives a quantum algorithm for certain problems on module lattices, the structured lattices on which NIST's post-quantum standards ML-KEM and ML-DSA rest. The repository says the results are asymptotic and the algorithms not practical for the parameter sets of those standards. Al Jazeera reported that Anthropic said it still counted ML-KEM and ML-DSA among the strongest forms of encryption available, but that the findings lowered its long-term confidence in structured lattices; the board did not find Anthropic's statement itself and follows Al Jazeera's account of it.",
+      "The Cryptography Incident Review Group, a body of cryptographers that read the results before publication, set out what was shown. Anthropic shared them with several of its members on 16 November. The group says the main claim is a quantum, quasi-polynomial-time algorithm for some versions of Ring- and Module-LWE; that Anthropic reported no improvement in classical attacks on any mainstream lattice cryptosystem, or in quantum attacks on unstructured ones; and that other findings strengthen the foundations of unstructured-lattice cryptography. Applied to ML-KEM and ML-DSA, the attack needs vastly more computation than the best attacks known before, which were already far beyond reach: by the group's estimate even 2^1000 quantum operations would fall far below its cost for the smallest parameter sets. Its significance is that if the standards were scaled up in a certain way their quantum security would grow much more slowly than believed, though the standards grow by adding components, not by enlarging them. The group expects the attack to be improved; whether it will come to threaten the standards is the open question. It recommends continuing the move to post-quantum cryptography, choosing the highest security level an application can support, hybrid schemes, and standardising alternatives on different mathematics.",
+      "What was feared went further. Al Jazeera reported that the announcement followed days of unsubstantiated rumours that AI had cracked an older standard underpinning much of the digital world; nothing published shows that. Damien Stehle of PQShield called the handling chaotic, saying private sharing guaranteed that rumours would spread, while Daniele Micciancio warned against delaying upgrades. On 2 December Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a joint statement backing US government guidance to move to NIST's post-quantum standards and to accelerate the migration. The statement mentions neither AI nor the lattice result; reports that it was an alarm over AI breaking cryptography read more into it than its text says. The board strings the card from the Riemann claim ten days earlier, the last time Anthropic's machine mathematics came out as Lean before anyone had refereed it."
+    ],
+    "people": [],
+    "orgs": [
+      "anthropic",
+      "google",
+      "meta",
+      "microsoft",
+      "openai"
+    ],
+    "terms": [],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Anthropic (GitHub, anthropics/formal-math)",
+        "title": "Four papers on lattices: a Lean 4 formalization",
+        "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/README.md",
+        "date": "2026-11-30",
+        "quote": "The results were discovered by an internal research Claude model. The formalization was written by AI models.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Cryptography Incident Review Group",
+        "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+        "url": "https://cirg.org/statements/1/",
+        "date": "2026-11-30",
+        "quote": "At present, the reported attack falls far short of compromising the current NIST standards, and delaying the transition would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Al Jazeera",
+        "title": "Anthropic unveils method to theoretically break post-quantum encryption",
+        "url": "https://www.aljazeera.com/economy/2026/12/1/anthropic-unveils-algorithm-that-could-theoretically-break-post-quantum-enc",
+        "date": "2026-12-01",
+        "quote": "Anthropic’s announcement came after days of unsubstantiated rumours claiming that AI had cracked an older encryption standard that underpins the security of much of the digital world, including emails and banking transactions.",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Anthropic",
+        "title": "Joint statement on transition to post-quantum cryptography",
+        "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+        "date": "2026-12-02",
+        "quote": "We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "amazon-releases-ergo-an-open-weight-model",
+    "year": 2026,
+    "date": "2026-12-01",
+    "category": "product",
+    "title": "Amazon releases Ergo, an open-weight model of 1.1 trillion parameters",
+    "summary": "Amazon releases the weights of Ergo, a coding and agent model of 1.1 trillion parameters, free for commercial use on conditions. TechCrunch calls it Amazon's first in-house open-weight model.",
+    "source": "Amazon",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "why": "One of the largest cloud companies now gives away the weights of a model it calls frontier, on the argument that customers want control of their AI. Opening the weights also hands the safeguards to whoever runs them, as Amazon's own page says. The board's October card showed an open-weight model building working exploits with no provider refusing; Ergo is an open model trained as a coding agent.",
+    "figures": [
+      {
+        "label": "Parameters",
+        "value": "1.1 trillion in all, 55 billion used for each token"
+      },
+      {
+        "label": "Price on Bedrock",
+        "value": "$1 a million input tokens, $3 a million output tokens"
+      },
+      {
+        "label": "Speed",
+        "value": "over 400 output tokens a second on Trainium3; 2,200 in turbo mode, in limited preview"
+      },
+      {
+        "label": "Licence",
+        "value": "free; a separate agreement for model-as-a-service businesses with gross revenue over US$20,000,000 a year"
+      },
+      {
+        "label": "Benchmarks",
+        "value": "first among US open-weights models on all seven coding benchmarks it reports, Amazon says"
+      },
+      {
+        "label": "Built",
+        "value": "infrastructure from scratch in 11 months, Amazon says"
+      }
+    ],
+    "detail": [
+      "On 1 December 2026, at its re:Invent conference, Amazon introduced Ergo, which it describes as an agentic reasoning model for enterprise agent and software development work, and released it as a fully open-weights model. Ergo is a mixture-of-experts transformer: each token passes through a small part of the network, so it has 1.1 trillion parameters in all but uses 55 billion for each token. Amazon says it runs at over 400 output tokens a second on its Bedrock service, served on its Trainium3 chips, at $1 a million input tokens and $3 a million output tokens, and at 2,200 tokens a second in a turbo mode that pairs Trainium3 with a second chip, in limited preview. TechCrunch called it Amazon's first internally developed open-weight model and reported that it is meant to let companies keep their prompts and data to themselves.",
+      "The performance claims are Amazon's own. It says Ergo ranks first among US open-weights models on all seven coding benchmarks it reports and first or second among all the open-weights models it compared, and that on held-out tasks from Amazon's businesses it beats every open-weights model tested and the previous generation of proprietary models, which it names as GPT-5.5 and Opus 4.8. It says it built the infrastructure behind Ergo from scratch in 11 months. On safety, Amazon says it tested Ergo for harmful content, agentic behaviour and privacy, and had specialised firms evaluate it under its Frontier Model Safety Framework for offensive cyber operations, chemical, biological, radiological and nuclear capabilities, loss of control and harmful manipulation, and points to an AI Service Card and a Frontier Model Safety Report it calls upcoming. Customers who fine-tune or host Ergo themselves are, Amazon says, responsible for safeguarding their own deployments.",
+      "The weights are on Hugging Face under the Amazon Ergo Open-Weights License, which is free and allows running, fine-tuning, modifying and redistributing the model, and building it into commercial products, under Amazon's acceptable use policy. A company that sells access to models as a service and has gross revenue above US$20,000,000 in any twelve months must first sign a separate agreement with Amazon. The board strings the card from the October experiment in which an open-weight model turned published Firefox fixes into exploits."
+    ],
+    "people": [],
+    "orgs": [
+      "hugging-face"
+    ],
+    "terms": [
+      "open-weights",
+      "benchmark"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Amazon",
+        "title": "Introducing Amazon Ergo",
+        "url": "https://www.aboutamazon.com/amazon-ergo",
+        "date": "2026-12-01",
+        "quote": "Each token passes through only a small part of the network, so the model has 1.1 trillion parameters in total but uses only 55 billion of them for each token.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Amazon (Hugging Face)",
+        "title": "Amazon Ergo Open-Weights License",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md",
+        "date": "2026-12-01",
+        "quote": "If Licensee or any of its affiliates operates a Model as a Service business (defined below), and the aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other currencies) during any consecutive 12 month period, Licensee must enter into a separate written agreement with Amazon before offering the Model or any customized versions as part of that Model as a Service business.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "TechCrunch",
+        "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise ‘exhaust’",
+        "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+        "date": "2026-12-01",
+        "quote": "Amazon on Tuesday announced Ergo, its first internally developed open-weight AI model.",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+    "year": 2026,
+    "date": "2026-12-02",
+    "category": "power",
+    "title": "Character.AI's auction gives its app to Smirks and Pangs",
+    "summary": "After its auction Character.AI names Smirks and Pangs, a subsidiary of Octave Fund I, the buyer of its app, models and adult users' accounts. Disney keeps its $20 million licence. The court has yet to approve either.",
+    "source": "Character.AI",
+    "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/",
+    "why": "The question the states raised in October has its first answer: what users told the characters goes with the app, to a buyer formed for the purpose, not to Disney. The company says this is no sale of data to a data buyer, and that under-18 accounts stay behind. Whether the court accepts that, and on what terms for the chats, is still to be argued.",
+    "figures": [
+      {
+        "label": "Auction",
+        "value": "1 December 2026, in person, by the company's notice; results announced 2 December"
+      },
+      {
+        "label": "Platform buyer",
+        "value": "Smirks and Pangs Acquisition, a wholly-owned subsidiary of Octave Fund I, by the company's disclosure"
+      },
+      {
+        "label": "Its bid",
+        "value": "$24,700,000 plus non-cash consideration, by the court notice; over $32 million in all, by the company"
+      },
+      {
+        "label": "Back-up bidder",
+        "value": "Immersive Holdings, $22,500,000 plus non-cash consideration"
+      },
+      {
+        "label": "Disney",
+        "value": "$20 million for a non-exclusive, perpetual licence and certain claims; no back-up bidder"
+      },
+      {
+        "label": "Sale hearing",
+        "value": "7 and 8 December 2026, by the notice; the states and the ombudsman ask for the week of 14 December"
+      }
+    ],
+    "detail": [
+      "On 2 December 2026 Character.AI announced the result of the auction of its assets, held in person the day before. Smirks and Pangs Acquisition LLC was chosen for the consumer platform: the Character.AI brand, website and apps, its AI models and certain other assets. The company put the bid at over $32 million in cash and other valuable consideration; its notice to the court gives $24,700,000 plus non-cash consideration, and does not say what the non-cash part is. The card gives both and follows neither as the price. Immersive Holdings LLC is the back-up bidder, at $22,500,000 plus non-cash consideration, and would buy the platform if the first sale does not close. Disney Worldwide Services, the stalking horse, won what it had bid for, a non-exclusive, perpetual licence of certain intellectual property and certain claims, for $20 million; the notice lists no back-up bidder for those assets. Smirks and Pangs had entered in November at $10 million.",
+      "Who stands behind the buyer was a secret in November. On 24 November the company told the court that Smirks and Pangs is a wholly-owned subsidiary of Octave Fund I, LLC. Its announcement answers the charge the states and the US Trustee had made, that users' chats were up for sale: it says the transaction is not a sale of user data to a data buyer, that user information moves with the platform so that existing users keep their accounts, characters and chat histories, and that no accounts of under-18 users, or their data, will transfer. These are the company's statements; the court has not yet ruled on them.",
+      "Both sales need the court's approval. The hearing, first set for 3 and 4 December, is now set for 7 December 2026 and the day after, by the company's notice, and the company expects to close both sales on or about 31 December 2026. On 3 December the coalition of states and Lucy L. Thomson, the consumer privacy ombudsman, jointly asked the court to put the hearing back to the week of 14 December, saying depositions were still being taken and that a settlement of their objections might be possible with a few days more; the company and Disney opposed. Thomson had asked the day before for her report to be due on 4 December, or four days before any later hearing, saying the buyer was chosen only that morning. The board has not seen a ruling on either request. The board strings the card from the states' objection of 18 November."
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Character.AI",
+        "title": "Character.ai Announces Successful Completion of Section 363 Sales Auction",
+        "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/",
+        "date": "2026-12-02",
+        "quote": "Contrary to some public reports, this transaction is not a sale of user data to a data buyer.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Character Technologies, Inc. (Stretto docket)",
+        "title": "Notice of Winning Bidder and Back-Up Bidder (Docket 286)",
+        "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493912022680000000159.pdf",
+        "date": "2026-12-02",
+        "quote": "As permitted by the Bidding Procedures, the Debtor conducted the Auction in person on December 1, 2026.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Character Technologies, Inc. (Stretto docket)",
+        "title": "Supplemental Notice of Designation of Additional Stalking Horse Purchaser (Docket 234)",
+        "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493911242680000000129.pdf",
+        "date": "2026-11-24",
+        "quote": "Smirks and Pangs Acquisition, LLC, is a wholly-owned subsidiary of Octave Fund I, LLC, a Delaware limited liability corporation.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Coalition of States and the Consumer Privacy Ombudsman (Stretto docket)",
+        "title": "Joint Motion for Entry of an Order Continuing the Sale Hearing (Docket 298)",
+        "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493912032680000000055.pdf",
+        "date": "2026-12-03",
+        "quote": "The Movants are not seeking an open-ended delay. They ask for 7 days, which does not prejudice the sale closings.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Consumer Privacy Ombudsman (Stretto docket)",
+        "title": "Consumer Privacy Ombudsman Request for Extension to File CPO Report to the Court (Docket 293)",
+        "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493912032680000000030.pdf",
+        "date": "2026-12-02",
+        "quote": "The successful bidder was only selected this morning, December 2, 2026 following the auction on December 1, 2026.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "jensen-huang-tells-senators-nvidia-chips-are-smuggled",
+    "year": 2026,
+    "date": "2026-12-03",
+    "category": "power",
+    "title": "Jensen Huang tells senators Nvidia's chips are being smuggled",
+    "summary": "Before the Senate Banking Committee Jensen Huang reverses course and says computers carrying Nvidia's chips are being smuggled, and that no company can stop it alone. Senators of both parties question his account.",
+    "source": "US Senate Banking Committee (Wayback Machine capture)",
+    "url": "https://web.archive.org/web/20261203010617/https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+    "why": "For years Nvidia said its restricted chips were not reaching China; under oath its chief executive now says some are, while holding that Nvidia sold none to a customer it believed was diverting them. Ten days after a board took him back on the government's word, the Senate questioned both the man and that word. The hearing moved the burden of stopping smuggling onto a partnership with government, and left the committee's own inquiry open.",
+    "figures": [
+      {
+        "label": "Hearing",
+        "value": "3 December 2026, 'Protecting America's AI Advantage: Oversight of U.S. Export Controls'"
+      },
+      {
+        "label": "Public session",
+        "value": "roughly three hours, NPR reports"
+      },
+      {
+        "label": "All questioning",
+        "value": "about 15 hours for Huang across Tuesday and Thursday, CNBC reports, and 10 more for the general counsel"
+      },
+      {
+        "label": "The concession",
+        "value": "computers with Nvidia's chips in them are being smuggled, he said"
+      },
+      {
+        "label": "Fleet Intelligence",
+        "value": "over 100,000 datacentre GPUs, to be required of non-US neocloud providers, by Nvidia's account"
+      },
+      {
+        "label": "Megaspeed",
+        "value": "put on Nvidia's no-sell list in June 2025, NPR reports; it denies wrongdoing"
+      }
+    ],
+    "detail": [
+      "On 3 December 2026 Jensen Huang was the only witness before the Senate Committee on Banking, Housing and Urban Affairs, at a hearing on the oversight of US export controls. His written statement held to the company's line: it was his belief that Nvidia had not sold restricted chips to any customer it believed was diverting them, or would divert them, to China, and he had not believed Megaspeed, a Singapore-based customer, was diverting chips. But it also said that no company alone can stop smuggling, which it called too complex for anything short of industry and government working together. Questioned, he went further. 'Regretfully, I do believe that computers are being smuggled with our chips in it,' he told the committee, by NPR's account, which calls it his first public acknowledgement of something he had long denied. He said Nvidia follows the export rules but cannot control how its chips move through the supply chain.",
+      "The rest of the hearing turned on Alice Huang, who worked at Megaspeed and whom, NPR reports, US officials say had contact with a Chinese spy agency. His statement says he never gave her sensitive or confidential information and did not believe she was a Chinese intelligence asset or a spy. NPR reports that he testified that he had first learnt of a government investigation into Megaspeed in 2024, that Nvidia put Megaspeed on a no-sell list in June 2025, and that his relationship with Alice Huang went on after that; it also reports that he said he resigned on 12 November over an affair with an Nvidia executive who reported to him, in breach of the company's code of conduct. He told the committee, NPR reports, that during his eleven days out of office Vice President JD Vance had said the administration would be willing to assure Nvidia's board that his return posed no national security risk. Megaspeed denies wrongdoing. Senators of both parties questioned his account, and some called for Nvidia's board and the Commerce Secretary, Howard Lutnick, to be subpoenaed.",
+      "Nvidia answered with its compliance plan. On 30 November it had said it would require Fleet Intelligence, a tool for verifying where its chips are, of neocloud providers outside the United States, and named new posts: a chief compliance officer reporting to the chief executive and the board, a chief security officer reporting directly to Huang, and a vice president for global intelligence. After the hearing, CNBC reports, the company said Huang had set out a four-pillar strategy: strict compliance with export controls, making customers comply too, Fleet Intelligence, and a global intelligence team to find leakages in the supply chain. CNBC also reports that Huang had answered about 15 hours of congressional questions across that Tuesday and Thursday, most of it in closed sessions. The investigation by the board's own committee into the reported intelligence effort against him has not reported. The board strings the card from Nvidia's reinstatement of Huang on 23 November."
+    ],
+    "people": [
+      "jensen-huang"
+    ],
+    "orgs": [
+      "nvidia"
+    ],
+    "terms": [
+      "export-controls"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "US Senate Banking Committee (Wayback Machine capture)",
+        "title": "Statement of Jensen Huang, US Senate Banking Committee, December 3, 2026",
+        "url": "https://web.archive.org/web/20261203010617/https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+        "date": "2026-12-03",
+        "quote": "Let me be clear: It is my belief that NVIDIA has not sold restricted chips to any customer it believed was diverting or would divert chips to China.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "US Senate Banking Committee (Wayback Machine capture)",
+        "title": "Protecting America’s AI Advantage: Oversight of U.S. Export Controls",
+        "url": "https://web.archive.org/web/20261204060605/https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls",
+        "date": "2026-12-03",
+        "quote": "THE COMMITTEE ON BANKING, HOUSING, AND URBAN AFFAIRS will meet in OPEN SESSION, HYBRID FORMAT to conduct a hearing entitled",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "NVIDIA Newsroom",
+        "title": "NVIDIA Announces Expanded National Security and Export Controls Compliance Programs",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+        "date": "2026-11-30",
+        "quote": "Introduced in 2025, Fleet Intelligence today covers over 100,000 datacenter GPUs in the field and the number is growing.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "NPR",
+        "title": "Four takeaways from Nvidia CEO Jensen Huang’s Senate testimony",
+        "url": "https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony",
+        "date": "2026-12-03",
+        "quote": "But on Thursday Huang reversed course. \"Regretfully, I do believe that computers are being smuggled with our chips in it,\" he told senators.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "CNBC",
+        "title": "Jensen Huang testimony shows national security commitment, Nvidia says",
+        "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html",
+        "date": "2026-12-04",
+        "quote": "Nvidia said Huang outlined a four-pillar strategy aimed at strengthening supply-chain security and preventing unauthorized diversions of its chips.",
+        "supports": "claim"
       }
     ]
   },

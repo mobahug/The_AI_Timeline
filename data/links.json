@@ -1650,5 +1650,41 @@
     "to": "an-ai-designed-drug-is-approved",
     "claim": "narrows the search for targets ahead of",
     "note": "Knowing which variant acts on which gene in which cell is the step before choosing a drug target. The model is a research tool, not validated for clinical use, and nothing on this card is a drug."
+  },
+  {
+    "from": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+    "to": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+    "claim": "left the buyer's backer and the chats at issue in",
+    "note": "In November the states and the US Trustee objected that users' chats were going to a buyer whose backer was not public. The company then named Octave Fund I as the parent, and after the auction said the chats move with the app, not to a data buyer, and that under-18 accounts stay behind."
+  },
+  {
+    "from": "nvidia-reinstates-jensen-huang",
+    "to": "jensen-huang-tells-senators-nvidia-chips-are-smuggled",
+    "claim": "put the board's reasons before the Senate in",
+    "note": "The board took Huang back on input from senior levels of the government. Ten days later he told senators, by NPR's account, that the Vice President had offered the board that assurance, and the senators asked who knew what, and when."
+  },
+  {
+    "from": "anthropic-goes-public",
+    "to": "anthropic-delays-pretraining-its-next-model",
+    "claim": "disclosed the delay that is set out in full in",
+    "note": "The prospectus told buyers Anthropic had recently delayed pre-training a new frontier base model for more than a month, for weight security. Eleven days later Amodei gave the length, at least six weeks, and added alignment as a reason."
+  },
+  {
+    "from": "the-labs-ask-to-be-slowed-down",
+    "to": "anthropic-delays-pretraining-its-next-model",
+    "claim": "made the case that Anthropic applies to itself in",
+    "note": "In September Amodei argued that the pace of capability gains must slow. In November he called his own delay an early form of the blocking-based pacing he wants written into law."
+  },
+  {
+    "from": "an-anthropic-mathematician-claims-the-riemann-hypothesis",
+    "to": "claude-finds-a-quantum-attack-on-structured-lattices",
+    "claim": "set the pattern of Lean before any referee for",
+    "note": "Both results came from Anthropic with a Lean formalisation in place of a refereed paper. Here a review group read the work in advance, and still the rumours ran ahead of it."
+  },
+  {
+    "from": "an-open-model-turns-firefox-fixes-into-exploits",
+    "to": "amazon-releases-ergo-an-open-weight-model",
+    "claim": "showed what leaves a provider's hands with",
+    "note": "Epoch AI's experiment used an open-weight model through several providers and none refused. Amazon's page says that those who host Ergo themselves are responsible for safeguarding their own deployments."
   }
 ]
