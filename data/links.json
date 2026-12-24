@@ -1686,5 +1686,101 @@
     "to": "amazon-releases-ergo-an-open-weight-model",
     "claim": "showed what leaves a provider's hands with",
     "note": "Epoch AI's experiment used an open-weight model through several providers and none refused. Amazon's page says that those who host Ergo themselves are responsible for safeguarding their own deployments."
+  },
+  {
+    "from": "arc-agi-3-is-all-but-saturated",
+    "to": "arc-prize-2026-results",
+    "claim": "used different rules from",
+    "note": "The September score used OpenAI’s context tools. The December contest required an open solution that could run without internet access. Comparing the scores without those conditions would hide what each team had to do."
+  },
+  {
+    "from": "voters-back-limits-on-data-centres-in-40-of-41-measures",
+    "to": "hollis-pauses-data-centres",
+    "claim": "continued with a local vote in",
+    "note": "In November, communities across the US voted on limits to data centre construction. In December, Hollis put a temporary pause to a vote at a special town meeting."
+  },
+  {
+    "from": "deepfakes-arrive",
+    "to": "synthid-checks-content-credentials",
+    "claim": "raised the question of origin addressed by",
+    "note": "One response to synthetic media is to look for evidence of its creation in the file. Google combined two ways to do that, each of which depends on information that may be missing."
+  },
+  {
+    "from": "synthid-checks-content-credentials",
+    "to": "provenance-becomes-mandatory",
+    "claim": "could supply one tool for",
+    "note": "A tool that checks a credential is already available. Making its use a condition of publication would require a separate policy decision. That step is a scenario."
+  },
+  {
+    "from": "openai-releases-gpt-6-2-astra-and-sol",
+    "to": "gpt-6-3-astra",
+    "claim": "set the API rates retained by",
+    "note": "The previous release offered two models with different cost profiles. The December comparison is specifically between successive versions of Astra."
+  },
+  {
+    "from": "hollis-pauses-data-centres",
+    "to": "mandan-limits-data-centres",
+    "claim": "used a different limit from",
+    "note": "Hollis chose a temporary pause based on floor area. Mandan’s measure uses electrical demand and aggregates related facilities. Both votes concern where computing infrastructure can be built."
+  },
+  {
+    "from": "the-datacenter-buildout",
+    "to": "mandan-limits-data-centres",
+    "claim": "put demand for electricity on the ballot in",
+    "note": "The scale of proposed data centres has become a local planning question. In Mandan a 300-megawatt project preceded a rule written in terms of electrical load."
+  },
+  {
+    "from": "multimodal-models",
+    "to": "gemini-live-duplex",
+    "claim": "brought audio and images together before",
+    "note": "In 2023 the user could send a photo or speak a question. The new test is whether the model can follow a scene while it is speaking, then react when the user interrupts."
+  },
+  {
+    "from": "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+    "to": "character-ai-sales-approved",
+    "claim": "named the buyers confirmed in",
+    "note": "The auction chose the platform buyer. The court then had to approve the transfer. Character.AI separately announced approval for the licence and claims going to Disney."
+  },
+  {
+    "from": "states-ask-court-to-refuse-character-ai-sale-to-disney",
+    "to": "character-ai-sales-approved",
+    "claim": "raised the privacy question addressed in",
+    "note": "The states objected to the transactions. In announcing approval, the company specified that accounts and associated data belonging to users under 18 would stay out of the platform transfer."
+  },
+  {
+    "from": "agents-enter-real-workflows",
+    "to": "openai-tests-researchers-on-agent-decisions",
+    "claim": "moved the question of oversight into",
+    "note": "As agents took on work inside a research lab, the decisions embedded in their code became part of the experiment. This study asked how well people could identify those decisions afterwards."
+  },
+  {
+    "from": "anthropic-delays-pretraining-its-next-model",
+    "to": "anthropic-reports-on-its-waiting-period",
+    "claim": "also announced the policy tested in",
+    "note": "The November announcement contained two separate commitments. The lab reported on the two-week wait before using a new model to improve its successors. The planned start date of the next training run is a different question."
+  },
+  {
+    "from": "alphaevolve",
+    "to": "openai-voyager-gpt-ada",
+    "claim": "tested AI on scientific problems before",
+    "note": "AlphaEvolve used programs that could check the answers it generated. The physics collaborations announced with Voyager put more of the judgement in the hands of researchers reading the results."
+  },
+  {
+    "from": "openai-restarts-training-its-frontier-models-offline",
+    "to": "openai-requires-safety-cases",
+    "claim": "preceded the wider approval rule detailed in",
+    "note": "The October account dealt with restarting training after the September incident. The December update sets out a broader policy that OpenAI says applies whenever a research job runs a model."
+  },
+  {
+    "from": "the-labs-ask-to-be-slowed-down",
+    "to": "altman-proposes-federal-ai-agency",
+    "claim": "called for coordination later proposed in",
+    "note": "In September the labs asked governments to help regulate the pace of development. Altman’s December proposal describes one body that could oversee capability limits in the United States."
+  },
+  {
+    "from": "openai-requires-safety-cases",
+    "to": "altman-proposes-federal-ai-agency",
+    "claim": "describes an internal review echoed in",
+    "note": "The same idea appears at two levels. OpenAI describes its own safety cases for research jobs. Altman proposes a government requirement for labs seeking to exceed shared limits. One does not establish the other."
   }
 ]

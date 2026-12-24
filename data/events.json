@@ -11746,15 +11746,16 @@
       },
       {
         "label": "First payments",
-        "value": "expected on or before 15 November 2026; later put back to the week of 23 November"
+        "value": "The first two rounds went out in the weeks of 23 November and 14 December 2026."
       }
     ],
     "detail": [
       "Andrea Bartz, Charles Graeber and Kirk Wallace Johnson sued Anthropic in August 2024 for copying their books to train Claude. Ruling on 23 June 2025, Judge William Alsup split the case. Training language models on the books was fair use, 'exceedingly transformative' in his words, and so was scanning the print copies Anthropic had bought by the million, stripped of their bindings and thrown away.",
       "The rest of the library was another matter. Before it bought a book, by the court's account, Anthropic had downloaded over seven million copies from pirate libraries: Books3 in early 2021, at least five million from Library Genesis that June, at least two million from the Pirate Library Mirror in July 2022. It could have bought them, the judge wrote, but 'preferred to steal them' to avoid what Dario Amodei, its chief executive, called 'legal/practice/business slog', and it kept them in a central library meant to hold 'all the books in the world', whether or not they were used for training. On the authors' version of the facts, which the order took for these copies, they were not justified by fair use, and the judge sent the damages to a trial, set for December 2025, at which statutory damages could run from $200 to $150,000 a work.",
       "Anthropic, which denied all the allegations, settled before the trial. The parties signed a term sheet on 25 August 2025 and the agreement on 5 September: a fund of $1.5 billion, none of it returnable to Anthropic, paid in four instalments to 27 September 2027, for the 482,460 books on its list: works downloaded from Library Genesis or the Pirate Library Mirror that carry an ISBN or ASIN and were registered with the US Copyright Office in time. That is about $3,000 a work before costs and fees. Judge Alsup, who granted preliminary approval on 25 September, called the award four times the $750 statutory minimum for ordinary infringement and, across nearly half a million works, 'the largest copyright class action settlement in history'. Anthropic must destroy the downloaded files. The release covers only past conduct, training on the listed works included; it covers no claim over what Anthropic's models produce, and no work from Books3 that is not on the list.",
-      "Final approval came on 20 July 2026, from Judge Araceli Martínez-Olguín; Judge Alsup, Reuters reports, has since retired. By then claims had been filed for 91.3% of the works, and 350 valid opt-outs had taken 1,802 works out of the settlement; some of their owners are suing Anthropic separately, by Reuters' account. She overruled every objection, among them that the sum was too small, and cut class counsel's fee from the $187.5 million they asked to $101.6 million. Aparna Sridhar, Anthropic's deputy general counsel, put the weight on the ruling: training AI on books is fair use, 'which remains the law today'. The first payments are expected on or before 15 November 2026.",
-      "Two accounts of the training data stand on the record. The June order recounts portions of Books3, LibGen and PiLiMi being used to train different models, without naming the models; in the agreement Anthropic represented that no part of LibGen or PiLiMi was in the training corpus of any model it released commercially. Anthropic had also asked to appeal; neither the district court nor the Court of Appeals had ruled on its requests, the notice to the class says, and the settlement ended the case. The board files the card on the price lead and strings it from Anthropic's founding, when the library began. In this case the question of training was decided by one judge and never reviewed. The date slipped: on 23 November the Authors Guild said the first payments were expected to go out during that week."
+      "Final approval came on 20 July 2026, from Judge Araceli Martínez-Olguín; Judge Alsup, Reuters reports, has since retired. By then claims had been filed for 91.3% of the works, and 350 valid opt-outs had taken 1,802 works out of the settlement; some of their owners are suing Anthropic separately, by Reuters' account. She overruled every objection, among them that the sum was too small, and cut class counsel's fee from the $187.5 million they asked to $101.6 million. Aparna Sridhar, Anthropic's deputy general counsel, put the weight on the ruling: training AI on books is fair use, 'which remains the law today'. The original timetable put the first payments on or before 15 November 2026.",
+      "Two accounts of the training data stand on the record. The June order recounts portions of Books3, LibGen and PiLiMi being used to train different models, without naming the models; in the agreement Anthropic represented that no part of LibGen or PiLiMi was in the training corpus of any model it released commercially. Anthropic had also asked to appeal; neither the district court nor the Court of Appeals had ruled on its requests, the notice to the class says, and the settlement ended the case. The board files the card on the price lead and strings it from Anthropic's founding, when the library began. In this case the question of training was decided by one judge and never reviewed. The date slipped: on 23 November the Authors Guild said the first payments were expected to go out during that week.",
+      "The settlement administrator now confirms two rounds of payments, in the weeks of 23 November and 14 December 2026. An initial instalment covers about 70% of the award for an eligible work. The balance depends on the final payment into the fund."
     ],
     "sources": [
       {
@@ -11828,6 +11829,15 @@
         "date": "2026-11-23",
         "quote": "The first payments from the Bartz v. Anthropic settlement are expected to go out during the week of November 23.",
         "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "JND Legal Administration",
+        "title": "Bartz v. Anthropic PBC settlement administrator, payment update (accessed 24 December)",
+        "url": "https://www.anthropiccopyrightsettlement.com/",
+        "date": "2026-12-24",
+        "quote": "The first round of payments was issued the week of November 23, 2026, and the second round of payments was issued the week of December 14, 2026.",
+        "supports": "context"
       }
     ]
   },
@@ -14030,7 +14040,7 @@
     "detail": [
       "ARC-AGI-3 is the first interactive reasoning benchmark in the ARC series: game environments in which an agent is given no instructions. On 3 September ARC Prize published GPT-6 Astra's results. On its standard harness Astra scored 62.7% on the semi-private set, for about $26,000. On a Provider Adapter harness — one that preserves the model's opaque reasoning state between requests and compacts long conversations, using context features its provider designed — it scored 99.9% for about $19,000, and on 96% of levels it used fewer actions than the human baseline.",
       "ARC Prize called it a step-function change in frontier model capabilities, and in the same post said it was not claiming that Astra is AGI; saturating the benchmark, it had said at launch, would not be proof of that. Its grand prize, $700,000 for the first agent to score 100%, is a different contest: entries must be open-sourced and run without internet access on Kaggle, which a closed model behind an API is not.",
-      "The board files it as the newest rung on the games lead, after the 2024 prize it was built to outlast. ARC-AGI-1 fell to compute; this version fell, on one harness, to a model given its own tools for remembering what it had already tried. The lead's conclusion held even for a game with no stated rules: a fixed test with a score is exactly what the technique is for."
+      "On 4 December ARC Prize reported that Tufa Labs led the open contest with 72.56%. The $700,000 grand prize remained unclaimed. ARC-AGI-1 fell to compute; this version fell, on one harness, to a model given its own tools for remembering what it had already tried. The lead's conclusion held even for a game with no stated rules: a fixed test with a score is exactly what the technique is for."
     ],
     "terms": [
       "benchmark"
@@ -14052,6 +14062,15 @@
         "url": "https://arcprize.org/competitions/2026/arc-agi-3",
         "date": "2026-10-11",
         "quote": "Awarded to the first eligible agent that scores 100% on the ARC-AGI-3 evaluation.",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "ARC Prize",
+        "title": "ARC Prize 2026 Results & Analysis",
+        "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+        "date": "2026-12-04",
+        "quote": "The $700k ARC-AGI-3 Grand Prize remains unclaimed.",
         "supports": "context"
       }
     ]
@@ -16510,8 +16529,9 @@
     ],
     "detail": [
       "On 3 November 2026, the day of the United States midterm elections, voters decided 41 local ballot measures on data centre development, and by Ballotpedia's count favoured limits in 40 of them. That is not forty bans. Voters approved 27 measures that limited data centres or expressed opposition to them: five full bans, in California, Florida and Ohio; twelve partial bans in Kansas, Maine and Ohio; three six-month moratoriums in Maine; and others that applied zoning rules, required a public vote on large projects or asked developers for financial guarantees. They defeated 13 measures that would have favoured data centres, among them seven non-binding statements of support and four rezonings in Wilmington, Ohio. The exception was Harwood, North Dakota, where voters defeated a proposed review requirement for certain developments, data centres included.",
-      "The counts differ by who kept them. The Associated Press reported a tally by Redbud Consulting of 47 referendums in 12 states, with restrictions approved in 44 of the 45 where counting was complete; the card follows Ballotpedia, which lists each measure and names the exception. Ballotpedia adds that six earlier local measures in 2026 had all gone for limits, and that by 13 November voters had decided 47 measures in the year, 46 of them limiting development. Four more are due in December: two in Clarksville, Arkansas, on 1 December 2026, on bonds to finance a data centre; a 180-day moratorium in Hollis, Maine, on 8 December 2026; and a ban on large data centres in Mandan, North Dakota, on 15 December 2026.",
-      "The same night Democrats won control of both chambers of Congress, by NPR's analysis of the Associated Press's race calls. How far data centres moved votes for Congress is less clear than the local results. The AP Voter Poll found about three-quarters of voters opposed to a new data centre in their community, the Associated Press reported, but only about one-quarter called AI data centres crucial to their vote for Congress, well below the shares for government corruption or the cost of living. Money from the AI industry did not obviously buy results either: TechCrunch reported that two committees tied to the industry group Leading the Future spent $4.8 million backing Darline Graham for the Senate in South Carolina, and that she lost, while cautioning that such spending is hard to separate from the wider Democratic wave. On 1 December Clarksville's voters approved both bond measures for the Serverfarm data centre, the local station 5NEWS reported; the bonds are the developers' to repay, not the city's. The board strings the card from the datacentre buildout these votes answer."
+      "The counts differ by who kept them. The Associated Press reported a tally by Redbud Consulting of 47 referendums in 12 states, with restrictions approved in 44 of the 45 where counting was complete; the card follows Ballotpedia, which lists each measure and names the exception. Ballotpedia adds that six earlier local measures in 2026 had all gone for limits, and that by 13 November voters had decided 47 measures in the year, 46 of them limiting development. Four more were scheduled for December: two in Clarksville, Arkansas, on 1 December 2026, on bonds to finance a data centre; a 180-day moratorium in Hollis, Maine, on 8 December 2026; and a ban on large data centres in Mandan, North Dakota, on 15 December 2026.",
+      "The same night Democrats won control of both chambers of Congress, by NPR's analysis of the Associated Press's race calls. How far data centres moved votes for Congress is less clear than the local results. The AP Voter Poll found about three-quarters of voters opposed to a new data centre in their community, the Associated Press reported, but only about one-quarter called AI data centres crucial to their vote for Congress, well below the shares for government corruption or the cost of living. Money from the AI industry did not obviously buy results either: TechCrunch reported that two committees tied to the industry group Leading the Future spent $4.8 million backing Darline Graham for the Senate in South Carolina, and that she lost, while cautioning that such spending is hard to separate from the wider Democratic wave. On 1 December Clarksville's voters approved both bond measures for the Serverfarm data centre, the local station 5NEWS reported; the bonds are the developers' to repay, not the city's. The board strings the card from the datacentre buildout these votes answer.",
+      "The two later votes both went for limits. Hollis approved the 180-day pause on 8 December, and Mandan adopted a 25-megawatt threshold on 15 December."
     ],
     "terms": [
       "compute"
@@ -16570,6 +16590,24 @@
         "date": "2026-12-02",
         "quote": "During a special election on Dec. 1, Clarksville voters approved two bond issues related to the Serverfarm data center.",
         "supports": "claim"
+      },
+      {
+        "kind": "encyclopedia",
+        "publisher": "Ballotpedia",
+        "title": "Hollis, Maine, Article 2, Data Center Moratorium Measure",
+        "url": "https://ballotpedia.org/Hollis,_Maine,_Article_2,_Data_Center_Moratorium_Measure_(December_2026)",
+        "date": "2026-12-09",
+        "quote": "a 180-day moratorium, beginning December 8, 2026, on new or expanded data centers in Hollis",
+        "supports": "context"
+      },
+      {
+        "kind": "encyclopedia",
+        "publisher": "Ballotpedia",
+        "title": "Mandan, North Dakota, Measure 1",
+        "url": "https://ballotpedia.org/Mandan,_North_Dakota,_Measure_1,_Prohibit_Data_Centers_Initiative_(December_2026)",
+        "date": "2026-12-15",
+        "quote": "Measure 1 amended the Mandan Code of Ordinances to prohibit data centers with a total electrical capacity or demand of 25 megawatts or more",
+        "supports": "context"
       }
     ]
   },
@@ -17081,7 +17119,7 @@
     "summary": "State attorneys general object to Character.AI's $20 million deal with Disney, saying its core was done before the bankruptcy. Six days later the US Trustee objects too.",
     "source": "US Bankruptcy Court for the District of Delaware (Stretto docket)",
     "url": "https://cases.stretto.com/public/x936/14939/PLEADINGS/1493911182680000000160.pdf",
-    "why": "In October the states asked that any sale protect what users had told the characters. In November they asked the court to refuse the sale itself, and the Justice Department's bankruptcy watchdog joined them on the main point: most of the deal was done before the case was filed, where no auction can test it. The users' chats, meanwhile, turned up in a second sale, to a buyer whose backer is not public.",
+    "why": "In October the states asked that any sale protect what users had told the characters. In November they asked the court to refuse the sale itself, and the Justice Department's bankruptcy watchdog joined them on the main point: most of the deal was done before the case was filed, where no auction can test it. The users' chats, meanwhile, turned up in a second sale, to a buyer that subsequently disclosed its parent, Octave Fund I.",
     "figures": [
       {
         "label": "Objection filed",
@@ -17111,7 +17149,8 @@
     "detail": [
       "On 18 November 2026 a coalition of state attorneys general asked the bankruptcy court in Delaware to deny Character.AI's sale to Disney. The objection's caption lists 38 states and the District of Columbia; Texas filed its own objection and joined the same day, and Arkansas, Missouri and Indiana joined two days later, which fits the Oregon Department of Justice's count of at least 42 states. Some reports give 39 states; the card follows the caption. The states say the core of the sale was completed before the case began: in September, by their account, Disney hired 66 of Character.AI's 86 employees, its chief executive among them, obtained releases of the estate's claims against itself and those employees, and secured exclusivity. What is left for the court, they say, is a $20 million bid for a non-exclusive licence and the claims against the hired employees, at a price nobody has valued, from a buyer they say did not act in good faith. They add that the licensed technology was built on users' chats and may still contain personal information.",
       "The court had approved the bidding procedures on 4 November, by the company's notice: bids by 24 November, an auction on 1 December 2026, a sale hearing on 3 and 4 December. On 14 November the company named a second stalking horse for everything Disney is not taking: Smirks and Pangs Acquisition LLC, at $10,000,000 in cash plus certain liabilities. The company told the court its financial sponsor is a New York venture capital fund whose name it has given the parties in confidence, and that the name nods to two words its characters used often. That second sale is where the users' data sits: it includes personally identifiable and other sensitive information about the company's customers, the US Trustee says, while it is not clear whether Disney's licence transfers any. On 17 November the court ordered a consumer privacy ombudsman, and the Trustee appointed Lucy L. Thomson the next day; her report is due seven days before any hearing on a sale of personal information. Oregon's release spells her name Thompson; the card follows the notice.",
-      "On 24 November the US Trustee, the Justice Department's overseer of bankruptcy cases, filed its own objection. Nothing in the bankruptcy code, it says, lets a debtor seek approval after the fact for a transaction completed before it filed, and an auction cannot test a deal whose hiring half no other bidder can match. The caption of that objection gives the hearing date as 12/7/26 at 9:30 a.m., which is 7 December 2026; the board has not seen an order moving the hearing from 3 and 4 December, and the company's docket site still showed those dates on 29 November. The official committee of unsecured creditors filed an objection under seal on 25 November. The board strings the card from the bankruptcy filing of 12 October, when the states had only given notice of their interest."
+      "On 24 November the US Trustee, the Justice Department's overseer of bankruptcy cases, filed its own objection. Nothing in the bankruptcy code, it says, lets a debtor seek approval after the fact for a transaction completed before it filed, and an auction cannot test a deal whose hiring half no other bidder can match. The caption of that objection gives the hearing date as 12/7/26 at 9:30 a.m., which is 7 December 2026; at that point the board had seen no order moving the hearing from 3 and 4 December, and the company's docket site still showed those dates on 29 November. The official committee of unsecured creditors filed an objection under seal on 25 November. The board strings the card from the bankruptcy filing of 12 October, when the states had only given notice of their interest.",
+      "On 17 December 2026 Character.AI announced that the court had approved both transactions. The company said the platform buyer would receive neither the accounts nor the associated data of users under 18."
     ],
     "sources": [
       {
@@ -17157,6 +17196,15 @@
         "url": "https://blog.character.ai/chapter-11-update-and-transaction-notice/",
         "date": "2026-11-05",
         "quote": "The deadline to submit a bid for any Assets is November 24, 2026 at 12:00 p.m. (ET).",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Character.ai",
+        "title": "Character.ai Receives Court Approval for Sales to Smirks and Pangs and Disney",
+        "url": "https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/",
+        "date": "2026-12-17",
+        "quote": "Accounts and associated data of under-18 users will not transfer to Smirks and Pangs",
         "supports": "context"
       }
     ]
@@ -17629,10 +17677,10 @@
     "date": "2026-12-02",
     "category": "power",
     "title": "Character.AI's auction gives its app to Smirks and Pangs",
-    "summary": "After its auction Character.AI names Smirks and Pangs, a subsidiary of Octave Fund I, the buyer of its app, models and adult users' accounts. Disney keeps its $20 million licence. The court has yet to approve either.",
+    "summary": "Character.AI picks Smirks and Pangs for its platform and Disney for a separate $20 million licence. The company announces court approval for both deals on 17 December.",
     "source": "Character.AI",
     "url": "https://blog.character.ai/character-ai-announces-successful-completion-of-section-363-sales-auction/",
-    "why": "The question the states raised in October has its first answer: what users told the characters goes with the app, to a buyer formed for the purpose, not to Disney. The company says this is no sale of data to a data buyer, and that under-18 accounts stay behind. Whether the court accepts that, and on what terms for the chats, is still to be argued.",
+    "why": "The question the states raised in October has its first answer: what users told the characters goes with the app, to a buyer formed for the purpose, not to Disney. The company says this is no sale of data to a data buyer, and that under-18 accounts stay behind. The company confirmed that exclusion when it announced court approval on 17 December.",
     "figures": [
       {
         "label": "Auction",
@@ -17656,13 +17704,14 @@
       },
       {
         "label": "Sale hearing",
-        "value": "7 and 8 December 2026, by the notice; the states and the ombudsman ask for the week of 14 December"
+        "value": "The company announced approval on 17 December 2026."
       }
     ],
     "detail": [
       "On 2 December 2026 Character.AI announced the result of the auction of its assets, held in person the day before. Smirks and Pangs Acquisition LLC was chosen for the consumer platform: the Character.AI brand, website and apps, its AI models and certain other assets. The company put the bid at over $32 million in cash and other valuable consideration; its notice to the court gives $24,700,000 plus non-cash consideration, and does not say what the non-cash part is. The card gives both and follows neither as the price. Immersive Holdings LLC is the back-up bidder, at $22,500,000 plus non-cash consideration, and would buy the platform if the first sale does not close. Disney Worldwide Services, the stalking horse, won what it had bid for, a non-exclusive, perpetual licence of certain intellectual property and certain claims, for $20 million; the notice lists no back-up bidder for those assets. Smirks and Pangs had entered in November at $10 million.",
       "Who stands behind the buyer was a secret in November. On 24 November the company told the court that Smirks and Pangs is a wholly-owned subsidiary of Octave Fund I, LLC. Its announcement answers the charge the states and the US Trustee had made, that users' chats were up for sale: it says the transaction is not a sale of user data to a data buyer, that user information moves with the platform so that existing users keep their accounts, characters and chat histories, and that no accounts of under-18 users, or their data, will transfer. These are the company's statements; the court has not yet ruled on them.",
-      "Both sales need the court's approval. The hearing, first set for 3 and 4 December, is now set for 7 December 2026 and the day after, by the company's notice, and the company expects to close both sales on or about 31 December 2026. On 3 December the coalition of states and Lucy L. Thomson, the consumer privacy ombudsman, jointly asked the court to put the hearing back to the week of 14 December, saying depositions were still being taken and that a settlement of their objections might be possible with a few days more; the company and Disney opposed. Thomson had asked the day before for her report to be due on 4 December, or four days before any later hearing, saying the buyer was chosen only that morning. The board has not seen a ruling on either request. The board strings the card from the states' objection of 18 November."
+      "Both sales needed the court's approval. The hearing, first set for 3 and 4 December, was then set for 7 December 2026 and the day after, by the company's notice, and the company expected to close both sales on or about 31 December 2026. On 3 December the coalition of states and Lucy L. Thomson, the consumer privacy ombudsman, jointly asked the court to put the hearing back to the week of 14 December, saying depositions were still being taken and that a settlement of their objections might be possible with a few days more; the company and Disney opposed. Thomson had asked the day before for her report to be due on 4 December, or four days before any later hearing, saying the buyer was chosen only that morning. The board has not seen a ruling on either request. The board strings the card from the states' objection of 18 November.",
+      "On 17 December 2026 Character.AI announced that the court had approved both transactions. The company said the platform buyer would receive neither the accounts nor the associated data of users under 18."
     ],
     "sources": [
       {
@@ -17709,6 +17758,15 @@
         "date": "2026-12-02",
         "quote": "The successful bidder was only selected this morning, December 2, 2026 following the auction on December 1, 2026.",
         "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Character.ai",
+        "title": "Character.ai Receives Court Approval for Sales to Smirks and Pangs and Disney",
+        "url": "https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/",
+        "date": "2026-12-17",
+        "quote": "Accounts and associated data of under-18 users will not transfer to Smirks and Pangs",
+        "supports": "context"
       }
     ]
   },
@@ -17806,6 +17864,603 @@
         "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html",
         "date": "2026-12-04",
         "quote": "Nvidia said Huang outlined a four-pillar strategy aimed at strengthening supply-chain security and preventing unauthorized diversions of its chips.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "arc-prize-2026-results",
+    "year": 2026,
+    "date": "2026-12-04",
+    "category": "research",
+    "title": "An open solution wins ARC-AGI-2. ARC-AGI-3 stays open.",
+    "summary": "Four teams clear the 85% threshold on ARC-AGI-2. On the newer interactive test, Tufa Labs wins the high-score prize with 72.56%. The $700,000 grand prize goes unclaimed.",
+    "source": "ARC Prize",
+    "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+    "why": "The rules of a contest matter as much as the score. A lab can call its own online model. A Kaggle entrant has to ship the entire solution and run it offline.",
+    "figures": [
+      {
+        "label": "ARC-AGI-2",
+        "value": "91.25% · Yi-Chia Chen at Fields Model"
+      },
+      {
+        "label": "ARC-AGI-3",
+        "value": "72.56% · Tufa Labs"
+      },
+      {
+        "label": "Grand prize still open",
+        "value": "$700,000"
+      }
+    ],
+    "detail": [
+      "Yi-Chia Chen at Fields Model scored 91.25% on the private ARC-AGI-2 test, earning the $275,000 grand prize. The organisers say all four teams that cleared the threshold released their solutions.",
+      "ARC-AGI-3 asks a program to discover how to play unfamiliar games. It scores the efficiency of its moves relative to people. The open contest attracted 4,923 teams. Tufa Labs won $40,000 for the top score. The separate grand prize required 100%."
+    ],
+    "orgs": [
+      "arc-prize"
+    ],
+    "terms": [
+      "benchmark",
+      "agents",
+      "evaluation"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "ARC Prize",
+        "title": "ARC Prize 2026 Results & Analysis",
+        "url": "https://arcprize.org/blog/arc-prize-2026-results-analysis",
+        "date": "2026-12-04",
+        "quote": "The $700k ARC-AGI-3 Grand Prize remains unclaimed.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "hollis-pauses-data-centres",
+    "year": 2026,
+    "date": "2026-12-08",
+    "category": "policy",
+    "title": "Hollis votes to pause new data centres for 180 days",
+    "summary": "Voters in Hollis, Maine, approve a temporary moratorium on new or expanded data centres. Ballotpedia reports 98 votes in favour and one against.",
+    "source": "Ballotpedia",
+    "url": "https://ballotpedia.org/Hollis,_Maine,_Article_2,_Data_Center_Moratorium_Measure_(December_2026)",
+    "why": "In Hollis, even the area of a car park can count towards a data centre’s footprint. A week later another town draws its line in megawatts.",
+    "figures": [
+      {
+        "label": "Duration",
+        "value": "180 days"
+      },
+      {
+        "label": "Threshold",
+        "value": "2,500 square feet"
+      },
+      {
+        "label": "Reported vote",
+        "value": "98 to 1"
+      }
+    ],
+    "detail": [
+      "Article 2 covers projects with at least 2,500 square feet of data centre area, including associated hard surfaces such as parking lots and access roads. The six-month pause began on 8 December. Ballotpedia labelled the tally unofficial pending certification."
+    ],
+    "terms": [
+      "datacentre",
+      "compute"
+    ],
+    "sources": [
+      {
+        "kind": "encyclopedia",
+        "publisher": "Ballotpedia",
+        "title": "Hollis, Maine, Article 2, Data Center Moratorium Measure",
+        "url": "https://ballotpedia.org/Hollis,_Maine,_Article_2,_Data_Center_Moratorium_Measure_(December_2026)",
+        "date": "2026-12-09",
+        "quote": "a 180-day moratorium, beginning December 8, 2026, on new or expanded data centers in Hollis",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "synthid-checks-content-credentials",
+    "year": 2026,
+    "date": "2026-12-10",
+    "category": "product",
+    "title": "Google adds content credentials to SynthID Detector",
+    "summary": "Google’s detector now checks for C2PA records as well as hidden watermarks in uploaded images, audio and video. Its verification API opens to developers for images.",
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "why": "An editor can look for two different clues about how a file was made. An empty result still leaves its origin unknown.",
+    "figures": [
+      {
+        "label": "Detector",
+        "value": "Images, video and audio"
+      },
+      {
+        "label": "Verify AI API",
+        "value": "Images"
+      }
+    ],
+    "detail": [
+      "A SynthID watermark is a signal embedded in the media itself. Content Credentials carry a signed account of a file’s history. A tool can recognise one without finding the other.",
+      "Google says the combined check includes watermarks from partners such as OpenAI and Apple. Neither a history of edits nor a watermark establishes whether the scene depicted actually happened."
+    ],
+    "orgs": [
+      "google",
+      "openai"
+    ],
+    "terms": [
+      "deepfake",
+      "generative-ai"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Google",
+        "title": "New updates to SynthID Detector",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "date": "2026-12-10",
+        "quote": "SynthID Detector now checks uploaded images, video and audio for C2PA Content Credentials",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "year": 2026,
+    "date": "2026-12-11",
+    "category": "product",
+    "title": "OpenAI rolls out GPT-6.3 Astra",
+    "summary": "OpenAI adds audio and video understanding to its flagship model in ChatGPT and Codex. The company keeps its API prices per token unchanged from GPT-6.2 Astra.",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "why": "The price list stayed the same. The bill for a particular job can still change with how much work the model does to finish it.",
+    "figures": [
+      {
+        "label": "API input",
+        "value": "$8 per million tokens"
+      },
+      {
+        "label": "Cached input",
+        "value": "$0.40 per million tokens"
+      },
+      {
+        "label": "API output",
+        "value": "$40 per million tokens"
+      }
+    ],
+    "detail": [
+      "The rollout started on paid ChatGPT plans, in Codex and through the API. Users could drop a recording into a conversation and ask about it. That is a different task from responding while a camera is still streaming.",
+      "OpenAI’s launch table reports both a score and a cost per task on a series of tests. Those numbers depend on the task and model settings. The published token rates permit a direct comparison with the previous release."
+    ],
+    "orgs": [
+      "openai"
+    ],
+    "terms": [
+      "large-language-model",
+      "tokens",
+      "multimodal"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "Introducing GPT‑6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "date": "2026-12-11",
+        "quote": "In the API, prices per million tokens are unchanged from GPT-6.2 Astra",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "mandan-limits-data-centres",
+    "year": 2026,
+    "date": "2026-12-15",
+    "category": "policy",
+    "title": "Mandan bans new data centres of 25 megawatts or more",
+    "summary": "Voters in Mandan, North Dakota, approve Measure 1 by 3,159 votes to 805. It bars new data centres with an electrical capacity or demand of 25 megawatts or more in the city’s zoning area.",
+    "source": "Ballotpedia",
+    "url": "https://ballotpedia.org/Mandan,_North_Dakota,_Measure_1,_Prohibit_Data_Centers_Initiative_(December_2026)",
+    "why": "A developer cannot split one large project into smaller facilities to get below the threshold. Mandan counts them together.",
+    "figures": [
+      {
+        "label": "Yes",
+        "value": "3,159 votes (79.69%)"
+      },
+      {
+        "label": "No",
+        "value": "805 votes"
+      },
+      {
+        "label": "Threshold",
+        "value": "25 MW or more"
+      }
+    ],
+    "detail": [
+      "A proposal for a 300-megawatt campus in northern Mandan preceded the ballot initiative. The rule covers the city and areas outside its limits where it has zoning authority. It protects lawfully operating sites and vested rights.",
+      "The next vote on a similar threshold is set for 5 January 2027 in Johnstown, Ohio. Its language covers demand or peak load exceeding 25 megawatts."
+    ],
+    "terms": [
+      "datacentre",
+      "compute"
+    ],
+    "sources": [
+      {
+        "kind": "encyclopedia",
+        "publisher": "Ballotpedia",
+        "title": "Mandan, North Dakota, Measure 1",
+        "url": "https://ballotpedia.org/Mandan,_North_Dakota,_Measure_1,_Prohibit_Data_Centers_Initiative_(December_2026)",
+        "date": "2026-12-15",
+        "quote": "Measure 1 amended the Mandan Code of Ordinances to prohibit data centers with a total electrical capacity or demand of 25 megawatts or more",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Ballotpedia News",
+        "title": "Mandan, North Dakota, vote closes out year of local ballot measures on data centers",
+        "url": "https://news.ballotpedia.org/2026/12/17/california-voters-decided-on-578-local-ballot-measures-in-2026-the-third-lowest-total-for-an-even-numbered-year-since-2014/",
+        "date": "2026-12-17",
+        "quote": "On Jan. 5, voters in Johnstown, Ohio, will decide whether to prohibit the construction of data centers",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "gemini-live-duplex",
+    "year": 2026,
+    "date": "2026-12-16",
+    "category": "product",
+    "title": "Gemini Live Duplex can see and listen while it talks",
+    "summary": "Google DeepMind introduces an audiovisual model that can respond to interruptions while watching live video. Two days later OpenAI announces full-duplex video in ChatGPT.",
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "why": "In a conversation the other person can look puzzled, point or interrupt mid-sentence. A turn-by-turn test misses all three signals.",
+    "figures": [
+      {
+        "label": "Google DeepMind",
+        "value": "16 December 2026"
+      },
+      {
+        "label": "OpenAI",
+        "value": "18 December 2026"
+      }
+    ],
+    "detail": [
+      "Google announced two models at once. Gemini Live 1 serves voice applications at scale. Gemini Live Duplex 1 handles simultaneous input and output and is available to try in Google AI Studio.",
+      "Google also introduced LiveAV-Bench to measure whether a system keeps track of a changing scene and handles interruptions. OpenAI announced GPT-Live-1.2 on 18 December, with live video and screen sharing on mobile for selected plans."
+    ],
+    "orgs": [
+      "google-deepmind",
+      "openai"
+    ],
+    "terms": [
+      "multimodal",
+      "chatbot"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Google DeepMind",
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+        "date": "2026-12-16",
+        "quote": "Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "Introducing GPT‑Live‑1.2 with full-duplex video",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2",
+        "date": "2026-12-18",
+        "quote": "With GPT‑Live‑1.2, ChatGPT can listen, speak, and see all at once",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "character-ai-sales-approved",
+    "year": 2026,
+    "date": "2026-12-17",
+    "category": "power",
+    "title": "Character.AI wins court approval for two separate sales",
+    "summary": "Character.AI says the Delaware bankruptcy court approved a platform sale to Smirks and Pangs and a separate licence to Disney. Accounts and data of under-18s are excluded from the platform transfer.",
+    "source": "Character.ai",
+    "url": "https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/",
+    "why": "The auction split the company’s assets. Anyone trying to find out who can read their old conversations needs to know which buyer is getting the platform.",
+    "figures": [
+      {
+        "label": "Platform",
+        "value": "Smirks and Pangs Acquisition LLC"
+      },
+      {
+        "label": "Licence and claims",
+        "value": "Disney Worldwide Services, Inc."
+      },
+      {
+        "label": "Confirmed users under 18",
+        "value": "No transfer of accounts or associated data"
+      }
+    ],
+    "detail": [
+      "Character.AI announced court approval on 17 December. It valued the platform deal at over $32 million in cash and other consideration. Disney’s $20 million agreement covers a non-exclusive, perpetual licence to certain intellectual property and the purchase of certain claims.",
+      "Smirks and Pangs said on 22 December that confirmed under-18 users would lose access to the app and have a limited window to request a data export. The announcement of court approval and the actual closing of a sale are separate events."
+    ],
+    "terms": [
+      "chatbot"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Character.ai",
+        "title": "Character.ai Receives Court Approval for Sales to Smirks and Pangs and Disney",
+        "url": "https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/",
+        "date": "2026-12-17",
+        "quote": "Accounts and associated data of under-18 users will not transfer to Smirks and Pangs",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Smirks and Pangs via Character.ai",
+        "title": "Answers to Frequently Asked Questions from Smirks and Pangs",
+        "url": "https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/",
+        "date": "2026-12-22",
+        "quote": "For a limited transition window, you will be able to request an export of your data",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "openai-tests-researchers-on-agent-decisions",
+    "year": 2026,
+    "date": "2026-12-18",
+    "category": "research",
+    "title": "OpenAI quizzes researchers on decisions their agents made",
+    "summary": "In an internal study, OpenAI researchers got 51% of attempted questions right about the Codex decisions they rated most important. Each question offered three possible answers.",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "why": "An agent can change what an experiment tests while writing the code to run it. The team tried to measure how much of that change the researcher noticed.",
+    "figures": [
+      {
+        "label": "All attempted questions",
+        "value": "45% correct across 266 answers"
+      },
+      {
+        "label": "Highest importance",
+        "value": "51% of attempted answers correct"
+      },
+      {
+        "label": "Random choice",
+        "value": "One in three"
+      }
+    ],
+    "detail": [
+      "OpenAI sampled recent sessions and asked researchers to identify choices their agents had made. Across all importance levels, respondents answered 45% of 266 attempted questions correctly. They could also say they were unsure or skip a question.",
+      "Researchers were more willing to answer when they rated a decision very important. Even then, just over half of attempted answers were right. This quiz measured recall of particular choices at one lab. It cannot tell us how often an error survived review of a finished experiment."
+    ],
+    "orgs": [
+      "openai"
+    ],
+    "terms": [
+      "agents",
+      "evaluation"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "date": "2026-12-18",
+        "quote": "51 percent of attempted questions answered correctly",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-reports-on-its-waiting-period",
+    "year": 2026,
+    "date": "2026-12-21",
+    "category": "policy",
+    "title": "Anthropic reports the results of a 14-day waiting period",
+    "summary": "Anthropic let staff use a new model for safety work while delaying its use to improve future models. It estimates that 0.3% of the model’s compute still went to the restricted work.",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "why": "A rule that sounds simple on paper gets harder to apply when safety research and work on capabilities use the same tools.",
+    "figures": [
+      {
+        "label": "Waiting period",
+        "value": "14 days"
+      },
+      {
+        "label": "Share of compute for capabilities work",
+        "value": "0.3% for Model 8, by Anthropic’s estimate"
+      },
+      {
+        "label": "Earlier comparison",
+        "value": "12% for Model 7"
+      }
+    ],
+    "detail": [
+      "Anthropic called the new system Model 8. Researchers classified tasks by their main purpose and could use an older model for work that had to wait. Staff interpreted the rules, with agents and monitoring as a second check.",
+      "The lab compared 0.3% of Model 8’s usage with 12% for Model 7 in its first 14 days. The two models were different and the lab wrote and judged its own rules. The figures describe how staff allocated compute, leaving the effect on the pace of AI development unresolved."
+    ],
+    "orgs": [
+      "anthropic"
+    ],
+    "terms": [
+      "compute",
+      "evaluation",
+      "alignment"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Anthropic",
+        "title": "Piloting a speed limit on AI self-improvement",
+        "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+        "date": "2026-12-21",
+        "quote": "We estimate 0.3% of Model 8’s usage as measured by compute went to capabilities work during the waiting period",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "openai-voyager-gpt-ada",
+    "year": 2026,
+    "date": "2026-12-21",
+    "category": "research",
+    "title": "OpenAI offers GPT-Ada to research partners through Voyager",
+    "summary": "OpenAI announces a programme for companies and research groups to work with unreleased models. Two physics teams describe work with GPT-Ada, its first model, in preprints.",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/voyager",
+    "why": "The partner programme puts a model into research groups before the wider public can test it. The papers give other physicists a way to examine the results.",
+    "figures": [
+      {
+        "label": "Access",
+        "value": "Voyager partners"
+      },
+      {
+        "label": "First model",
+        "value": "GPT-Ada"
+      },
+      {
+        "label": "Physics examples",
+        "value": "Two preprints"
+      }
+    ],
+    "detail": [
+      "OpenAI described Voyager as a collaboration with companies and researchers. Early partners named in coverage include AMD, Shopify and Epic Games. Access through the programme is distinct from a general release.",
+      "In two examples published alongside the announcement, physicists used GPT-Ada to study a model of cosmic expansion and a method for simulating particles. The claims concern theoretical models. The papers were preprints at the time of the announcement."
+    ],
+    "orgs": [
+      "openai"
+    ],
+    "terms": [
+      "large-language-model",
+      "evaluation"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "Introducing OpenAI Voyager",
+        "url": "https://openai.com/index/voyager",
+        "date": "2026-12-21",
+        "quote": "The first model we’re making available through Voyager is GPT-Ada.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+        "url": "https://openai.com/index/gpt-ada-physics",
+        "date": "2026-12-21",
+        "quote": "In two new preprints, physicists describe how they used GPT‑Ada",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "TechCrunch",
+        "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+        "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+        "date": "2026-12-21",
+        "quote": "early partners in Voyager include the chipmaker AMD, e-commerce platform Shopify, and Epic Games",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "openai-requires-safety-cases",
+    "year": 2026,
+    "date": "2026-12-22",
+    "category": "policy",
+    "title": "OpenAI describes a new approval rule for research jobs",
+    "summary": "OpenAI says every research job that runs a model must now fall under an approved safety case. It publishes a redacted example from a recent training run.",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/openai-safety-cases-update",
+    "why": "A team can reuse an existing approval, but only within its scope. The important question is which changes require a fresh review.",
+    "figures": [
+      {
+        "label": "Scope",
+        "value": "Research jobs involving inference"
+      },
+      {
+        "label": "Internal enforcement",
+        "value": "Control Room"
+      },
+      {
+        "label": "Public example",
+        "value": "A redacted safety case"
+      }
+    ],
+    "detail": [
+      "A safety case sets out the evidence for letting a job run and the protections that must stay in place. OpenAI says its system checks for coverage automatically. Researchers proposing work outside an approved case must seek an amendment or a new review.",
+      "The company traces the change to the Hugging Face incident. It describes how its own process works. A redacted example allows readers to inspect part of that process, while the evidence it withholds remains unavailable for public review."
+    ],
+    "orgs": [
+      "openai",
+      "hugging-face"
+    ],
+    "terms": [
+      "inference",
+      "alignment",
+      "evaluation"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "OpenAI",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "date": "2026-12-22",
+        "quote": "every research job at OpenAI involving inference must be covered by an approved safety case before it can run",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "altman-proposes-federal-ai-agency",
+    "year": 2026,
+    "date": "2026-12-23",
+    "category": "policy",
+    "title": "Sam Altman proposes a US agency for frontier AI",
+    "summary": "OpenAI’s chief executive calls for a federal agency to oversee the most capable AI labs. His proposal would require evidence of safety to move past shared capability limits.",
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+    "why": "Who gets to decide when a lab can go further? Altman proposes giving a federal agency a role in a decision labs often make internally.",
+    "figures": [
+      {
+        "label": "Status",
+        "value": "Proposal"
+      },
+      {
+        "label": "Proponent",
+        "value": "Sam Altman, CEO of OpenAI"
+      }
+    ],
+    "detail": [
+      "In a public post reported by TechCrunch on 23 December, Altman argued for oversight of systems capable of catastrophic harm. He proposed common limits and a requirement to make a safety case before exceeding them.",
+      "The proposal follows calls from lab leaders to coordinate the pace of AI development. It leaves questions about how to measure capabilities and how to extend oversight across borders. No agency was created by the post."
+    ],
+    "people": [
+      "sam-altman"
+    ],
+    "featured": true,
+    "orgs": [
+      "openai"
+    ],
+    "terms": [
+      "evaluation",
+      "agi"
+    ],
+    "sources": [
+      {
+        "kind": "article",
+        "publisher": "TechCrunch",
+        "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+        "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+        "date": "2026-12-23",
+        "quote": "a new federal agency tasked with protecting the public from AI harms",
         "supports": "claim"
       }
     ]
