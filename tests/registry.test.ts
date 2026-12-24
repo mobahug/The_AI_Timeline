@@ -111,6 +111,14 @@ describe('page meta derives from the route', () => {
     expect(metaFor({ view: 'card', id: e.id } as Route, graph).title).toBe(e.year + ' · ' + e.title + ' · The AI Timeline');
   });
 
+  it('identifies scenarios even if a search result only shows a snippet', () => {
+    for (const e of graph.all.filter(e => e.future)) {
+      const meta = metaFor({ view: 'card', id: e.id } as Route, graph);
+      expect(meta.title).toContain(e.year + ' scenario');
+      expect(meta.description).toContain('scenario (' + e.confidence?.toLowerCase() + ')');
+    }
+  });
+
   it('spells out a clue as A claim B', () => {
     const l = graph.edges[0];
     const m = metaFor({ view: 'board', clue: { from: l.from, to: l.to } } as Route, graph);

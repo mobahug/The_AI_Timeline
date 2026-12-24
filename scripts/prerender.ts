@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chapterOf, eraPath, firstCase } from '../src/lib/chapters';
 import { VIEWS } from '../src/lib/views';
+import { listingTitle } from '../src/lib/listing';
 import { pages } from '../src/lib/pages';
 import { chunkOf } from '../src/components/viewChunks';
 import type { Carried } from '../src/lib/papers';
@@ -98,7 +99,7 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
       // The year is when the event happened, not when the page was written —
       // as datePublished it dated a page to 1900, and every scenario to the
       // future. It is the date of what the article is about.
-      { '@context': 'https://schema.org', '@type': 'Article', headline: e.title, description: meta.description, url,
+      { '@context': 'https://schema.org', '@type': 'Article', headline: listingTitle(e), description: meta.description, url,
         image: [image], isPartOf: site, ...datesOf('card/' + e.id),
         author: { '@type': 'Organization', name: SITE }, citation: sources.length ? sources : undefined,
         about: e.year > NOW ? 'Scenario, confidence ' + (e.confidence || 'Uncertain') : { '@type': 'Event', name: e.title, startDate: e.date || String(e.year) } },

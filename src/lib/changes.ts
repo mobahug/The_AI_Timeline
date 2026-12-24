@@ -4,6 +4,7 @@ import { questionById } from './questions';
 import { checkById } from './checks';
 import { predictionById } from './predictions';
 import { pledgeById } from './pledges';
+import { listingTitle } from './listing';
 import type { Change, ChangeKind, Graph, RoutePatch } from './types';
 
 /* What changed on the board: the records most recently added or revised, dated
@@ -23,7 +24,7 @@ export function changes(graph: Graph, list: Change[] = CHANGES): Changed[] {
   const out: Changed[] = [];
   for (const c of list) {
     const title =
-      c.kind === 'card' ? graph.index[c.id] && graph.index[c.id].title
+      c.kind === 'card' ? graph.index[c.id] && listingTitle(graph.index[c.id])
       : c.kind === 'lead' ? leadById[c.id] && leadById[c.id].title
       : c.kind === 'question' ? questionById[c.id] && questionById[c.id].question
       : c.kind === 'check' ? checkById[c.id] && checkById[c.id].title

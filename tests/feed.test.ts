@@ -100,6 +100,16 @@ describe('the feed, from this repository', () => {
   const dated = dateRecords(readHistory(root));
   const entries = feedEntries(items, dated);
 
+  it('distinguishes a scenario from a historical event even in a text-only reader', () => {
+    const list = itemsOf({
+      card: JSON.stringify([card('a'), { ...card('b'), year: 2030, confidence: 'Uncertain' }]),
+      question: '{}', check: '{}', prediction: '{}', lead: '{}', promise: '{}'
+    });
+    expect(list[0].title).toBe('Card a');
+    expect(list[1].title).toBe('2030 scenario · Card b');
+    expect(list[1].summary).toContain('2030 scenario (uncertain).');
+  });
+
   it('leads with the last commit that changed the data', () => {
     const last = execFileSync('git', ['log', '--first-parent', '-1', '--format=%H', 'HEAD', '--', ...kinds.map((k) => FEED_FILES[k].path)], { cwd: root, encoding: 'utf8' }).trim();
     expect(entries.length).toBeGreaterThan(0);

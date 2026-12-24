@@ -16,6 +16,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ORIGIN } from './site.ts';
+import { listingSummary, listingTitle } from '../src/lib/listing.ts';
+import type { EventRaw } from '../src/lib/types';
 
 export { ORIGIN };
 export const FEED_FILE = 'feed.xml';
@@ -111,8 +113,8 @@ export function itemsOf(files: Record<FeedKind, string>): Item[] {
   for (const r of recordsOf('lead', files.lead) as { id: string; title: string; blurb: string }[]) {
     out.push({ kind: 'lead', id: r.id, title: r.title, summary: r.blurb });
   }
-  for (const r of recordsOf('card', files.card) as { id: string; title: string; summary: string }[]) {
-    out.push({ kind: 'card', id: r.id, title: r.title, summary: r.summary });
+  for (const r of recordsOf('card', files.card) as EventRaw[]) {
+    out.push({ kind: 'card', id: r.id, title: listingTitle(r), summary: listingSummary(r) });
   }
   return out;
 }

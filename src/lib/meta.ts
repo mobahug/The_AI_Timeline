@@ -8,6 +8,7 @@ import { FORETOLD, predictionById } from './predictions';
 import { PLEDGED, pledgeById } from './pledges';
 import { entityById } from './files';
 import { paperOf } from './papers';
+import { listingSummary, listingTitle } from './listing';
 import { viewById } from './views';
 import { BASE, hrefFor, PUBLISHED } from './url';
 import type { Entity, Graph, PageMeta, Route } from './types';
@@ -85,7 +86,10 @@ function describe(route: Route, graph?: Graph | null): { title: string; descript
     const e = graph.index[route.id];
     if (e) {
       const why = route.view === 'card' ? paperOf(e, 'why') : undefined;
-      return { title: e.year + ' · ' + e.title + ' · ' + SITE, description: e.summary + (why ? ' ' + why : '') };
+      return {
+        title: (e.future ? listingTitle(e) : e.year + ' · ' + e.title) + ' · ' + SITE,
+        description: listingSummary(e) + (why ? ' ' + why : '')
+      };
     }
   }
   if (route.view === 'finding' && route.finding) {
