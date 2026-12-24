@@ -20,7 +20,8 @@
     "news:check": "tsx scripts/sync-news.ts --dry-run",
     "news:sync": "tsx scripts/sync-news.ts",
     "verify:dist": "tsx scripts/verify-dist.ts",
-    "test:browser": "tsx scripts/test-browser.ts"
+    "test:browser": "tsx scripts/test-browser.ts",
+    "test:routes": "tsx scripts/test-browser.ts --all-pages"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

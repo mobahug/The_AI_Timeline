@@ -7,7 +7,7 @@ import { bodyOf } from '../lib/bodies/files';
 import { FORETOLD, predictionsBy } from '../lib/predictions';
 import { PLEDGED, pledgesBy } from '../lib/pledges';
 import { INK, MONO, SANS, SERIF, RULE, ROW_RULE, badge, ink, micro, shell, pageTitle } from '../lib/styles';
-import { Btn, Claim, CopyLink, Eyebrow, Link, NavRow, Ref, Section } from './kit';
+import { Btn, Claim, CopyLink, EntityChip, Eyebrow, Link, NavRow, Ref, Section } from './kit';
 import type { Edge, Entity, EntityKind, Graph, LeadHead, Route, ViewId } from '../lib/types';
 
 /* One entity — a person, an organisation or a term — and its trail across the
@@ -237,18 +237,7 @@ function CoChips({ label, rows, cap }: { label: string; rows: CoOccurrence[]; ca
       <Eyebrow tier="section" dim style={{ marginBottom: 8 }}>{label}</Eyebrow>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
         {shown.map(({ entity, cards }) => (
-          <Link
-            key={entity.kind + entity.id}
-            to={{ view: entity.kind, id: entity.id }}
-            className="ix-chip"
-            style={{
-              ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 13px/1 ' + MONO,
-              border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '7px 9px', whiteSpace: 'nowrap',
-              borderLeft: '2px solid ' + (entity.kind === 'person' ? 'oklch(0.8 0.12 85)' : entity.kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)')
-            }}
-          >
-            {entity.label} <span style={{ color: ink(5) }}>· {cards}</span>
-          </Link>
+          <EntityChip key={entity.kind + entity.id} entity={entity} count={cards} />
         ))}
         {rows.length > cap && !all && (
           <Btn size="sm" tone="dim" onClick={() => setAll(true)}>All {rows.length} →</Btn>

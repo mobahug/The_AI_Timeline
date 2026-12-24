@@ -280,6 +280,27 @@ export function CopyLink({ to, label = 'Copy link', size = 'sm', tone = 'quiet',
   return <CopyText text={() => absolute(href)} label={label} size={size} tone={tone} style={style} />;
 }
 
+/** Shared by the event files and the lists of related people, institutions
+ * and terms. Long names wrap inside the chip even in a narrow map panel. */
+export function EntityChip({ entity, count }: { entity: Entity; count?: number }) {
+  const { kind, id, label } = entity;
+  return (
+    <Link
+      to={{ view: kind, id }}
+      className="ix-chip"
+      title={(kind === 'term' ? entity.short : entity.role) || undefined}
+      style={{
+        ...micro(3), letterSpacing: '0.06em', textTransform: 'none', font: '400 13px/1.35 ' + MONO,
+        border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '6px 9px',
+        maxWidth: '100%', overflowWrap: 'anywhere', whiteSpace: 'normal',
+        borderLeft: '2px solid ' + (kind === 'person' ? 'oklch(0.8 0.12 85)' : kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)')
+      }}
+    >
+      {label}{count !== undefined && <span style={{ color: ink(5), whiteSpace: 'nowrap' }}> · {count}</span>}
+    </Link>
+  );
+}
+
 /** A row of entity chips — people, organisations, terms — each a link to its
  *  page in the files. A term's chip carries its one-line gloss as a title. */
 export function Chips({ items, label, style }: { items?: Entity[]; kind?: string; label?: ReactNode; style?: CSSProperties }) {
@@ -287,19 +308,7 @@ export function Chips({ items, label, style }: { items?: Entity[]; kind?: string
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', ...style }}>
       {label && <span style={{ ...micro(5), flex: 'none' }}>{label}</span>}
-      {items.map((x) => (
-        <Link
-          key={x.kind + x.id}
-          to={{ view: x.kind, id: x.id }}
-          className="ix-chip"
-          title={(x.kind === 'term' ? x.short : x.role) || undefined}
-          style={{
-            ...micro(3), letterSpacing: '0.1em', textTransform: 'none', font: '400 13px/1 ' + MONO,
-            border: '1px solid rgba(243,240,234,0.16)', borderRadius: 2, padding: '5px 8px', whiteSpace: 'nowrap',
-            borderLeft: '2px solid ' + (x.kind === 'person' ? 'oklch(0.8 0.12 85)' : x.kind === 'org' ? 'oklch(0.8 0.1 205)' : 'rgba(243,240,234,0.35)')
-          }}
-        >{x.label}</Link>
-      ))}
+      {items.map(entity => <EntityChip key={entity.kind + entity.id} entity={entity} />)}
     </div>
   );
 }

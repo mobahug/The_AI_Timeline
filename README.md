@@ -38,6 +38,7 @@ npm test
 npm run build
 npm run verify:dist
 npm run test:browser
+npm run test:routes
 npm run preview
 ```
 
@@ -45,6 +46,7 @@ npm run preview
 - `npm run build` generates the sitemap, Atom feed, browser bundles, thumbnails, share images and static HTML in `dist/`. Fonts, photos and article extracts are local. A normal build makes no requests to publishers.
 - `npm run verify:dist` checks the sitemap against the rendered pages and validates internal links, fragments, asset references and page metadata.
 - `npm run test:browser` starts a temporary local server. It exercises desktop and touch controls in Chromium and checks all seven eras with JavaScript disabled. Use `CHROME_PATH` to point to a local Chrome or Chromium executable if needed.
+- `npm run test:routes` loads every sitemap URL in Chromium at 320 pixels with full detail and at 1366 pixels in brief mode. It catches layout overflow, missing images, unexpected requests and errors during hydration.
 
 [GitHub Pages](.github/workflows/deploy.yml) runs the tests, build and static audit on pushes to `main`. It publishes `dist/` and then submits changed URLs to IndexNow. See [search engines](docs/search-engines.md) for indexing details.
 

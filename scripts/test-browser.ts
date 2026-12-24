@@ -1,7 +1,7 @@
 /** Browser smoke tests against the built site. CHROME_PATH can select a
  * local Chrome/Chromium installation. No browser is downloaded by npm ci. */
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import type { Page } from 'playwright-core';
 import { preview } from 'vite';
@@ -28,12 +28,57 @@ function observe(page: Page) {
 }
 
 async function checkPage(page: Page) {
-  const snapshot = await page.evaluate(() => ({
-    layout: document.body.scrollWidth <= window.innerWidth + 1,
-    images: Array.from(document.images).filter(i => i.complete && !i.naturalWidth).map(i => i.src),
-    hydration: window.__hydration || []
-  }));
+  const snapshot = await page.evaluate(width => {
+    // Mobile Chromium can grow innerWidth to fit overflowing text. Check the
+    // requested screen width, even if the browser zoomed out to hide a bug.
+    const limit = Math.min(document.documentElement.clientWidth, width);
+    const content = Math.max(document.body.scrollWidth, document.documentElement.scrollWidth);
+    return {
+      layout: content <= limit + 1 ? true : { content, limit },
+      images: Array.from(document.images).filter(i => i.complete && !i.naturalWidth).map(i => i.src),
+      hydration: window.__hydration || []
+    };
+  }, page.viewportSize()!.width);
   assert.deepEqual(snapshot, { layout: true, images: [], hydration: [] }, page.url() + ' ' + JSON.stringify(snapshot));
+}
+
+/** Visit the generated sitemap with a few tabs sharing a browser cache.
+ * The static audit checks links. Here we also wait for React and web fonts. */
+async function checkRoutes(width: number, mode: 'brief' | 'full') {
+  const xml = readFileSync(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+  const paths = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), m => new URL(m[1]).pathname);
+  assert(paths.length && paths.every(path => path.startsWith(BASE)));
+  const context = await browser.newContext({
+    viewport: { width, height: 810 }, hasTouch: width < 600, isMobile: width < 600, reducedMotion: 'reduce'
+  });
+  await context.addInitScript(reading => localStorage.setItem('aiTimeline.mode.v1', reading), mode);
+  let next = 0;
+  const inspect = async () => {
+    const page = await context.newPage();
+    observe(page);
+    while (next < paths.length) {
+      const path = paths[next++];
+      try {
+        await page.goto(new URL(path, base).href);
+        await page.waitForFunction(() => window.history.scrollRestoration === 'manual' && !!document.querySelector('main h1'));
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        });
+        await checkPage(page);
+        assert.equal(await page.locator('h1').count(), 1);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        errors.add(width + 'px ' + path + ' ' + message.slice(0, 360));
+      }
+    }
+  };
+  try {
+    await Promise.all([inspect(), inspect(), inspect()]);
+    console.log('Checked ' + paths.length + ' rendered pages at ' + width + 'px in ' + mode + ' mode.');
+  } finally {
+    await context.close();
+  }
 }
 
 async function exercise(mobile: boolean) {
@@ -265,8 +310,13 @@ try {
   }
   await staticPage.close();
   console.log('All era pages passed without JavaScript.');
-  await exercise(false);
-  await exercise(true);
+  if (process.argv.includes('--all-pages')) {
+    await checkRoutes(320, 'full');
+    await checkRoutes(1366, 'brief');
+  } else {
+    await exercise(false);
+    await exercise(true);
+  }
   assert.deepEqual([...errors], []);
 } finally {
   await browser.close();
