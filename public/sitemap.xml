@@ -98,6 +98,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/pagerank/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/roomba/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/nobody-finishes-the-grand-challenge/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/kurzweil-sets-a-date/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/stanley-wins/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/deep-networks-become-trainable/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-netflix-prize/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
@@ -126,6 +127,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/attention-is-all-you-need/</loc><lastmod>2026-10-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/pytorch/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/libratus-beats-the-poker-pros/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/networks-remember-earlier-tasks/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alphazero/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/deepfakes-arrive/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/bert-and-gpt-1/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
@@ -164,10 +166,10 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-magnet-link-from-paris/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/bletchley-and-the-executive-orders/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/altman-is-fired-then-rehired-in-five-days/</loc><lastmod>2026-10-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/musk-sues-openai/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/nobel-prizes-for-neural-networks/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-datacenter-buildout/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-voice-that-sounded-like-her/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/musk-sues-openai/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/hugging-face-spaces-is-breached/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/sutskever-leaves-superalignment-dissolves/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-eu-ai-act-is-adopted/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
@@ -180,6 +182,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/reasoning-models/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/character-ai-is-sued-over-a-boy-s-death/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/big-sleep-finds-a-flaw-in-sqlite/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/ai-in-customer-support/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/caught-scheming-in-the-lab/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/alignment-faking/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/frontiermath/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
@@ -193,6 +196,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/prompt-injection-in-the-wild/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/blackmail-in-the-simulation/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-autonomous-tester-tops-hackerone-s-us-board/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-exam-without-the-tutor/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/gold-at-the-imo/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/team-atlanta-wins-darpa-s-ai-cyber-challenge/</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/parents-sue-openai-over-their-son-s-death/</loc><lastmod>2026-10-12</lastmod><priority>0.5</priority></url>
@@ -280,16 +284,16 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/provenance-becomes-mandatory/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/an-agent-driven-market-event/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/energy-is-the-binding-constraint/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/knowledge-work-is-measurably-restructured/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/knowledge-work-is-measurably-restructured/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-machine-assisted-proof/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/model-weights-become-a-national-security-asset/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-model-caused-infrastructure-failure/</loc><lastmod>2026-09-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/general-purpose-robots-at-home/</loc><lastmod>2026-10-20</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/models-that-keep-learning/</loc><lastmod>2026-09-10</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/tutoring-at-population-scale/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/models-that-keep-learning/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/tutoring-at-population-scale/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-contested-agi-claim/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-date-on-the-poster/</loc><lastmod>2026-09-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-second-half-of-the-century/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-date-on-the-poster/</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-second-half-of-the-century/</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/machines-doing-maths/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/gaming-the-test/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/games-fall/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
