@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { SaveButton } from './Drawer';
 import { photoOf } from '../lib/wiki';
 import React from 'react';
@@ -27,7 +28,7 @@ const Side = ({ event, role, accentBorder }: { event: Event; role: string; accen
   <div style={{ flex: '1 1 200px', minWidth: 0, borderLeft: '2px solid ' + (accentBorder || 'rgba(243,240,234,0.18)'), paddingLeft: 14 }}>
     <CardTriple event={event} size="row" as="h3" lead={<span style={micro(4)}>{role}</span>} style={{ marginBottom: 6 }} />
     {event.url
-      ? <a href={event.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{event.source || 'Source'} ↗</a>
+      ? <a href={event.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{event.source || 'Source'} <ArrowUpRight size={14} aria-hidden /></a>
       : <span style={micro(5)}>No citation — {event.confidence ? 'scenario' : 'unsourced'}</span>}
   </div>
 );
@@ -103,7 +104,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
           <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
             {shot.img && (
               <div aria-hidden="true" style={{ flex: 'none', width: 84, height: 84, ...frame(card.future), overflow: 'hidden', filter: PHOTO_FILTER }}>
-                <img src={shot.img} alt="" data-photo={photoOf(card.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
+                <img src={shot.img} alt="" data-drawing={photoOf(card.id)?.drawing} data-photo={photoOf(card.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
               </div>
             )}
             <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -210,7 +211,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
               flex: 'none', width: 105, height: 105, margin: '16px 0 0 16px', ...frame(focus.future), overflow: 'hidden',
               filter: PHOTO_FILTER
             }}>
-              <img src={shot.img} alt="" data-photo={photoOf(focus.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
+              <img src={shot.img} alt="" data-drawing={photoOf(focus.id)?.drawing} data-photo={photoOf(focus.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
             </div>
           )}
           <div style={{ flex: '1 1 280px', minWidth: 0, padding: 'clamp(13px,3vw,18px) clamp(14px,3vw,22px)', display: 'flex', gap: 'clamp(14px,3vw,26px)', flexWrap: 'wrap' }}>
@@ -242,7 +243,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
                   <Btn onClick={() => onOpenChain(focus.id)}>Follow connections →</Btn>}
                 <Btn tone="dim" to={{ view: 'card', id: focus.id }}>Event page</Btn>
                 <SaveButton id={focus.id} compact />
-                {focus.url && <a href={focus.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{focus.source || 'Source'} ↗</a>}
+                {focus.url && <a href={focus.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{focus.source || 'Source'} <ArrowUpRight size={14} aria-hidden /></a>}
                 <span style={{ flex: 1 }} />
                 {/* The card's own page, not the board's address: it is the one a link
                     preview can describe, and it opens on the board in one click. */}

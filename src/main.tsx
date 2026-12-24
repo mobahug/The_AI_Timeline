@@ -4,7 +4,7 @@ import App from './App';
 import { loadBoard } from './components/boardChunk';
 import { chunkOf } from './components/viewChunks';
 import { registerFor } from './lib/corrections';
-import { hasPapers, loadPapers, papersFor, papersVersion } from './lib/papers';
+import { papersFor } from './lib/papers';
 import { parse } from './lib/url';
 
 declare global {
@@ -61,20 +61,28 @@ if (prerendered) {
   else draw();
 }
 
-/* A turn to a page waits for its chunk and for any papers that are not here
-   (viewChunks.ts, papers.ts), and a page of the register for its entries. A
-   pointer resting on a link, a finger on it or the focus on it sends for them
-   before the click, so the wait is seldom felt; once a thing is here there is
-   nothing left to send for. */
-const WARM = ['pointerover', 'focusin', 'touchstart'] as const;
-const warm = (e: Event) => {
-  const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
-  if (!(a instanceof HTMLAnchorElement) || a.origin !== window.location.origin || a.hasAttribute('data-preview')) return;
+// Give a pointer time to settle on a link before downloading anything.
+// Touch and keyboard intent is immediate. Respect reduced-data preferences.
+function warm(a: HTMLAnchorElement) {
   const to = parse(a.pathname, a.search, a.hash);
-  if (!papersVersion() && !hasPapers(to)) loadPapers().catch(() => {});
+  void papersFor(to, null);
   const own = chunkOf(to.view);
-  if (own && !own.now()) own.load().catch(() => {});
-  const entries = registerFor(to);
-  if (entries) entries.catch(() => {});
-};
-WARM.forEach((type) => document.addEventListener(type, warm, { passive: true }));
+  if (own && !own.now()) void own.load().catch(() => {});
+  registerFor(to)?.catch(() => {});
+}
+
+if (!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+  const link = (target: EventTarget | null) => target instanceof Element ? target.closest('a[href]') : null;
+  let timer: ReturnType<typeof setTimeout>;
+  const cancel = () => clearTimeout(timer);
+  const intent = (e: Event) => {
+    const a = link(e.target);
+    if (!(a instanceof HTMLAnchorElement) || a.origin !== location.origin || a.hasAttribute('data-preview')) return;
+    if (e instanceof PointerEvent && link(e.relatedTarget) === a) return;
+    cancel();
+    if (e.type === 'pointerover') timer = setTimeout(() => warm(a), 140);
+    else warm(a);
+  };
+  document.addEventListener('pointerout', e => { if (link(e.target) !== link(e.relatedTarget)) cancel(); });
+  for (const type of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(type, intent, { passive: true });
+}

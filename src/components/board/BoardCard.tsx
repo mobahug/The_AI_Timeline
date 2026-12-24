@@ -1,6 +1,6 @@
 import React from 'react';
 import { accent, catHue, catLabel, fade, whenOf } from '../../lib/data';
-import { photoOf } from '../../lib/wiki';
+import { photoOf, photoAttrs } from '../../lib/wiki';
 import { CARD_PHOTO_FILTER, DUR, EASE, MANILA, MONO, PAPER, RED, SERIF, paperInk } from '../../lib/styles';
 import type { Event, Metrics, Node } from '../../lib/types';
 
@@ -30,6 +30,7 @@ export interface CardProps {
 export const Card = React.memo(function Card({ node, m, compact, img, lit, subject, raised, hoverable, tabbable, laneTop, onClick, onHover, onFocusCard }: CardProps) {
   const e = node.event;
   const f = fade(e.year);
+  const photo = photoOf(e.id);
   return (
     <button
       type="button"
@@ -57,7 +58,7 @@ export const Card = React.memo(function Card({ node, m, compact, img, lit, subje
       {compact ? <span className={'map-print' + (e.future ? ' future' : '') + (subject ? ' subject' : '')}>
         <i className="pin" aria-hidden="true" />
         <span className={'map-photo' + (img ? '' : ' no-photo')}>
-          {img ? <img src={img} data-photo={photoOf(e.id)?.id} alt="" draggable="false" loading="lazy" decoding="async" /> : e.future ? 'What if?' : e.year}
+          {photo ? <img {...photoAttrs(photo)} alt="" draggable="false" loading="lazy" decoding="async" /> : e.future ? 'What if?' : e.year}
         </span>
         <span className="map-topic"><b>{e.future ? 'Scenario' : whenOf(e)}</b>{e.future ? e.confidence : catLabel(e.category)}</span>
         <span className="map-card-title" style={{ fontSize: m.titlePx }}>{e.title}</span>

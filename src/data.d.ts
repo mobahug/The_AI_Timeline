@@ -1,4 +1,4 @@
-/* The two projections of data/events.json that the build answers — see
+/* The projections of data/events.json that the build answers — see
    scripts/split-events.ts. The file itself is never imported whole. */
 
 declare module '*/data/events.json?cards' {
@@ -9,6 +9,16 @@ declare module '*/data/events.json?cards' {
 declare module '*/data/events.json?papers' {
   const papers: Record<string, import('./lib/types').Papers>;
   export default papers;
+}
+
+declare module '*/data/events.json?loaders' {
+  const loaders: Array<() => Promise<{ default: Record<string, import('./lib/types').Papers> }>>;
+  export default loaders;
+}
+
+declare module '*/data/events.json?search' {
+  const search: Record<string, string>;
+  export default search;
 }
 
 /* The other files of records, each read in two parts — see SPLITS in
@@ -131,6 +141,6 @@ declare module 'virtual:board-changes' {
 }
 
 declare module '*/data/photos.json?heads' {
-  const photos: { id: string; events: string[]; subject: string }[];
+  const photos: { id: string; events: string[]; subject: string; width: number; height: number; drawing?: boolean }[];
   export default photos;
 }

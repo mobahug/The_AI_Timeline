@@ -10,6 +10,7 @@
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chapterOf, eraPath, firstCase } from '../src/lib/chapters';
 import { VIEWS } from '../src/lib/views';
 import { pages } from '../src/lib/pages';
 import { chunkOf } from '../src/components/viewChunks';
@@ -44,7 +45,6 @@ const people = JSON.parse(await readFile(join(root, 'data', 'people.json'), 'utf
 const orgs = JSON.parse(await readFile(join(root, 'data', 'orgs.json'), 'utf8')).orgs as Org[];
 const terms = JSON.parse(await readFile(join(root, 'data', 'glossary.json'), 'utf8')).terms as Term[];
 const corrections = JSON.parse(await readFile(join(root, 'data', 'corrections.json'), 'utf8')).corrections as { id: string }[];
-const fallbacks = JSON.parse(await readFile(join(root, 'data', 'image-fallbacks.json'), 'utf8')) as Record<string, string>;
 const NOW = JSON.parse(await readFile(join(root, 'data', 'threads.json'), 'utf8')).span.now as number;
 /* When each card, lead, question and check was filed on the board and last
    changed, from the history the feed reads (scripts/feed.ts). An Article's
@@ -75,8 +75,20 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
     itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ORIGIN + BASE + path }))
   });
   if (route.view === 'landing') {
+    const era = chapterOf(route.era) || firstCase;
+    const collection = {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: era.title, url, image, isPartOf: site,
+      description: era.description, temporalCoverage: era.year === era.end ? String(era.year) : era.year + '/' + era.end,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: era.cards.map((card, i) => ({
+          '@type': 'ListItem', position: i + 1, name: card.label, url: ORIGIN + BASE + 'card/' + enc(card.id) + '/'
+        }))
+      }
+    };
+    if (era !== firstCase) return [collection, { '@context': 'https://schema.org', ...crumbs([[SITE, ''], [era.title, eraPath(era.year)]]) }];
     return [{ '@context': 'https://schema.org', ...site, description: meta.description,
-      potentialAction: { '@type': 'SearchAction', target: ORIGIN + BASE + 'archive/?q={search_term_string}', 'query-input': 'required name=search_term_string' } }];
+      potentialAction: { '@type': 'SearchAction', target: ORIGIN + BASE + 'archive/?q={search_term_string}', 'query-input': 'required name=search_term_string' } }, collection];
   }
   if (route.view === 'card') {
     const e = events.find((x) => x.id === route.id);
@@ -90,7 +102,7 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
         image: [image], isPartOf: site, ...datesOf('card/' + e.id),
         author: { '@type': 'Organization', name: SITE }, citation: sources.length ? sources : undefined,
         about: e.year > NOW ? 'Scenario, confidence ' + (e.confidence || 'Uncertain') : { '@type': 'Event', name: e.title, startDate: e.date || String(e.year) } },
-      { '@context': 'https://schema.org', ...crumbs([[SITE, ''], ['The board', 'board/'], [e.year + ' ' + e.title, 'card/' + enc(e.id) + '/']]) }
+      { '@context': 'https://schema.org', ...crumbs([[SITE, ''], ['Timeline', 'archive/'], [e.year + ' ' + e.title, 'card/' + enc(e.id) + '/']]) }
     ];
   }
   if (route.view === 'lead') {
@@ -99,8 +111,8 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
     return [
       { '@context': 'https://schema.org', '@type': 'Article', headline: l.title, description: meta.description, url, isPartOf: site,
         image: [image], author: { '@type': 'Organization', name: SITE }, ...datesOf('lead/' + l.id),
-        hasPart: l.rungs.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.label, url: ORIGIN + BASE + 'card/' + enc(r.event) + '/' })) },
-      { '@context': 'https://schema.org', ...crumbs([[SITE, ''], ['The leads', 'leads/'], [l.title, 'lead/' + enc(l.id) + '/']]) }
+        hasPart: l.rungs.map(r => ({ '@type': 'Article', headline: r.label, url: ORIGIN + BASE + 'card/' + enc(r.event) + '/' })) },
+      { '@context': 'https://schema.org', ...crumbs([[SITE, ''], ['Case files', 'leads/'], [l.title, 'lead/' + enc(l.id) + '/']]) }
     ];
   }
   // A plain question is a question with an answer, which is what FAQPage
@@ -155,9 +167,8 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
 
 /* Every card and every lead has a share image of its own — the card as the
    board draws it, or the lead's question beside three of its rungs — drawn
-   into dist/og/ before any page is written. A photograph that cannot be
-   fetched leaves its card typographic rather than failing the build. */
-const shares = await writeShareImages({ dist, cache, fallbacks });
+   into dist/og/ before any page is written. All artwork is built locally. */
+const shares = await writeShareImages({ dist });
 
 /** The page's share image: the card's or the lead's own, else the site's. */
 function imageFor(route: Route): ShareImage {
@@ -196,16 +207,14 @@ function page(route: Route, html: string, meta: PageMeta, media: WikiCache, pape
   // the hydration reads them here rather than from a request it would have to
   // wait for (src/lib/papers.ts).
   const filed = papers ? '\n    <script id="papers-inline" type="application/json">' + JSON.stringify(papers).replace(/</g, '\\u003c') + '</script>' : '';
-  out = out.replace('</head>', structured + inline + filed + '\n  </head>');
-  // The front page's headline is set half in the italic, the largest type on
-  // the site, and the italic was the one face not asked for in advance: the
-  // headline drew in the fallback and rewrapped when the face arrived.
-  if (route.view === 'landing') {
-    out = out.replace('</head>', '  <link rel="preload" href="' + BASE + 'fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>');
+  out = out.replace('</head>', () => structured + inline + filed + '\n  </head>');
+  if (route.view === 'landing' || clientOnly) {
+    out = out.replace('</head>', '  <link rel="preload" href="' + BASE + 'slate.webp" as="image" type="image/webp" fetchpriority="high" />\n  </head>');
   }
-  // The wall sets its years and lane labels in the mono's medium, which no
-  // other first screen uses. Asked for only when the canvas drew them, it landed
-  // after the first paint and the lanes moved as the labels reflowed.
+  // The printed captions are the largest text on the evidence board.
+  if (route.view === 'landing') {
+    out = out.replace('</head>', '  <link rel="preload" href="' + BASE + 'fonts/special-elite-400-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>');
+  }
   if (clientOnly) {
     out = out.replace('<html lang="en">', '<html lang="en" data-client-render>');
     out = out.replace('</head>', '  <link rel="preload" href="' + BASE + 'fonts/plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>');
@@ -222,12 +231,13 @@ function page(route: Route, html: string, meta: PageMeta, media: WikiCache, pape
     for (const css of styles) out = out.replace('</head>', '  <link rel="stylesheet" crossorigin href="' + BASE + css + '">\n  </head>');
   }
   if (named.length) out = out.replace('</head>', named.map((f) => '  <link rel="modulepreload" crossorigin href="' + BASE + f + '">\n').join('') + '  </head>');
-  out = out.replace('<div id="root"></div>', '<div id="root">' + html + '</div>');
+  out = out.replace('<div id="root"></div>', () => '<div id="root">' + html + '</div>');
   return out;
 }
 
 function routeToPath(route: Route): string {
   const v = VIEWS.find((x) => x.id === route.view);
+  if (route.view === 'landing') return eraPath(route.era);
   if (!v || !v.path) return '';
   return v.path.split('/').map((seg) => (seg[0] === ':' ? enc(route[seg.slice(1) === 'finding' ? 'finding' : 'id']) : seg)).join('/') + '/';
 }
@@ -273,7 +283,7 @@ for (const path of routes) {
 
 // The shell for addresses nothing was written for: the app boots and lands on
 // the front page. GitHub Pages serves this file, with a 404 status, for them.
-await writeFile(join(dist, '404.html'), template.replace('<html lang="en">', '<html lang="en" data-client-render>'));
+await writeFile(join(dist, '404.html'), template.replace('<html lang="en">', '<html lang="en" data-client-render>').replace('</head>', '<meta name="robots" content="noindex" /></head>'));
 await rm(ssrDir, { recursive: true, force: true });
 await rm(join(dist, '.vite'), { recursive: true, force: true });
 console.log('prerender: ' + n + ' pages');

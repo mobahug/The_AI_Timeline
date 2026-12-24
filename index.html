@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The AI Timeline — an investigation board, 1900–2050</title>
-    <meta name="description" content="Every breakthrough, boardroom coup, lawsuit and breach that led to modern AI — pinned to a board, with the strings between them, the leads that follow one question at a time, and the scenarios that follow." />
+    <title>The AI Timeline | AI history and scenarios, 1900–2050</title>
+    <meta name="description" content="Explore the history of artificial intelligence, from Turing and the first neural networks to ChatGPT and AI policy. Follow the evidence behind each connection." />
     <!-- Brief or full, on <html> before the first paint. Every page is
          prerendered once and carries both readings; this attribute is what
          chooses between them, so a reader who asked for the whole file gets it
@@ -21,11 +21,11 @@
         document.documentElement.setAttribute('data-mode', m || 'brief');
       })();
     </script>
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#111112" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:site_name" content="The AI Timeline" />
     <meta property="og:title" content="The AI Timeline" />
-    <meta property="og:description" content="An investigation board of artificial intelligence, 1900 to 2050 — how it got here, where it stands, and what might follow." />
+    <meta property="og:description" content="Explore the history of artificial intelligence, from Turing and the first neural networks to ChatGPT and AI policy. Follow the evidence behind each connection." />
     <meta property="og:type" content="website" />
     <!-- The share image is drawn at build time, one per card and per lead and
          this one for everything else (scripts/share-images.tsx); the
@@ -42,21 +42,9 @@
     <!-- What is new on the board, for feed readers: written at build time from
          the history of data/ (scripts/feed.ts). -->
     <link rel="alternate" type="application/atom+xml" title="The AI Timeline — what is new" href="%BASE_URL%feed.xml" />
-    <!-- The two faces are served from this site. They used to come from a
-         Google stylesheet, which is a render-blocking request to a third party
-         on every page before a single word can be drawn, and a reflow when
-         the faces land after it. They are declared here rather than in the
-         stylesheet so they are known to the browser in the first bytes of the
-         document, and the two regulars are preloaded — `crossorigin` because a
-         font is fetched in CORS mode even from its own origin, and without it
-         the file is downloaded twice.
-
-         Latin and latin-extended subsets of each: the board sets names like
-         Karel Čapek, and the extended file is only fetched on a page that
-         needs one. Both families are SIL OFL 1.1; the licences sit beside the
-         files in public/fonts. -->
-    <link rel="preload" href="%BASE_URL%fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="%BASE_URL%fonts/plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The wordmark and navigation are shared by every page. -->
+    <link rel="preload" href="%BASE_URL%fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap;
         src: url('%BASE_URL%fonts/instrument-serif-400-latin.woff2') format('woff2');

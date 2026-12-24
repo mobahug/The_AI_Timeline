@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { catLabel } from '../lib/data';
 import { LEADS } from '../lib/leads';
 import { ALL_ENTITIES, searchText } from '../lib/files';
-import { loadPapers, usePapers } from '../lib/papers';
+import { loadSearch, usePapers } from '../lib/papers';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { Link, useNav } from './kit';
 import type { Entity, Graph, RoutePatch } from '../lib/types';
@@ -61,7 +61,7 @@ export default function SearchPanel({ graph, close }: { graph: Graph; close: () 
 
   useEffect(() => { inputRef.current?.focus(); }, []);
   useEffect(() => {
-    if (trimmed.length > 1) loadPapers().catch(() => {});
+    if (trimmed.length > 1) loadSearch().catch(() => {});
   }, [trimmed.length > 1]);
   useEffect(() => {
     if (cursor >= 0) document.getElementById('hit-' + cursor)?.scrollIntoView({ block: 'nearest' });

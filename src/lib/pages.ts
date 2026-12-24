@@ -3,10 +3,11 @@
    sitemap lists each, and the tests walk the same list — so a new kind of page
    is added here once, and none of the three can leave it out. */
 
+import { eraPages, eraPath } from './chapters';
 import { VIEWS } from './views';
 import { pageCount } from './register';
 
-export type PageKind = 'view' | 'finding' | 'card' | 'lead' | 'question' | 'check' | 'prediction' | 'promise' | 'person' | 'org' | 'term' | 'register';
+export type PageKind = 'era' | 'view' | 'finding' | 'card' | 'lead' | 'question' | 'check' | 'prediction' | 'promise' | 'person' | 'org' | 'term' | 'register';
 
 /** One address, as a path under the site's base (`''` is the front page), with
  *  the record it shows. */
@@ -34,6 +35,7 @@ export function pages(d: PageSources): Page[] {
     list.map((x) => ({ path: kind + '/' + encodeURIComponent(x.id) + '/', kind, id: x.id }));
   return [
     { path: '', kind: 'view', id: 'landing' },
+    ...eraPages.map((c): Page => ({ path: eraPath(c.year), kind: 'era', id: String(c.year) })),
     ...VIEWS.filter((v) => v.sitemap && v.path).map((v): Page => ({ path: v.path + '/', kind: 'view', id: v.id })),
     ...d.findings.map((f): Page => ({ path: 'line/' + f.n + '/', kind: 'finding', id: String(f.n) })),
     ...at('card', d.events),

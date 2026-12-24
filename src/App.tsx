@@ -12,7 +12,7 @@ import type { Chunk } from './components/viewChunks';
 import { registerFor } from './lib/corrections';
 import { buildGraph } from './lib/data';
 import { matches } from './lib/files';
-import { papersFor, usePapers } from './lib/papers';
+import { loadSearch, papersFor, usePapers } from './lib/papers';
 import { useMedia } from './lib/wiki';
 import { useRoute } from './lib/url';
 import { useMode } from './lib/mode';
@@ -49,6 +49,9 @@ export default function App({ initialRoute }: AppProps) {
   // and the page it leaves says it is busy until they come.
   const [route, navigate, turning] = useRoute(initialRoute, waitFor);
   const papers = usePapers();
+  useEffect(() => {
+    if (route.query.trim() || route.missing) void loadSearch().catch(() => {});
+  }, [route.query, route.missing]);
   const Board = boardIfLoaded() || LazyBoardView;
   const graph = useMemo(() => buildGraph(), []);
   const media = useMedia(route.view === 'card' || route.view === 'finding' || (route.view === 'board' && !!(route.id || route.clue || route.lead)),

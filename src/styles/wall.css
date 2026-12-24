@@ -17,7 +17,7 @@
 .wall-main::before, .wall-main::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
 }
-.wall-main::before { background: url('/slate.webp') repeat; background-size: 445px; opacity: .73; mix-blend-mode: overlay; }
+.wall-main::before { background: url('/slate.webp') repeat; background-size: 172px; opacity: .73; mix-blend-mode: overlay; }
 .wall-main::after { background: radial-gradient(ellipse at 50% 40%, transparent 42%, #03030372); }
 .case-heading, .wall-actions {
   position: absolute; z-index: 4; left: var(--side); right: var(--side);
@@ -275,7 +275,7 @@
 /* Brief on a card or a string */
 .drawer-evidence { width: min(100vw, 504px); }
 .file-photo { margin: 0 0 25px; }
-.file-photo img { width: 100%; max-height: 248px; object-fit: contain; background: #101010; display: block; filter: grayscale(1) sepia(.13); }
+.file-photo img { width: 100%; height: auto; max-height: 248px; object-fit: contain; background: #101010; display: block; filter: grayscale(1) sepia(.13); }
 .file-photo figcaption { margin-top: 7px; color: var(--secondary); font-size: 12px; }
 .file-photo figcaption a:hover, .event-source:hover { text-decoration: underline; }
 .evidence-date { color: #ff7568; letter-spacing: .06em; }
@@ -293,7 +293,7 @@
 .event-link > svg, .endpoint > svg { margin-left: auto; color: var(--secondary); }
 .event-link:hover span, .endpoint:hover span { text-decoration: underline; }
 .endpoint { padding: 11px; border: var(--line); background: #ffffff05; border-radius: 4px; font-size: 17px; }
-.endpoint img { object-fit: cover; filter: grayscale(1); }
+.endpoint img { object-fit: cover; background: #e4dbcb; filter: grayscale(1); }
 .endpoint small { display: block; margin-bottom: 5px; }
 .edge-direction { display: flex; gap: 8px; margin-left: 16px; color: #ff786e; padding: 9px 0; font-size: 14px; }
 .board-guide h3 { margin: 0; font-size: 18px; }

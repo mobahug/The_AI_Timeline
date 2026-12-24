@@ -4,7 +4,7 @@ import { noteOf } from '../../lib/bodies/links';
 import { catLabel, sourcesOf, whenOf } from '../../lib/data';
 import { nameOf } from '../../lib/chapters';
 import { usePapers } from '../../lib/papers';
-import { photoOf } from '../../lib/wiki';
+import { photoOf, photoAttrs } from '../../lib/wiki';
 import { Link } from '../kit';
 import { SaveButton } from '../Drawer';
 import type { Clue, Edge, Event, Graph } from '../../lib/types';
@@ -24,7 +24,7 @@ export default function Evidence({ graph, card, edge, inspect }: Props) {
     const endpoint = (e: Event) => {
       const photo = photoOf(e.id);
       return <button className="endpoint" onClick={() => inspect(e.id, null)}>
-        {photo && <img src={photo.url} width="70" height="66" alt="" />}
+        {photo && <img src={photo.thumb} data-drawing={photo.drawing} width="70" height="66" alt="" />}
         <span><small>{e.future ? 'Scenario' : whenOf(e)}</small>{nameOf(graph, e.id)}</span>
         <ChevronRight size={18} />
       </button>;
@@ -54,7 +54,7 @@ export default function Evidence({ graph, card, edge, inspect }: Props) {
     <article className="drawer-content">
       {photo &&
         <figure className="file-photo">
-          <img src={photo.url} alt={photo.subject} />
+          <img {...photoAttrs(photo, '420px')} alt={photo.subject} />
           <figcaption><Link to={{ view: 'about', hash: 'photo-' + photo.id }}>{photo.subject} · Credit</Link></figcaption>
         </figure>}
       <div className="overline evidence-date">{card.future ? 'Scenario · ' + card.confidence : whenOf(card)} <span> / </span> {catLabel(card.category)}</div>

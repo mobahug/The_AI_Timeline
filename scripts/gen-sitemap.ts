@@ -39,7 +39,7 @@ const day = (key: string): string | undefined => { const d = dated.get(key); ret
 const newest = [...dated.values()].map((d) => d.changed.date.slice(0, 10)).sort().pop();
 
 const PRIORITY: Record<PageKind, string> = {
-  view: '0.8', lead: '0.8', question: '0.8', check: '0.8', prediction: '0.8', promise: '0.8', finding: '0.7', card: '0.5', person: '0.4', org: '0.4', term: '0.3', register: '0.3'
+  era: '0.8', view: '0.8', lead: '0.8', question: '0.8', check: '0.8', prediction: '0.8', promise: '0.8', finding: '0.7', card: '0.5', person: '0.4', org: '0.4', term: '0.3', register: '0.3'
 };
 /** The kinds of record the history dates (scripts/feed.ts). */
 const DATED_KINDS = new Set<PageKind>(['card', 'lead', 'question', 'check', 'prediction', 'promise']);

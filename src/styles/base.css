@@ -172,6 +172,6 @@ main[aria-busy="true"], main[aria-busy="true"] * { cursor: progress; }
 }
 .endmatter a:hover { text-decoration: underline; }
 .endmatter a:first-child { margin-right: auto; font-weight: 600; color: var(--paper) !important; }
-img:is([data-photo="chatgpt"], [data-photo="microsoft-copilot"], [data-photo="stanford-university"], [data-photo="openai"]) {
-  object-fit: contain; background: #e9dfcf; box-sizing: border-box; padding: 6%;
+body img[data-drawing="true"] {
+  object-fit: contain; background: #e9dfcf; box-sizing: border-box; padding: 6px;
 }

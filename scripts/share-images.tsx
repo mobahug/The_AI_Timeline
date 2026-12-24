@@ -8,12 +8,9 @@
 //
 // satori lays each image out from the site's own style tokens and turns every
 // word into outlines, so no face has to be installed on the machine that
-// builds. sharp reads the photographs — JPEG, PNG, GIF and WebP all occur in
-// the cache — rasterises satori's SVG and writes a 256-colour PNG. prerender.ts
-// calls writeShareImages() before it writes a page, and points each page's
-// og:image at the file written for it here.
-import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+// builds. Sharp reads the same local, credited photos the board uses.
+import photos from '../data/photos.json';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CSSProperties, ReactNode } from 'react';
@@ -25,7 +22,7 @@ import { FIRST, LAST, THREADS, accent, buildGraph, catHue, catLabel, fade, strin
 import { LEADS, buildLead } from '../src/lib/leads';
 import { tiltOf } from '../src/lib/layout';
 import { BOARD_GROUND, CARD_PHOTO_FILTER, INK, MANILA, MONO, PAPER, SERIF, ink, paperInk } from '../src/lib/styles';
-import type { Event, Graph, LeadHead, WikiCache } from '../src/lib/types';
+import type { Event, Graph, LeadHead } from '../src/lib/types';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -39,18 +36,12 @@ export interface ShareImage { path: string; alt: string }
 export interface Drawn { png: Buffer; alt: string }
 export interface ShareImages { cards: Map<string, ShareImage>; leads: Map<string, ShareImage>; site: ShareImage }
 
-/** A picture as it was fetched, whether it is a rendering of a drawing — a
- *  logo, a diagram, a map — rather than a photograph, and its credit line. */
-export interface Picture { bytes: Buffer; drawing: boolean; credit: string }
+interface Picture { bytes: Buffer; drawing: boolean; credit: string }
+interface Photo extends Omit<Picture, 'bytes'> { subject: string; read: () => Promise<Buffer> }
 
-/** What the images are drawn from: the graph, and the way to a card's picture.
- *  The tests hand in their own, so they never touch the network. */
 export interface ShareContext {
   graph: Graph;
-  /** The Wikipedia article whose picture a card carries, or null. */
-  articleOf: (e: Event) => string | null;
-  /** That article's picture, or null if it could not be had. */
-  picture: (article: string) => Promise<Picture | null>;
+  photoOf: (e: Event) => Photo | null;
 }
 
 /* ─── The faces ─────────────────────────────────────────────────────────────
@@ -78,110 +69,7 @@ export function fonts(): Promise<Font[]> {
   return faces;
 }
 
-/* ─── The photographs ───────────────────────────────────────────────────────
-   The cache holds the 330px thumbnail Wikipedia's summary offers, which is
-   what the board draws in a card a hundred and some pixels wide. A share image
-   frames a photograph at up to 430px, so the build asks for the next size up.
-   Wikimedia serves thumbnails at standard widths only (330, 500, 960 …; 640 is
-   refused), and 500 is the first that covers the frame. What is fetched is
-   kept in node_modules/.cache for a month, so a second build asks for nothing;
-   the deploy starts from a clean install and fetches each picture once. */
-const UA = 'the-ai-timeline/1.0 (https://github.com/mobahug/The_AI_Timeline)';
-const PHOTO_CACHE = join(root, 'node_modules', '.cache', 'share-photos');
-const PHOTO_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
-const THUMB_STEP = 500;
-
-/** Where to fetch a picture from, best first: the 500px thumbnail, then the
- *  URL the cache holds — a 330px thumbnail, or an original smaller than that.
- *  A non-free logo on the English Wikipedia is served at a few sizes only, so
- *  the second is not a formality. */
-export function pictureSources(img: string): string[] {
-  const url = img.split('?')[0];
-  const m = url.match(/^(https:\/\/[^/]+\/wikipedia\/[^/]+\/thumb\/.+\/)(\d+)px-([^/]+)$/);
-  return m && Number(m[2]) < THUMB_STEP ? [m[1] + THUMB_STEP + 'px-' + m[3], url] : [url];
-}
-
-const cached = (url: string): string => join(PHOTO_CACHE, createHash('sha1').update(url).digest('hex'));
-const sleep = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
-
-/** How many pictures may fail to arrive before the build stops asking: if
- *  Wikimedia is down, every request would otherwise wait out its timeout and
- *  its retries, and the build would take many minutes to draw type. */
-const GIVE_UP_AFTER = 8;
-let failures = 0;
-
-/** One URL's bytes, from the cache or the network. A busy server (429, 5xx)
- *  or a dropped connection is tried twice more, and failing that a copy kept
- *  from an earlier build is used however old. A refusal is final: a file that
- *  has gone from Wikimedia may have gone for its licence, and its copy goes too. */
-async function download(url: string): Promise<Buffer | null> {
-  const file = cached(url);
-  let kept: Buffer | null = null;
-  try {
-    const age = Date.now() - (await stat(file)).mtimeMs;
-    kept = await readFile(file);
-    if (age < PHOTO_MAX_AGE) return kept;
-  } catch { /* not fetched yet */ }
-  if (failures >= GIVE_UP_AFTER) return kept;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
-      if (res.ok) {
-        const bytes = Buffer.from(await res.arrayBuffer());
-        await mkdir(PHOTO_CACHE, { recursive: true });
-        await writeFile(file, bytes);
-        return bytes;
-      }
-      if (res.status !== 429 && res.status < 500) {
-        await rm(file, { force: true });
-        return null;
-      }
-      await sleep(Math.min(10, Number(res.headers.get('retry-after')) || 2 ** attempt) * 1000);
-    } catch {
-      await sleep(2 ** attempt * 1000);
-    }
-  }
-  if (++failures === GIVE_UP_AFTER) console.warn('share images: Wikimedia is not answering; no more pictures will be asked for');
-  return kept;
-}
-
-/* ─── The credits ───────────────────────────────────────────────────────────
-   A share image carries a copy of its photograph — cropped, toned and set on a
-   card — served from this site, where the board only shows Wikimedia's own. So
-   only files on Wikimedia Commons are used, where every file is under a free
-   licence, and each is credited on the image with its author and licence, as
-   Commons gives them. A file uploaded to the English Wikipedia alone is most
-   often there as fair use for its article — a poster, a book cover, a logo —
-   and its card is drawn in type. The credits are asked of the Commons API,
-   fifty files to a request, and kept beside the photographs for a month. */
-
-/** The name Commons files a picture under, or null for a picture that is not
- *  on Commons. */
-export function commonsFile(img: string): string | null {
-  const m = img.split('?')[0].match(/\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/);
-  return m ? decodeURIComponent(m[1]).replace(/_/g, ' ') : null;
-}
-
-const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: '\'', nbsp: ' ' };
-/** The text of a fragment of Commons HTML: tags gone, entities read, and any
- *  element hidden from the reader — Commons repeats an author's name in a
- *  hidden span for machines — left out. */
-const plain = (html: string | undefined): string => (html || '')
-  .replace(/<(\w+)\b[^>]*display:\s*none[^>]*>[\s\S]*?<\/\1>/gi, '')
-  .replace(/<[^>]*>/g, '')
-  .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&([a-z]+);/gi, (m: string, n: string) => ENTITIES[n.toLowerCase()] || m)
-  .replace(/\s+/g, ' ')
-  .trim();
-
-/** What Commons says of a file: who made it and under what licence, or null
- *  if it names no licence. */
 export interface Credit { artist: string; licence: string }
-export function creditOf(meta: Record<string, { value?: string } | undefined>): Credit | null {
-  const licence = plain(meta.LicenseShortName && meta.LicenseShortName.value);
-  return licence ? { artist: plain(meta.Artist && meta.Artist.value), licence } : null;
-}
 
 /** A credit as one line, in the form Commons itself suggests: author, licence,
  *  via Wikimedia Commons. An author can be a list of every uploader, or a
@@ -199,99 +87,19 @@ export function creditLine(credit: Credit): string {
   return (artist ? artist + ', ' : '') + credit.licence + ', via Wikimedia Commons';
 }
 
-/** The Commons API's answer, as far as it is read here. */
-interface CommonsReply {
-  query?: { pages?: { title: string; imageinfo?: { extmetadata?: Record<string, { value?: string } | undefined> }[] }[] };
-}
-
-const CREDITS = join(PHOTO_CACHE, 'credits.json');
-
-/** The credit line of each file, from what an earlier build kept or from the
- *  Commons API; a file with none is left out of the map. */
-async function credits(files: string[]): Promise<Map<string, string>> {
-  let kept: Record<string, { credit: Credit | null; at: number }> = {};
-  try { kept = JSON.parse(await readFile(CREDITS, 'utf8')); } catch { /* none kept yet */ }
-  const due = files.filter((f) => !kept[f] || kept[f].credit === undefined || Date.now() - kept[f].at > PHOTO_MAX_AGE);
-  for (let i = 0; i < due.length; i += 50) {
-    const titles = due.slice(i, i + 50).map((f) => 'File:' + f).join('|');
-    try {
-      const res = await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2'
-        + '&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist%7CLicenseShortName&titles=' + encodeURIComponent(titles),
-      { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
-      if (!res.ok) continue;
-      const reply = await res.json() as CommonsReply;
-      for (const page of (reply.query && reply.query.pages) || []) {
-        const info = page.imageinfo && page.imageinfo[0];
-        kept[page.title.replace(/^File:/, '')] = { credit: info && info.extmetadata ? creditOf(info.extmetadata) : null, at: Date.now() };
-      }
-    } catch { /* keep what an earlier build fetched */ }
+// Resolve by event id. Two different photographs can have the same subject.
+export function shareContext(): ShareContext {
+  const index = new Map<string, Photo>();
+  for (const photo of photos) {
+    if (!photo.licence || !photo.artist) throw new Error('Missing credit for ' + photo.id);
+    let bytes: Promise<Buffer> | undefined;
+    const entry = {
+      subject: photo.subject, drawing: /\.svg$/i.test(photo.file), credit: creditLine(photo),
+      read: () => bytes ??= readFile(join(root, 'public', 'photos', photo.id + '.webp'))
+    };
+    for (const id of photo.events) index.set(id, entry);
   }
-  await mkdir(PHOTO_CACHE, { recursive: true });
-  await writeFile(CREDITS, JSON.stringify(kept));
-  const out = new Map<string, string>();
-  for (const f of files) {
-    const credit = kept[f] && kept[f].credit;
-    if (credit) out.set(f, creditLine(credit));
-  }
-  return out;
-}
-
-/** The context a build draws from: the board's own choice of picture for a
- *  card, if it is on Commons, and the pictures themselves, fetched once each
- *  however many images use them, each with its credit. */
-export function shareContext(cache: WikiCache, fallbacks: Record<string, string>): ShareContext {
-  const graph = buildGraph();
-  // The same choice useMedia makes on the board: the card's own article, else
-  // the related one it borrows from. A scenario never has a photograph; a card
-  // whose picture is not on Commons is drawn in type, not given another.
-  const articleOf = (e: Event): string | null => {
-    if (e.future) return null;
-    const title = [e.wikiTitle, fallbacks[e.id]].find((t) => t && cache[t] && cache[t].img);
-    return title && commonsFile(cache[title].img) ? title : null;
-  };
-  let credited: Promise<Map<string, string>> | null = null;
-  const creditFor = async (img: string): Promise<string | null> => {
-    if (!credited) {
-      const files = new Set<string>();
-      for (const e of graph.all) {
-        const a = articleOf(e);
-        const f = a ? commonsFile(cache[a].img) : null;
-        if (f) files.add(f);
-      }
-      credited = credits([...files]);
-    }
-    const file = commonsFile(img);
-    return file ? (await credited).get(file) || null : null;
-  };
-  const fetchPicture = async (img: string): Promise<Picture | null> => {
-    const credit = await creditFor(img);
-    if (!credit) return null;
-    for (const url of pictureSources(img)) {
-      const bytes = await download(url);
-      if (!bytes) continue;
-      try {
-        const { format } = await sharp(bytes).metadata();
-        if (format === 'jpeg' || format === 'png' || format === 'gif' || format === 'webp') {
-          return { bytes, drawing: /\.svg\.png$/i.test(url), credit };
-        }
-      } catch { /* not an image at all */ }
-      await rm(cached(url), { force: true });
-    }
-    return null;
-  };
-  const pictures = new Map<string, Promise<Picture | null>>();
-  return {
-    graph,
-    articleOf,
-    picture: (article) => {
-      let p = pictures.get(article);
-      if (!p) {
-        p = cache[article] && cache[article].img ? fetchPicture(cache[article].img) : Promise.resolve(null);
-        pictures.set(article, p);
-      }
-      return p;
-    }
-  };
+  return { graph: buildGraph(), photoOf: e => e.future ? null : index.get(e.id) ?? null };
 }
 
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
@@ -369,12 +177,11 @@ async function framed(pic: Picture, w: number, h: number): Promise<string> {
   return 'data:image/png;base64,' + (await out.png({ compressionLevel: 1 }).toBuffer()).toString('base64');
 }
 
-/** A card's picture cut to its frame, the article it is from and its credit,
- *  or null if it has none or it could not be had. */
-async function photoFor(e: Event, ctx: ShareContext, w: number, h: number): Promise<{ uri: string; article: string; credit: string } | null> {
-  const article = ctx.articleOf(e);
-  const pic = article ? await ctx.picture(article) : null;
-  return article && pic ? { uri: await framed(pic, w, h), article, credit: pic.credit } : null;
+async function photoFor(e: Event, ctx: ShareContext, w: number, h: number) {
+  const pic = ctx.photoOf(e);
+  if (!pic) return null;
+  const uri = await framed({ ...pic, bytes: await pic.read() }, w, h);
+  return { uri, subject: pic.subject, credit: pic.credit };
 }
 
 /* ─── Drawing ───────────────────────────────────────────────────────────────
@@ -652,7 +459,7 @@ export async function cardShare(e: Event, ctx: ShareContext): Promise<Drawn & { 
   );
   const what = e.year + ', ' + e.title + ' — ' + (e.future ? 'a scenario, ' + (e.confidence || 'Uncertain').toLowerCase() : catLabel(e.category));
   const alt = (e.future ? 'A manila scenario card' : 'A card') + ' pinned to The AI Timeline’s board: ' + what + '.'
-    + (photo ? ' The picture is from Wikipedia’s article “' + photo.article + '”: ' + photo.credit + '.' : '');
+    + (photo ? ' Pictured is ' + photo.subject + '. Credit to ' + photo.credit + '.' : '');
   return { png, alt, pictured: !!photo };
 }
 
@@ -774,7 +581,7 @@ export function siteChain(ctx: ShareContext): Event[] | null {
   for (const ab of edges) {
     const a = index[ab.from];
     const b = index[ab.to];
-    if (a.future || b.future || !ctx.articleOf(a) || !ctx.articleOf(b)) continue;
+    if (a.future || b.future || !ctx.photoOf(a) || !ctx.photoOf(b)) continue;
     for (const bc of edges) {
       const c = index[bc.to];
       if (bc.from === b.id && c.future && (!best || c.year - a.year > best[2].year - best[0].year)) best = [a, b, c];
@@ -846,9 +653,9 @@ async function pool<T>(jobs: (() => Promise<T>)[], n: number): Promise<T[]> {
 }
 
 /** Draw every share image into `dist` and say what each page should name. */
-export async function writeShareImages(opts: { dist: string; cache: WikiCache; fallbacks: Record<string, string> }): Promise<ShareImages> {
+export async function writeShareImages(opts: { dist: string }): Promise<ShareImages> {
   const started = Date.now();
-  const ctx = shareContext(opts.cache, opts.fallbacks);
+  const ctx = shareContext();
   // The file is named by the id as it stands; the address a page names is
   // the same path, encoded, as every other address the prerenderer writes.
   const write = async (file: string[], made: Drawn): Promise<ShareImage> => {
@@ -868,11 +675,7 @@ export async function writeShareImages(opts: { dist: string; cache: WikiCache; f
     [l.id, await write(['og', 'lead', l.id + '.png'], await leadShare(l, ctx))]
   )), 6);
 
-  // A picture that could not be fetched, or credited, leaves its card in type
-  // rather than failing the build; the count says how many did.
-  const wanted = ctx.graph.all.filter((e) => ctx.articleOf(e)).length;
-  console.log('share images: ' + cards.length + ' cards, ' + pictured + ' of the ' + wanted + ' with a picture on Commons drawn with it; '
-    + leads.length + ' leads; the site — ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
-  if (pictured < wanted) console.warn('share images: ' + (wanted - pictured) + ' pictures could not be fetched or credited; those cards are in type');
+  console.log('share images: ' + cards.length + ' cards (' + pictured + ' pictured), '
+    + leads.length + ' leads and the site in ' + ((Date.now() - started) / 1000).toFixed(1) + 's');
   return { cards: new Map(cards), leads: new Map(leads), site: await site };
 }

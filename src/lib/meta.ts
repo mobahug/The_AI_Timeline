@@ -1,3 +1,4 @@
+import { chapterOf, firstCase } from './chapters';
 import { FIRST, LAST } from './data';
 import { findingByNumber, spanOf } from './spine';
 import { leadById } from './leads';
@@ -8,11 +9,11 @@ import { PLEDGED, pledgeById } from './pledges';
 import { entityById } from './files';
 import { paperOf } from './papers';
 import { viewById } from './views';
-import { hrefFor } from './url';
+import { hrefFor, PUBLISHED } from './url';
 import type { Entity, Graph, PageMeta, Route } from './types';
 
 const SITE = 'The AI Timeline';
-const TAGLINE = 'An investigation board of artificial intelligence, ' + FIRST + ' to ' + LAST + ' — every breakthrough, boardroom coup, lawsuit and breach, with the strings between them.';
+const TAGLINE = 'Explore the history of artificial intelligence, from Turing and the first neural networks to ChatGPT and AI policy. Follow the evidence behind each connection.';
 
 // Titles and descriptions live in the view registry.
 
@@ -59,6 +60,10 @@ export function clip(text: string, max = 160): string {
 }
 
 function describe(route: Route, graph?: Graph | null): { title: string; description: string } {
+  if (route.view === 'landing' && !route.missing) {
+    const era = chapterOf(route.era);
+    if (era && era !== firstCase) return { title: titled(era.title + ' · ' + era.range), description: era.description };
+  }
   if (route.view === 'board' && route.clue && graph) {
     const a = graph.index[route.clue.from];
     const b = graph.index[route.clue.to];
@@ -128,7 +133,7 @@ function describe(route: Route, graph?: Graph | null): { title: string; descript
   if (route.missing) return { title: 'Nothing filed here · ' + SITE, description: TAGLINE };
   const v = viewById[route.view];
   if (v && v.title) return { title: v.title + ' · ' + SITE, description: v.description || TAGLINE };
-  return { title: SITE + ' — an investigation board, ' + FIRST + '–' + LAST, description: TAGLINE };
+  return { title: SITE + ' | AI history and scenarios, ' + FIRST + '–' + LAST, description: TAGLINE };
 }
 
 /** Write the meta into the document. Idempotent; safe to call on every route change. */
@@ -151,7 +156,10 @@ export function applyMeta(meta: PageMeta): void {
   // The canonical is the page's own address — no filter, no search, no
   // fragment, and for the board no open card — the same one the prerenderer
   // wrote, so a crawler never sees two canonicals for one document.
-  const canonical = new URL(hrefFor({ view: meta.route.view, id: meta.route.view === 'board' ? null : meta.route.id, finding: meta.route.finding }), window.location.origin).toString();
+  const { view, id, finding, era } = meta.route;
+  const canonical = new URL(hrefFor({
+    view, id: view === 'board' || view === 'landing' ? null : id, finding, era: view === 'landing' ? era : null
+  }), PUBLISHED).toString();
   set('meta[property="og:url"]', 'content', canonical);
   let canon = document.head.querySelector('link[rel="canonical"]');
   if (!canon) { canon = document.createElement('link'); canon.setAttribute('rel', 'canonical'); document.head.appendChild(canon); }

@@ -3,7 +3,7 @@ import orgs from '../../data/orgs.json?heads';
 import terms from '../../data/glossary.json?heads';
 import { TAG, entitiesFrom, speaks, wordsOf } from './names';
 import type { PersonEntity, OrgEntity, TermEntity } from './names';
-import { paperOf, papersVersion } from './papers';
+import { searchWords, papersVersion } from './papers';
 import type { Dossier, Entity, EntityKind, Event, Graph, ViewId } from './types';
 
 /* The files: persons of interest, organisations and the glossary. A card names
@@ -174,9 +174,7 @@ export function searchText(event: Dossier): string {
   const text = [
     event.title,
     event.summary,
-    paperOf(event, 'why'),
-    ...(paperOf(event, 'detail') || []),
-    ...(paperOf(event, 'figures') || []).flatMap((f) => [f.label, f.value]),
+    searchWords(event),
     event.firsts,
     String(event.year),
     event.date,

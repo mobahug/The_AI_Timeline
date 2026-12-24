@@ -64,7 +64,7 @@
 }
 .entries-archive li:last-child .entry { border-bottom: var(--line); }
 .entry-pic { display: block; height: 93px; padding: 4px; background: #e7ddca url('/fiber.webp'); background-blend-mode: soft-light; }
-.entry-pic img, .photo-credits img {
+.entry-pic img {
   background: #ddd3c1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
   filter: grayscale(1) contrast(1.05) sepia(.17); transition: filter .2s ease;
 }
@@ -82,7 +82,10 @@ img:is([data-photo="microsoft-copilot"], [data-photo="chatgpt"], [data-photo="le
 .entries-plates, .entries-mosaic { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(min(345px, 100%), 1fr)); }
 .entries-mosaic { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
 :is(.entries-plates, .entries-mosaic) .entry { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 0; border-top: none; }
-:is(.entries-plates, .entries-mosaic) .entry-pic { order: -1; width: 100%; height: auto; aspect-ratio: 1.65; }
+:is(.entries-plates, .entries-mosaic) .entry-pic { order: -1; width: 100%; min-height: 0; height: auto; overflow: hidden; aspect-ratio: 1.65; position: relative; }
+:is(.entries-plates, .entries-mosaic) .entry-pic > * {
+  position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px);
+}
 :is(.entries-plates, .entries-mosaic) .entry-date { color: #ff7b71; margin-top: 5px; }
 :is(.entries-plates, .entries-mosaic) .entry-open { display: none; }
 .entries-mosaic .entry-title { font-size: 18px; }

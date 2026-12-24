@@ -8,7 +8,7 @@ import { NOW, accent, catLabel, dayText, kindLabel, otherOrigins, roadsTo, sourc
 
 /* A citation's own date, written the way the board writes a card's — otherwise
    `2024-12-18` and `Dec 2024` sit a few lines apart on one page. */
-import { bearingOn, photoOf, splitSentences } from '../lib/wiki';
+import { bearingOn, photoOf, photoAttrs, splitSentences } from '../lib/wiki';
 import { findingFor } from '../lib/spine';
 import { leadsOf } from '../lib/leads';
 import { leadInFull } from '../lib/bodies/leads';
@@ -190,7 +190,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           {photo && (
             <figure className="dossier-pic">
               <Link to={{ view: 'about', hash: 'photo-' + photo.id }} title="Image credit">
-                <img src={photo.url} data-photo={photo.id} alt={photo.subject} decoding="async" />
+                <img {...photoAttrs(photo, '220px')} alt={photo.subject} decoding="async" />
                 <span>Image credit <ArrowUpRight size={13} /></span>
               </Link>
             </figure>

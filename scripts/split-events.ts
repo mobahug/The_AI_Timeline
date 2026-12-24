@@ -1,13 +1,8 @@
 // The build's half of a card's papers (see PAPER_FIELDS in src/lib/types.ts,
 // and src/lib/papers.ts for the reading half). data/events.json stays the one
-// file the author writes. Two imports of it are answered here, each a
-// projection of the same cards:
-//
-//   data/events.json?cards    every card's head and the names its words use:
-//                             what the wall is drawn from, in the main bundle
-//   data/events.json?papers   every card's papers, by id, with three the build
-//                             files beside them (papersIn): the browser imports
-//                             it when a page needs it, the server imports it whole
+// file the author writes. The server sees all the papers. In the browser,
+// ?cards holds the headers, ?loaders indexes the on-demand ?batch=N modules,
+// and ?search holds only the text required for full-text search.
 //
 // The other files of records are read in two parts the same way, `?heads` and
 // `?bodies` — see SPLITS below, and src/lib/bodies/ for the reading half.
@@ -23,6 +18,7 @@ import type { Plugin } from 'vite';
 import { boardChangesOf } from './board-changes.ts';
 import { TAG, entitiesFrom, speaks, wordsOf } from '../src/lib/names.ts';
 import { PER_PAGE, newestFirst, pageCount, registerIndex, registerPages } from '../src/lib/register.ts';
+import { PER_PART, searchWordsOf } from '../src/lib/paperParts.ts';
 import { PAPER_FIELDS } from '../src/lib/types.ts';
 import type { Corrected, Correction, Entity, EventHead, EventRaw, Named, Notes, PaperField, Papers, QuestionRecord, WrittenField } from '../src/lib/types.ts';
 
@@ -188,7 +184,7 @@ export interface Split {
 }
 export const SPLITS: Record<string, Split> = {
   // The wall needs only the local file name and its subjects. About carries the credits.
-  '/data/photos.json': { id: ['id'], heads: ['events', 'subject'], bodies: ['file', 'artist', 'licence'] },
+  '/data/photos.json': { id: ['id'], heads: ['events', 'subject', 'width', 'height', 'drawing'], bodies: ['file', 'artist', 'licence'] },
   // Said in advance: a prediction is listed from its title, who said it, the
   // year it named, the verdict and the cards it bears on; its own pages print
   // the words, the verdict at length and the sources.
@@ -293,7 +289,11 @@ const readRegister = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as
 
 export function splitEvents(): Plugin {
   let strict = false;
+  // Resolve git history and joins once per build, including in the dev server.
+  let joined: Record<string, Papers> | null = null;
   return {
+    buildStart() { joined = null; },
+    watchChange() { joined = null; },
     name: 'split-events',
     // Before Vite's own loader, which would answer any query on the file with
     // the whole of it.
@@ -329,16 +329,27 @@ export function splitEvents(): Plugin {
         return moduleOf(project(split, SPLITS[split], JSON.parse(readFileSync(file, 'utf8')), part));
       }
       if (!file.endsWith('/data/events.json')) return null;
-      const part = Object.keys(PARTS).find((p) => params.has(p));
-      if (!part) return null;
+      if (!['cards', 'papers', 'loaders', 'batch', 'search'].some(part => params.has(part))) return null;
       this.addWatchFile(file);
-      // The names a card uses are read from the three files beside it, the
-      // lines on it from the four whose records rest on it, and its
-      // corrections from the register.
       const dir = dirname(file);
-      if (part === 'cards') ['people.json', 'orgs.json', 'glossary.json'].forEach((f) => this.addWatchFile(join(dir, f)));
-      if (part === 'papers') [...Object.values(RESTING), 'corrections'].forEach((f) => this.addWatchFile(join(dir, f + '.json')));
-      return moduleOf(PARTS[part](JSON.parse(readFileSync(file, 'utf8')) as EventRaw[], dir, strict));
+      const cards = JSON.parse(readFileSync(file, 'utf8')) as EventRaw[];
+      if (params.has('loaders')) {
+        const count = Math.ceil(cards.length / PER_PART);
+        const load = (i: number) => '() => import(' + JSON.stringify(file + '?batch=' + i) + ')';
+        return 'export default [' + Array.from({ length: count }, (_, i) => load(i)).join(',\n') + '];\n';
+      }
+      if (params.has('search')) return moduleOf(Object.fromEntries(cards.map(c => [c.id, searchWordsOf(c)])));
+      if (params.has('cards')) {
+        ['people.json', 'orgs.json', 'glossary.json'].forEach(f => this.addWatchFile(join(dir, f)));
+        return moduleOf(PARTS.cards(cards, dir, strict));
+      }
+      [...Object.values(RESTING), 'corrections'].forEach(f => this.addWatchFile(join(dir, f + '.json')));
+      const papers = joined ??= PARTS.papers(cards, dir, strict) as Record<string, Papers>;
+      if (params.has('papers')) return moduleOf(papers);
+      const part = Number(params.get('batch'));
+      const start = part * PER_PART;
+      if (!Number.isInteger(part) || part < 0 || start >= cards.length) throw new Error('Invalid event batch ' + part);
+      return moduleOf(Object.fromEntries(cards.slice(start, start + PER_PART).map(c => [c.id, papers[c.id]])));
     }
   };
 }

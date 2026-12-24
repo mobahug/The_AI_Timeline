@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import photos from '../../data/photos.json?heads';
+import { thumbnailWidth } from './photoSize';
 import { BASE } from './url';
 import type { Event, Media, Shot, WikiCache } from './types';
 
@@ -7,7 +8,20 @@ const photoByEvent = new Map(photos.flatMap(p => p.events.map(id => [id, p] as c
 
 export function photoOf(event: string) {
   const photo = photoByEvent.get(event);
-  return photo && { id: photo.id, url: BASE + 'photos/' + photo.id + '.webp', subject: photo.subject };
+  if (!photo) return undefined;
+  const { id, width, height, subject, drawing } = photo;
+  const url = BASE + 'photos/' + id + '.webp';
+  const small = thumbnailWidth(photo);
+  const thumb = import.meta.env.PROD && small < width ? BASE + 'thumbnails/' + id + '.webp' : url;
+  return { id, url, thumb, width, height, subject, drawing, small };
+}
+
+type Photo = NonNullable<ReturnType<typeof photoOf>>;
+
+export function photoAttrs(photo: Photo, sizes?: string) {
+  const { id, width, height, drawing, small, thumb, url } = photo;
+  const srcSet = sizes && thumb !== url ? thumb + ' ' + small + 'w, ' + url + ' ' + width + 'w' : undefined;
+  return { src: sizes ? url : thumb, srcSet, sizes: srcSet ? sizes : undefined, width, height, 'data-photo': id, 'data-drawing': drawing };
 }
 
 // Pictures are local and immediately available. Only pages quoting Wikipedia

@@ -1,6 +1,6 @@
 import React from 'react';
 import { catLabel, whenOf } from '../lib/data';
-import { photoOf } from '../lib/wiki';
+import { photoOf, photoAttrs } from '../lib/wiki';
 import { Link } from './kit';
 import type { Event } from '../lib/types';
 
@@ -16,7 +16,7 @@ export function EventList({ items, layout = 'archive' }: { items: Event[]; layou
             <Link to={{ view: 'card', id: e.id, category: 'all', query: '' }} className="entry">
               <span className="entry-date">{e.future ? 'Scenario' : whenOf(e)}</span>
               <span className="entry-pic" aria-hidden="true">
-                {photo ? <img loading="lazy" decoding="async" src={photo.url} data-photo={photo.id} alt="" /> :
+                {photo ? <img loading="lazy" decoding="async" {...photoAttrs(photo, layout === 'plates' ? '(max-width: 760px) 94vw, 370px' : undefined)} alt="" /> :
                   <span>{e.future ? '?' : e.year}</span>}
               </span>
               <span className="entry-copy">

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { eraPath } from './chapters';
 import { RETIRED, VIEW_IDS, matchSegments, segmentsFor } from './views';
 import type { Mode, Route, RoutePatch, ViewId } from './types';
 
@@ -43,7 +44,9 @@ export function parse(pathname: string, search = '', hash = ''): Route {
   const segments = trim(rel) ? trim(rel).split('/') : [];
   const hit = matchSegments(segments);
 
-  if (hit && hit.view !== 'landing') {
+  if (segments.length === 2 && segments[0] === 'era' && eraPath(Number(segments[1]))) {
+    route.era = Number(segments[1]);
+  } else if (hit && hit.view !== 'landing') {
     route.view = hit.view;
     Object.assign(route, hit.fields);
   } else if (q.get('view')) {
@@ -85,10 +88,11 @@ const read = (): Route => (typeof window === 'undefined'
 /** The URL for a route. Pure, so a link can carry a real href. */
 export function hrefFor(route: Pick<Route, 'view'> & Partial<Route>): string {
   const segments = segmentsFor(route) || [];
-  const path = BASE + segments.join('/') + (segments.length ? '/' : '');
+  const era = route.view === 'landing' ? eraPath(route.era) : '';
+  const path = BASE + (era || segments.join('/') + (segments.length ? '/' : ''));
   const q = new URLSearchParams();
   if (route.newest) q.set('order', 'newest');
-  if (route.era) q.set('era', String(route.era));
+  if (route.era && !era && (route.view !== 'landing' || route.id || route.clue)) q.set('era', String(route.era));
   if (route.view === 'board' || route.view === 'landing') {
     if (route.view === 'board' && route.lead) {
       q.set('lead', route.lead);

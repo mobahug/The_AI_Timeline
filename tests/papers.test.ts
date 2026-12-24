@@ -9,7 +9,7 @@ import { buildGraph, events } from '../src/lib/data';
 import { ORGS, PEOPLE, TERMS, entitiesOf } from '../src/lib/files';
 import { LEADS } from '../src/lib/leads';
 import { metaFor } from '../src/lib/meta';
-import { carriedPapers, carryPapers, hasPapers, loadPapers, papersFor, primePapers } from '../src/lib/papers';
+import { carriedPapers, carryPapers, hasPapers, loadSearch, papersFor, primePapers } from '../src/lib/papers';
 import { FINDINGS } from '../src/lib/spine';
 import { parse } from '../src/lib/url';
 import { VIEWS, viewById } from '../src/lib/views';
@@ -67,7 +67,7 @@ describe('the split', () => {
     const imports = files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/(?:from|import\()\s*'([^']*events\.json[^']*)'/g)]
       .map((m) => ({ file: f.slice(root.length + 1), what: m[1], dynamic: m[0].startsWith('import(') })));
     // The whole file is never imported; the papers only by the server, or on demand.
-    expect(imports.filter((i) => !/\?(cards|papers)$/.test(i.what))).toEqual([]);
+    expect(imports.filter((i) => !/\?(cards|papers|loaders|search)$/.test(i.what))).toEqual([]);
     expect(imports.filter((i) => i.what.endsWith('?papers') && !i.dynamic).map((i) => i.file)).toEqual(['src/entry-server.tsx']);
   });
 });
@@ -155,7 +155,13 @@ describe('a turn waits only for papers that are not here', () => {
     expect(wait).toBeInstanceOf(Promise);
     await wait;
     expect(hasPapers(parse('/card/gpt-3/'))).toBe(true);
-    expect(papersFor(parse('/horizon/'), null)).toBe(null);
-    await loadPapers();
+    expect(hasPapers(parse('/card/eliza/'))).toBe(false);
+    expect(hasPapers(parse('/horizon/'))).toBe(false);
+    await papersFor(parse('/horizon/'), null);
+    expect(hasPapers(parse('/horizon/'))).toBe(true);
+    expect(hasPapers(parse('/archive/', '?q=hinton'))).toBe(false);
+    await loadSearch();
+    expect(hasPapers(parse('/archive/', '?q=hinton'))).toBe(true);
+    expect(hasPapers(parse('/card/eliza/'))).toBe(false);
   });
 });

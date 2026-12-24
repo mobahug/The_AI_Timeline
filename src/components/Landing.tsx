@@ -7,7 +7,7 @@ import { Threads, poses } from './wall/Threads';
 import { useWall } from './wall/useWall';
 import { chapterOf, chapters, firstCase, nameOf } from '../lib/chapters';
 import { whenOf } from '../lib/data';
-import { photoOf } from '../lib/wiki';
+import { photoOf, photoAttrs } from '../lib/wiki';
 import type { Chapter } from '../lib/chapters';
 import type { Clue, Edge, Graph } from '../lib/types';
 import type { CSSProperties } from 'react';
@@ -138,7 +138,7 @@ export default function Landing({ graph }: { graph: Graph }) {
                   <span className="print">
                     <span className="exposure">
                       {id === 'the-mcculloch-pitts-neuron' ? <Neuron /> :
-                        photo && <img src={photo.url} draggable={false} fetchPriority={i < 2 ? 'high' : 'auto'} alt={photo.subject} />}
+                        photo && <img {...photoAttrs(photo, '(max-width: 760px) 38vw, 18vw')} draggable={false} fetchPriority={i < 2 ? 'high' : 'auto'} alt={photo.subject} />}
                     </span>
                     <span className="caption">
                       <span className="stamp">{chapter.year === chapter.end ? whenOf(event, { year: false }) : event.year}{i === 1 && <PencilRing />}</span>

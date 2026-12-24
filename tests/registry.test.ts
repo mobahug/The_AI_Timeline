@@ -140,7 +140,7 @@ describe('page meta derives from the route', () => {
   });
 
   it('falls back to the registry for a titled view and to the site for the rest', () => {
-    expect(metaFor({ view: 'archive' } as Route, graph).title).toBe('The archive · The AI Timeline');
+    expect(metaFor({ view: 'archive' } as Route, graph).title).toBe('AI events by year · The AI Timeline');
     expect(metaFor({ view: 'landing' } as Route, graph).title).toContain('The AI Timeline');
   });
 });

@@ -6,8 +6,8 @@
   "description": "An investigation board of artificial intelligence: 1900 to 2050, with the strings between the events.",
   "scripts": {
     "dev": "vite",
-    "build": "tsx scripts/gen-sitemap.ts && tsx scripts/gen-feed.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
-    "build:client": "vite build",
+    "build": "tsx scripts/gen-sitemap.ts && tsx scripts/gen-feed.ts && npm run build:client && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
+    "build:client": "vite build && tsx scripts/thumbnails.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "tsc --noEmit && vitest run",

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/</loc><lastmod>2026-12-25</lastmod><priority>1.0</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/1900/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/1974/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/2000/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/2012/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/era/2026/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/line/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/case/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/horizon/</loc><priority>0.8</priority></url>
@@ -18,7 +24,7 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/files/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/glossary/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/start/</loc><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/latest/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/latest/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/about/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/corrections/</loc><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/line/1/</loc><priority>0.7</priority></url>
@@ -284,12 +290,12 @@
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/a-contested-agi-claim/</loc><lastmod>2026-10-19</lastmod><priority>0.5</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-date-on-the-poster/</loc><lastmod>2026-09-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/card/the-second-half-of-the-century/</loc><lastmod>2026-09-22</lastmod><priority>0.5</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/machines-doing-maths/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/gaming-the-test/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/games-fall/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-price-of-intelligence/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-confidant/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/finding-the-hole/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/machines-doing-maths/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/gaming-the-test/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/games-fall/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-price-of-intelligence/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/the-confidant/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://mobahug.github.io/The_AI_Timeline/lead/finding-the-hole/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/can-i-trust-what-a-chatbot-tells-me/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/is-it-safe-to-confide-in-a-chatbot/</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://mobahug.github.io/The_AI_Timeline/question/why-is-ai-suddenly-free-and-everywhere/</loc><lastmod>2026-10-15</lastmod><priority>0.8</priority></url>

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import photos from '../data/photos.json';
 import { NOW, FIRST, buildGraph, events } from '../src/lib/data';
-import { chapters, chapterOf, stringsFor } from '../src/lib/chapters';
+import { chapters, chapterOf, eraPages, firstCase, stringsFor } from '../src/lib/chapters';
 import { noteOf } from '../src/lib/bodies/links';
 import { photoOf } from '../src/lib/wiki';
 import { poses } from '../src/components/wall/Threads';
@@ -43,6 +43,18 @@ describe('investigation board', () => {
     expect(seen).toEqual(new Set(ids));
     expect(new Set(ids.map(id => photoOf(id)?.id)).size).toBe(ids.length);
   });
+  it('gives each era a distinct static address and retains the original home page', () => {
+    expect(hrefFor({ view: 'landing', era: firstCase.year })).toBe('/');
+    for (const era of eraPages) {
+      expect(era.description.length).toBeLessThanOrEqual(160);
+      const path = hrefFor({ view: 'landing', era: era.year });
+      expect(path).toBe('/era/' + era.year + '/');
+      expect(parse(path)).toMatchObject({ view: 'landing', era: era.year });
+      expect(hrefFor(parse('/', '?era=' + era.year))).toBe(path);
+    }
+    expect(parse('/era/1599/').missing).toBeTruthy();
+  });
+
   it('keeps era and opened connections in the URL, without carrying them to another view', () => {
     const clue = { from: 'turing-asks-the-question', to: 'eliza' };
     const source = { view: 'landing', era: 1943, clue } as const;

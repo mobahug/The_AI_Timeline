@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import {
-  SHARE_H, SHARE_W, cardShare, commonsFile, creditLine, creditOf, filterMatrix, fonts, leadShare, pictureSources, shareContext,
+  SHARE_H, SHARE_W, cardShare, creditLine, filterMatrix, fonts, leadShare, shareContext,
   siteChain, siteShare
 } from '../scripts/share-images';
 import type { ShareContext } from '../scripts/share-images';
@@ -20,8 +20,9 @@ const graph = buildGraph();
 const fixture = readFileSync(join(__dirname, '..', 'public', 'apple-touch-icon.png'));
 const offline = (pictured: boolean): ShareContext => ({
   graph,
-  articleOf: (e) => (pictured && !e.future ? 'A fixture' : null),
-  picture: async () => (pictured ? { bytes: fixture, drawing: false, credit: 'A. Photographer, CC BY-SA 4.0, via Wikimedia Commons' } : null)
+  photoOf: (e) => pictured && !e.future ? {
+    read: async () => fixture, subject: 'A fixture', drawing: false, credit: 'A. Photographer, CC BY-SA 4.0, via Wikimedia Commons'
+  } : null
 });
 
 const shape = async (png: Buffer) => {
@@ -31,54 +32,22 @@ const shape = async (png: Buffer) => {
 const PREVIEW = { width: SHARE_W, height: SHARE_H, format: 'png', palette: true, small: true };
 
 describe('share images', () => {
-  it('asks Wikimedia for the 500px thumbnail first, then for what the cache holds', () => {
-    const thumb = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Hilbert.jpg/330px-Hilbert.jpg?utm_source=en.wikipedia.org';
-    expect(pictureSources(thumb)).toEqual([
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Hilbert.jpg/500px-Hilbert.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Hilbert.jpg/330px-Hilbert.jpg'
-    ]);
-    // An original smaller than any thumbnail is fetched as it is.
-    expect(pictureSources('https://upload.wikimedia.org/wikipedia/en/1/1d/Donald_Hebb.gif?utm_content=thumbnail_unscaled'))
-      .toEqual(['https://upload.wikimedia.org/wikipedia/en/1/1d/Donald_Hebb.gif']);
+  it('uses the same local image and photographer credit as the board', async () => {
+    const photo = shareContext().photoOf(graph.index['hilbert-s-23-problems']);
+    if (!photo) throw new Error('Missing Hilbert image');
+    expect(photo.subject).toBe("Hilbert's problems");
+    expect(photo.credit).toBe('Unknown author, Public domain, via Wikimedia Commons');
+    expect((await photo.read()).equals(readFileSync(join(__dirname, '../public/photos/hilbert-s-problems.webp')))).toBe(true);
+    expect(photo.drawing).toBe(false);
   });
 
-  /* A share image is a copy of its photograph served from this site, so it
-     only ever uses a file on Wikimedia Commons, where every file is under a
-     free licence — never a local upload to the English Wikipedia, which is
-     most often a poster, a cover or a logo used there as fair use. And it uses
-     the picture the board shows, or none: it does not go looking for another. */
-  it('uses only the board’s own picture, and only if it is on Commons', () => {
-    const commons = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Hilbert.jpg/330px-Hilbert.jpg?utm_source=x';
-    const local = 'https://upload.wikimedia.org/wikipedia/en/6/6d/The_Terminator.png';
-    const cache = {
-      'Hilbert\'s problems': { img: commons, extract: '' },
-      'The Terminator': { img: local, extract: '' },
-      'Arnold Schwarzenegger': { img: commons, extract: '' }
-    };
-    const fallbacks = { 'the-terminator': 'Arnold Schwarzenegger' };
-    const ctx = shareContext(cache, fallbacks);
-    expect(ctx.articleOf(graph.index['hilbert-s-23-problems'])).toBe('Hilbert\'s problems');
-    expect(ctx.articleOf(graph.index['the-terminator'])).toBe(null);
-    expect(commonsFile(commons)).toBe('Hilbert.jpg');
-    expect(commonsFile('https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_Aged_16.jpg')).toBe('Alan Turing Aged 16.jpg');
-    expect(commonsFile(local)).toBe(null);
+  it('preserves logos, and never gives a scenario a photograph', () => {
+    const ctx = shareContext();
+    expect(ctx.photoOf(graph.index.kaggle)?.drawing).toBe(true);
+    graph.all.filter(e => e.future).forEach(e => expect(ctx.photoOf(e)).toBe(null));
   });
 
-  /* Each photograph is credited on the image, as Commons gives the credit:
-     its author HTML read as text, the hidden copy of a name Commons keeps for
-     machines left out, and a long list of authors cut short of the licence. */
-  it('credits a photograph with its author and licence, and never loses the licence', () => {
-    const hilbert = creditOf({
-      Artist: { value: 'Unknown author<span style="display: none;">Unknown author</span>' },
-      LicenseShortName: { value: 'Public domain' }
-    });
-    expect(hilbert).toEqual({ artist: 'Unknown author', licence: 'Public domain' });
-    if (!hilbert) throw new Error('no credit');
-    expect(creditLine(hilbert)).toBe('Unknown author, Public domain, via Wikimedia Commons');
-    expect(creditOf({ Artist: { value: '<a href="//x">Elliott &amp; Fry</a>' }, LicenseShortName: { value: 'Public domain' } }))
-      .toEqual({ artist: 'Elliott & Fry', licence: 'Public domain' });
-    // No licence named, no credit — and no photograph.
-    expect(creditOf({ Artist: { value: 'Someone' } })).toBe(null);
+  it('keeps the licence when shortening the photographer credit', () => {
     const many = creditLine({ artist: 'User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz', licence: 'Public domain' });
     expect(many).toBe('User:Verdy p, User:-xfi-, User:Paddu, …, Public domain, via Wikimedia Commons');
   });
@@ -115,11 +84,11 @@ describe('share images', () => {
     expect(made.alt).toBe('A card pinned to The AI Timeline’s board: 1950, Turing asks the question — Research.');
   });
 
-  it('frames a card’s picture, and says which article it is from', async () => {
+  it('frames a card’s picture, and identifies the subject and source', async () => {
     const made = await cardShare(graph.index['turing-asks-the-question'], offline(true));
     expect(await shape(made.png)).toEqual(PREVIEW);
     expect(made.pictured).toBe(true);
-    expect(made.alt).toContain('The picture is from Wikipedia’s article “A fixture”: A. Photographer, CC BY-SA 4.0, via Wikimedia Commons.');
+    expect(made.alt).toContain('Pictured is A fixture. Credit to A. Photographer, CC BY-SA 4.0, via Wikimedia Commons.');
   });
 
   it('draws a scenario on manila, with its confidence and never a photograph', async () => {

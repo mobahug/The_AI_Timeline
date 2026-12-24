@@ -33,7 +33,8 @@
         "id": "r-u-r-gives-us-the-word-robot",
         "label": "The Word “Robot”"
       }
-    ]
+    ],
+    "description": "Follow the ideas behind AI from Hilbert’s problems and Markov chains to the Turing machine, switching circuits and the first fictional robots."
   },
   {
     "year": 1943,
@@ -69,7 +70,8 @@
         "id": "eliza",
         "label": "ELIZA"
       }
-    ]
+    ],
+    "description": "Trace the birth of AI through the first artificial neurons, Alan Turing’s test, the Dartmouth workshop, the perceptron, LISP, ELIZA and Shakey."
   },
   {
     "year": 1974,
@@ -105,7 +107,8 @@
         "id": "convolutions-read-handwriting",
         "label": "Reading Digits"
       }
-    ]
+    ],
+    "description": "Investigate why early AI lost funding, how expert systems reached hospitals and businesses, and what changed before Deep Blue beat Kasparov."
   },
   {
     "year": 2000,
@@ -141,7 +144,8 @@
         "id": "cuda",
         "label": "CUDA"
       }
-    ]
+    ],
+    "description": "Explore the data and hardware behind modern AI, from the DARPA desert races and the first Roombas to CUDA, ImageNet and IBM Watson."
   },
   {
     "year": 2012,
@@ -177,7 +181,8 @@
         "id": "bert-and-gpt-1",
         "label": "BERT and GPT"
       }
-    ]
+    ],
+    "description": "Follow the breakthroughs that shaped deep learning, from AlexNet and AlphaGo to the transformer, BERT and GPT-3."
   },
   {
     "year": 2022,
@@ -213,7 +218,8 @@
         "id": "the-datacenter-buildout",
         "label": "Data Centre Boom"
       }
-    ]
+    ],
+    "description": "Trace the effects of ChatGPT on search, the boardroom at OpenAI, the demand for Nvidia chips and the race to build data centres."
   },
   {
     "year": 2026,
@@ -249,6 +255,7 @@
         "id": "openai-requires-safety-cases",
         "label": "OpenAI Safety Cases"
       }
-    ]
+    ],
+    "description": "Examine calls to slow AI development, independent audits, incident reporting and the debate over who should oversee AI labs."
   }
 ]

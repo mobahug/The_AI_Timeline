@@ -70,7 +70,7 @@ function SavedEvents({ graph, close }: { graph: Graph; close: () => void }) {
         return (
           <div className="saved-row" key={id}>
             <Link to={{ view: 'card', id, ...clean }} onClick={close}>
-              {photo && <img loading="lazy" src={photo.url} alt="" width="62" height="56" />}
+              {photo && <img loading="lazy" src={photo.thumb} data-drawing={photo.drawing} alt="" width="62" height="56" />}
               <span><small>{card.future ? 'Scenario' : whenOf(card)}</small>{card.title}</span>
             </Link>
             <SaveButton id={id} compact />
