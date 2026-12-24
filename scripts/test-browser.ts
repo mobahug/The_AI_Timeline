@@ -179,6 +179,10 @@ async function exercise(mobile: boolean) {
   await button('Follow connections').click();
   await button('Next clue →').waitFor();
   await checkPage(page);
+  const topic = page.getByLabel('Filter by category');
+  await topic.selectOption('policy');
+  await page.waitForURL('**/*cat=policy');
+  await el('[aria-label="Card context"]').waitFor({ state: 'detached' });
 
   // Old shared addresses start with the home HTML. Loading the first batch
   // of citations must preserve the open file when the map chunk is lazy.
@@ -188,6 +192,24 @@ async function exercise(mobile: boolean) {
   await el('.dossier.embedded #sources blockquote').first().waitFor({ state: 'attached' });
   assert.equal(await el('.dossier.embedded .dossier-name h2').textContent(), 'ChatGPT');
   await checkPage(page);
+  await topic.selectOption('research');
+  await el('[aria-label="Card context"]').waitFor({ state: 'detached' });
+  assert.equal(await el('#card-chatgpt').count(), 0);
+  await page.goBack();
+  await el('.map-summary').waitFor();
+  await page.waitForFunction(() => {
+    const canvas = document.getElementById('board-canvas')!.getBoundingClientRect();
+    const card = document.querySelector('#card-chatgpt .subject')?.getBoundingClientRect();
+    return card && card.left >= canvas.left && card.right <= canvas.right;
+  });
+  await page.getByLabel('Jump to era').selectOption('2026');
+  await el('[aria-label="Card context"]').waitFor({ state: 'detached' });
+  await page.waitForFunction(() => document.querySelector<HTMLSelectElement>('[aria-label="Jump to era"]')?.selectedOptions[0].text.includes('2026'));
+
+  await open('board/?cat=product&id=chatgpt');
+  await button('Follow connections').click();
+  await el('.map-print.subject').waitFor();
+  assert.equal(await topic.inputValue(), 'all', 'Following a thread should show both ends across topics');
 
   // A card far beyond the visible columns must remain a reachable focus
   // target. Check the paint after a keyboard jump in each arrangement.
@@ -211,7 +233,7 @@ async function exercise(mobile: boolean) {
   await button('Group by topic').click();
   await jumpAcross('End');
   await jumpAcross('Home');
-  await page.getByLabel('Filter by category').selectOption('research');
+  await topic.selectOption('research');
   await page.waitForURL('**/*cat=research');
   await checkPage(page);
   await button('Highlights').click();

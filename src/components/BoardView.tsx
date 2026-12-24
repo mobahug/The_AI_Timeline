@@ -356,6 +356,16 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   // A card opened in brief that is not yet on the wall is laid out on the next
   // render; the pan to it waits for its position.
   const pendingPan = useRef<string | null>(null);
+  const wantCentre = useRef<Step | null>(null);
+  const clearSelection = useCallback(() => {
+    pendingPan.current = null;
+    wantCentre.current = null;
+    applied.current = '';
+    setChain(null);
+    setHover(null);
+    setPinned(null);
+    setFileOpen(false);
+  }, []);
   const focusCard = useCallback((id: string) => {
     setChain(null);
     setHover(null);
@@ -377,10 +387,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
    *  from, so a keyboard reader is never dropped on <body>. */
   const leave = useCallback(() => {
     const back = pinned || (chain && chain.length ? chain[Math.min(step, chain.length - 1)].to : null);
-    setChain(null);
-    setHover(null);
-    setPinned(null);
-    setFileOpen(false);
+    clearSelection();
     navigate({ clue: null, id: null, lead: null, rung: null }, true);
     // With nothing selected the lanes rest flush with the top again (on a
     // desk they never left it, and this only stops a pan still under way).
@@ -392,13 +399,12 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     const el = stays ? document.getElementById('card-' + back) : scrubRef.current;
     sheetInset.current = 0;
     if (el) el.focus({ preventScroll: true });
-  }, [pinned, chain, step, navigate, full, graph.index, panTo]);
+  }, [pinned, chain, step, navigate, full, graph.index, panTo, clearSelection]);
 
   /** Put a walked chain on the board at one of its steps, and pan to it. */
   // The step to centre on is remembered and centred after the render that
   // places it: a chain opened in brief may add cards to the wall, and a pan
   // computed from the positions before that render would miss them.
-  const wantCentre = useRef<Step | null>(null);
   const showChain = useCallback((steps: Step[], index: number, replaceUrl: boolean) => {
     setPinned(null);
     setHover(null);
@@ -468,7 +474,20 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   const placedAt = useRef<string>('');
   useEffect(() => {
     const key = route.lead ? 'lead:' + route.lead + ':' + (route.rung || 1) : route.clue ? route.clue.from + '>' + route.clue.to : route.id || '';
-    if (!key || !board3.nodes.length) return;
+    // Filters and browser history can change the address without going
+    // through the panel's own Close button.
+    if (!key) {
+      if (applied.current || pinned || chain) clearSelection();
+      return;
+    }
+    // A path can cross topics. Give an explicit destination priority over
+    // a filter inherited from a previous page or a shared address.
+    if ((route.category !== 'all' || route.query) && (route.lead || route.clue ||
+      (route.id && graph.index[route.id] && !positions[route.id]))) {
+      navigate({ category: 'all', query: '' }, true);
+      return;
+    }
+    if (!board3.nodes.length) return;
     const fresh = key !== applied.current;
     if (!fresh && (settled.current || placedAt.current === geometry)) return;
     applied.current = key;
@@ -504,10 +523,12 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
       return;
     }
     if (route.id && positions[route.id]) {
+      setChain(null);
+      setFileOpen(false);
       setPinned(route.id);
       placeCard(route.id);
     }
-  }, [route.id, route.clue, route.lead, route.rung, graph, positions, board3.nodes.length, geometry, showChain, placeCard, navigate, current, pinned, centre]);
+  }, [route.id, route.clue, route.lead, route.rung, route.category, route.query, graph, positions, board3.nodes.length, geometry, showChain, placeCard, navigate, current, pinned, chain, clearSelection, centre]);
 
   // Brief and full lay the axis out differently — a hundred cards more or fewer
   // warp it by thousands of pixels — so a switch puts back what the reader was
@@ -539,11 +560,27 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   useEffect(() => {
     if (filterKey === lastFilter.current) return;
     lastFilter.current = filterKey;
+    if (route.id || route.clue || route.lead) return;
+    setHover(null);
+    setStop(null);
     const el = scroller.current;
     if (!el || !board3.nodes.length) return;
     const first = board3.nodes.reduce((a, n) => (n.x < a.x ? n : a), board3.nodes[0]);
-    panTo(first.x - el.clientWidth * 0.28);
-  }, [filterKey, board3.nodes, panTo]);
+    panTo(first.x - el.clientWidth * 0.28, padY.current);
+  }, [filterKey, route.id, route.clue, route.lead, board3.nodes, panTo]);
+
+  // Closing a panel can remove non-highlighted neighbours. Look up the
+  // destination after that layout change so the jump lands on the right year.
+  const [jumpYear, setJumpYear] = useState<number | null>(null);
+  useEffect(() => {
+    if (!jumpYear || pinned || chain) return;
+    const target = order.find(n => n.event.year >= jumpYear) || order.at(-1);
+    if (target) {
+      setStop(target.event.id);
+      panTo(Math.max(0, target.x - m.cardW * .78), padY.current);
+    }
+    setJumpYear(null);
+  }, [jumpYear, pinned, chain, order, m.cardW, panTo]);
 
   // A step redraws the panel in place, so the control the reader stepped with —
   // Previous, Next, a row of the chain, or wherever focus was when an arrow key
@@ -1069,9 +1106,8 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     >
       <BoardTools dates={viewport} count={visible.length} grouped={grouped} onGroup={setGrouped}
         jump={year => {
-          if (chain || pinned) leave();
-          const target = order.find(n => n.event.year >= year) || order.at(-1);
-          if (target) { setStop(target.event.id); panTo(Math.max(0, target.x - m.cardW * .78), padY.current); }
+          if (chain || pinned) navigate({ clue: null, id: null, lead: null, rung: null }, true);
+          setJumpYear(year);
         }} />
       <span className="sr-only" aria-live="polite" aria-atomic="true">{chain ? (said ?? hint) : pinned ? hint : ''}</span>
       <span id="wall-keys" hidden>
