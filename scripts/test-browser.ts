@@ -310,8 +310,11 @@ async function exercise(mobile: boolean) {
   const clueUrl = await thread.getAttribute('href');
   assert(clueUrl && clueUrl.includes('board/?clue='));
   await thread.click();
-  await page.waitForURL(new URL(clueUrl, base).href);
-  await el('.map-file').waitFor();
+  const destination = new URL(clueUrl, base);
+  const clue = connections.find(l => l.from + '>' + l.to === destination.searchParams.get('clue'));
+  assert(clue?.note);
+  await page.waitForURL(destination.href);
+  await el('.thread-explanation').filter({ hasText: clue.note }).waitFor();
   await checkPage(page);
   await page.close();
   console.log((mobile ? 'Phone' : 'Desktop') + ' interactions passed.');

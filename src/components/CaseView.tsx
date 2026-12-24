@@ -35,7 +35,7 @@ function Evidence({ event, into }: Standing) {
           <li key={scenario.id}>
             <span className="entry-kind">Scenario · {scenario.year} · {scenario.confidence}</span>
             <Link to={{ view: 'card', id: scenario.id }}>{scenario.title} <ArrowUpRight size={15} /></Link>
-            <Link className="follow-claim" aria-label={'Why ' + event.title + ' connects to ' + scenario.title} to={{
+            <Link className="follow-claim" aria-label={'Why they’re linked — ' + event.title + ' and ' + scenario.title} to={{
               view: 'board', clue: { from: event.id, to: scenario.id }, category: 'all', query: ''
             }}>Why they’re linked <ArrowRight size={14} /></Link>
           </li>
