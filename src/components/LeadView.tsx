@@ -22,7 +22,7 @@ function LeadView({ graph, route, media }: LeadViewProps) {
     return (
       <div style={shell('route')}>
         <div style={{ padding: '80px 0', ...micro(5) }}>There is no lead “{route.id}”. The board has {LEADS.length}.</div>
-        <Btn to={{ view: 'leads' }}>← The leads</Btn>
+        <Btn to={{ view: 'leads' }}>← Case files</Btn>
       </div>
     );
   }
@@ -34,7 +34,7 @@ function LeadView({ graph, route, media }: LeadViewProps) {
 
   const nav = (
     <NavRow
-      up={[{ label: 'The leads', to: { view: 'leads' } }]}
+      up={[{ label: 'Case files', to: { view: 'leads' } }]}
       prev={prev && { label: prev.title, to: { view: 'lead', id: prev.id } }}
       next={next && { label: next.title, to: { view: 'lead', id: next.id } }}
       onward={{ label: 'Follow on the board', to: { view: 'board', lead: lead.id, rung: 1, category: 'all', query: '' } }}
@@ -44,7 +44,7 @@ function LeadView({ graph, route, media }: LeadViewProps) {
   return (
     <div style={shell('route')}>
       <PageHead
-        eyebrow={'Lead ' + String(n + 1).padStart(2, '0') + ' · ' + (KIND[lead.kind] || lead.kind) + (b.span ? ' · ' + b.span.from + ' — ' + b.span.to : '') + ' · ' + b.rungs.length + ' rungs'}
+        eyebrow={'Case file ' + String(n + 1).padStart(2, '0') + ' · ' + (KIND[lead.kind] || lead.kind) + (b.span ? ' · ' + b.span.from + ' — ' + b.span.to : '') + ' · ' + b.rungs.length + ' entries'}
         title={lead.title}
         lede={lead.question}
         h1Style={pageTitle('detail')}

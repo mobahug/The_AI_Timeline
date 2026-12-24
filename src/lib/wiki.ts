@@ -1,80 +1,46 @@
 import { useCallback, useEffect, useState } from 'react';
-import fallbacks from '../../data/image-fallbacks.json';
-import type { Event, Media, Shot, WikiCache, WikiPage } from './types';
+import photos from '../../data/photos.json?heads';
+import { BASE } from './url';
+import type { Event, Media, Shot, WikiCache } from './types';
 
-const FALLBACK: Record<string, string> = fallbacks;
+const photoByEvent = new Map(photos.flatMap(p => p.events.map(id => [id, p] as const)));
 
-const LIVE_KEY = 'aiTimeline.wikiLive.v1';
-const REST = 'https://en.wikipedia.org/api/rest_v1/page/summary/';
+export function photoOf(event: string) {
+  const photo = photoByEvent.get(event);
+  return photo && { id: photo.id, url: BASE + 'photos/' + photo.id + '.webp', subject: photo.subject };
+}
 
-let prebuilt: WikiCache | null = null;
-let live: WikiCache = {};
-/** This browser's own lookups, kept between visits. Read when a page goes live,
- *  not when the module loads: the server and the tests have no storage to read,
- *  and Node 25 warns in every test worker that asks. */
-const readLive = (): WikiCache => { try { return JSON.parse(localStorage.getItem(LIVE_KEY) || '{}') || {}; } catch { return {}; } };
-
-/* The prerenderer hands the build-time cache to the server render, and writes
-   the pages each route actually used into that route's HTML. The client reads
-   those back synchronously here, so its first render — the hydration — sees
-   the same photographs the server did, before the full cache has been fetched. */
-let inlined: WikiCache = {};
-try {
-  const el = typeof document !== 'undefined' ? document.getElementById('wiki-inline') : null;
-  if (el) inlined = JSON.parse(el.textContent || '{}') || {};
-} catch { inlined = {}; }
-
-/** Server side: use this cache, and start recording which titles are read. */
+// Pictures are local and immediately available. Only pages quoting Wikipedia
+// need the separately cached article extracts. Keep source and subject distinct.
+let cache: WikiCache = {};
 let recording: Set<string> | null = null;
-export function primeMedia(cache?: WikiCache | null): void { prebuilt = cache || {}; recording = new Set(); }
-/** Server side: the titles read since primeMedia, as a cache subset to inline. */
+let pending: Promise<void> | null = null;
+if (typeof document !== 'undefined') {
+  const inline = document.getElementById('wiki-inline');
+  if (inline?.textContent) {
+    try { cache = JSON.parse(inline.textContent); } catch { /* use the local cache */ }
+  }
+}
+
+export function primeMedia(pages?: WikiCache | null): void {
+  cache = pages || {};
+  recording = new Set();
+}
+
 export function usedMedia(): WikiCache {
   const out: WikiCache = {};
-  const have = prebuilt;
-  if (recording && have) recording.forEach((t) => { if (have[t]) out[t] = have[t]; });
+  recording?.forEach(title => {
+    if (cache[title]) out[title] = { img: '', extract: cache[title].extract };
+  });
   return out;
 }
 
-/** One page from Wikipedia's summary endpoint, in the cache's own shape. Only a
- *  title the build did not cache — a card newer than the cache, say — ever gets here. */
-async function fetchTitle(title: string): Promise<WikiPage> {
-  const res = await fetch(REST + encodeURIComponent(title.replace(/ /g, '_')));
-  if (!res.ok) throw new Error(title + ': ' + res.status);
-  const p = await res.json();
-  return { img: (p.thumbnail && p.thumbnail.source) || (p.originalimage && p.originalimage.source) || '', extract: p.extract || '' };
+function readExtracts(): Promise<void> {
+  return pending ??= fetch(BASE + 'wiki-cache.json')
+    .then(res => { if (!res.ok) throw new Error('Article cache unavailable'); return res.json(); })
+    .then(pages => { cache = pages; })
+    .catch(() => { pending = null; });
 }
-
-/* One request for the cache, however many callers ask before it lands: the
-   promise is kept, not just its result. */
-let prebuiltLoad: Promise<WikiCache> | null = null;
-function loadPrebuilt(): Promise<WikiCache> {
-  if (prebuilt) return Promise.resolve(prebuilt);
-  if (!prebuiltLoad) {
-    prebuiltLoad = fetch(import.meta.env.BASE_URL + 'wiki-cache.json')
-      .then((res) => (res.ok ? res.json() : {}))
-      .catch(() => ({}))
-      .then((cache: WikiCache) => (prebuilt = cache || {}));
-  }
-  return prebuiltLoad;
-}
-
-/* Live lookups are for the few titles newer than the build's cache. If the
-   cache itself failed to arrive, every title would look missing and the page
-   would ask Wikipedia for all of them, rewriting localStorage after each one;
-   so a page asks for at most this many, and none when the cache is empty. */
-const LIVE_CAP = 24;
-
-/* The live cache is this browser's own, and the server never saw it. Read
-   during hydration, a title the build had not cached rendered a photograph on
-   the client only, React found the page different from its HTML, and threw the
-   whole page away to draw it again. It is read once the page is live. */
-let liveReady = false;
-
-const lookup = (title: string | null | undefined): WikiPage | null => {
-  if (!title) return null;
-  if (recording) recording.add(title);
-  return (prebuilt && prebuilt[title]) || inlined[title] || (liveReady ? live[title] : null) || null;
-};
 
 /** The article a citation URL points at. Deliberately not the same as wikiTitle:
  *  wikiTitle chooses the illustration, the URL is the evidence. After the source
@@ -143,68 +109,27 @@ export function bearingOn(event: Event | null | undefined, extract: string | nul
   return { sentences, hits, mentions: hits.length > 0 };
 }
 
-/**
- * Build-time cache first, live Wikipedia lookup as fallback, generated mark if neither
- * has a free photograph. Live results are remembered in localStorage.
- */
-export function useMedia(items: Event[]): Media {
+/** A dossier or a finding may need one or more extracts. The static page
+ * carries those already. Fetch the remaining text only on client navigation. */
+export function useMedia(needExtracts: boolean, currentId?: string | null): Media {
   const [version, bump] = useState(0);
-
+  const [first] = useState(currentId);
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const titles = new Set<string>();
-      items.forEach((e) => {
-        if (e.future) return;
-        [e.wikiTitle, FALLBACK[e.id], citedTitle(e.url)].forEach((t) => { if (t) titles.add(t); });
-      });
-      // What the page can already show, from the pages inlined into its HTML.
-      // Only if the full cache changes that is every card re-rendered.
-      const seen = () => [...titles].map((t) => { const p = lookup(t); return p ? (p.img || '') + '#' + (p.extract || '').length : ''; }).join('|');
-      const before = seen();
-      if (!liveReady) live = readLive();
-      liveReady = true;
-      const cache = await loadPrebuilt();
-      if (cancelled) return;
-      if (seen() !== before) bump((n) => n + 1);
+    if (!needExtracts || (currentId === first && Object.keys(cache).length)) return;
+    let active = true;
+    void readExtracts().then(() => { if (active) bump(v => v + 1); });
+    return () => { active = false; };
+  }, [needExtracts, currentId, first]);
 
-      const wanted = Object.keys(cache).length ? [...titles].filter((t) => !lookup(t)).slice(0, LIVE_CAP) : [];
-
-      let index = 0;
-      const worker = async () => {
-        while (index < wanted.length && !cancelled) {
-          const title = wanted[index++];
-          try {
-            live[title] = await fetchTitle(title);
-            try { localStorage.setItem(LIVE_KEY, JSON.stringify(live)); } catch {}
-            bump((n) => n + 1);
-          } catch {
-            /* leave it to the generated mark */
-          }
-          await new Promise((r) => setTimeout(r, 90));
-        }
-      };
-      await Promise.all([worker(), worker(), worker(), worker()]);
-    })();
-    return () => { cancelled = true; };
-  }, [items]);
-
-  // One function per cache version, not per render: every card on the board
-  // takes this as a prop, and a fresh closure each render would re-render them all.
-  return useCallback((event: Event | null | undefined): Shot => {
+  return useCallback((event): Shot => {
     if (!event || event.future) return { img: '', extract: '', cited: null };
-
-    // The cited page, which is what a reader is checking the claim against.
-    const citedName = event.url ? citedTitle(event.url) : null;
-    const citedPage = citedName ? lookup(citedName) : null;
-    const cited: Shot['cited'] = citedName && event.url
-      ? { title: citedName, url: event.url, extract: (citedPage && citedPage.extract) || '', wikipedia: true }
-      : (event.url ? { title: event.source || '', url: event.url, extract: '', wikipedia: false } : null);
-
-    const direct = event.wikiTitle ? lookup(event.wikiTitle) : null;
-    if (direct && direct.img) return { ...direct, cited };
-    const alt = FALLBACK[event.id] ? lookup(FALLBACK[event.id]) : null;
-    if (alt && alt.img) return { img: alt.img, extract: (direct && direct.extract) || '', borrowed: FALLBACK[event.id], cited };
-    return { img: '', extract: '', ...(direct || {}), cited };
-  }, [version]);
+    const title = citedTitle(event.url);
+    if (needExtracts && title) recording?.add(title);
+    const extract = title ? cache[title]?.extract || '' : '';
+    const cited = !event.url ? null : {
+      title: title || event.source || '', url: event.url, extract, wikipedia: !!title
+    };
+    const photo = photoOf(event.id);
+    return { img: photo?.url || '', borrowed: photo?.subject, extract, cited };
+  }, [needExtracts, version]);
 }

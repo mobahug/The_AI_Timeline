@@ -26,7 +26,8 @@ export const MONO = "'IBM Plex Mono', ui-monospace, monospace";
  * on Android and most Linux, where Georgia is not installed and the bare
  * `serif` keyword is a wide, loose face nothing like this one. */
 export const SERIF = "'Instrument Serif', Georgia, 'Noto Serif', 'Times New Roman', serif";
-export const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+export const DISPLAY = "'Barlow Condensed', 'Arial Narrow', sans-serif";
+export const SANS = "'DM Sans', Helvetica, Arial, sans-serif";
 
 /** Ink on the ground, in five steps, raised in November 2026 for reading: the
  *  faintest step is now 0.66 (about 7:1 on #0a0a0b). 0.5 is the lowest alpha that clears WCAG AA
@@ -94,7 +95,7 @@ export const RAMP = ([[0.4, 0.035], [0.49, 0.055], [0.58, 0.075], [0.67, 0.095],
 /** The ramp step from which a label is set in the ground's colour, not ink. */
 export const RAMP_INK = 2;
 
-export const PHOTO_FILTER = 'saturate(0.9) contrast(1.03)';
+export const PHOTO_FILTER = 'grayscale(1) contrast(1.05) sepia(.17)';
 export const PLACEHOLDER = 'repeating-linear-gradient(135deg,rgba(243,240,234,0.06) 0 6px,transparent 6px 12px)';
 /** The board's wall: a warm dark, lit from the upper left. The share images
  *  are drawn on the same wall (scripts/share-images.tsx). */
@@ -119,9 +120,9 @@ export const micro = (opacity: number = 5, tier?: Tier): CSSProperties => ({
 export type Tone = 'quiet' | 'loud' | 'dim';
 export type Size = 'sm' | 'md' | 'lg' | 'hero';
 const BUTTON_SIZE: Record<Size, CSSProperties> = {
-  sm: { padding: '8px 12px', font: '500 12px/1.2 ' + MONO },
-  md: { padding: '10px 14px', font: '500 13px/1.2 ' + MONO },
-  lg: { padding: '12px 16px', font: '500 13px/1.2 ' + MONO },
+  sm: { padding: '8px 12px', font: '550 13px/1.2 ' + SANS },
+  md: { padding: '10px 14px', font: '550 14px/1.2 ' + SANS },
+  lg: { padding: '12px 16px', font: '550 14px/1.2 ' + SANS },
   hero: { padding: '14px 22px', font: '500 14px/1.2 ' + MONO }
 };
 
@@ -135,8 +136,10 @@ export const button = (tone: Tone = 'quiet', size: Size = 'md'): CSSProperties =
   color: tone === 'loud' ? INK : tone === 'dim' ? ink(5) : ink(2),
   borderRadius: 4,
   cursor: 'pointer',
-  whiteSpace: 'nowrap',
-  letterSpacing: '0.01em',
+  maxWidth: '100%',
+  boxSizing: 'border-box',
+  textWrap: 'pretty',
+  letterSpacing: '0.005em',
   textDecoration: 'none',
   display: 'inline-block',
   ...(BUTTON_SIZE[size] || BUTTON_SIZE.md)
@@ -190,8 +193,9 @@ export const shell = (kind: string = 'wide'): CSSProperties => ({
  *  Six sizes had grown up between 40 and 96px; these are the two that remain. */
 export type TitleKind = 'index' | 'detail';
 export const pageTitle = (kind: TitleKind = 'index'): CSSProperties => ({
-  font: kind === 'index' ? '400 clamp(34px,6vw,72px)/0.98 ' + SERIF : '400 clamp(32px,5.6vw,64px)/1.02 ' + SERIF,
-  letterSpacing: '-0.035em'
+  font: kind === 'index' ? '700 clamp(38px,5vw,68px)/1 ' + DISPLAY : '700 clamp(34px,4.6vw,58px)/1.03 ' + DISPLAY,
+  letterSpacing: '0',
+  textTransform: kind === 'index' ? 'uppercase' : undefined
 });
 
 /** The small tabular year that precedes a title in running text. */
@@ -245,7 +249,7 @@ export const headline = (size: HeadlineSize = 'panel'): { year: CSSProperties; t
  *  category's own bar. Callers keep their own maxWidth. */
 export const reading = (cat: string, accent: Accent, size: 'md' | 'lg' = 'md'): CSSProperties => ({
   margin: 0,
-  font: '400 ' + (size === 'lg' ? 'clamp(18px,1.8vw,21px)/1.5 ' : '17px/1.5 ') + SERIF,
+  font: '400 ' + (size === 'lg' ? 'clamp(17px,1.7vw,19px)/1.5 ' : '16px/1.5 ') + SANS,
   color: ink(2),
   borderLeft: '3px solid ' + accent(cat, 0),
   paddingLeft: 16,

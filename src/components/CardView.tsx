@@ -1,9 +1,14 @@
 import React from 'react';
-import { NOW, accent, dayText, kindLabel, otherOrigins, roadsTo, sourcesOf, sourceStrength, stringsOf, whenOf } from '../lib/data';
+import { ArrowDown, ArrowUpRight, Network } from 'lucide-react';
+import { SaveButton } from './Drawer';
+import { useMode } from '../lib/mode';
+import { chapterOf } from '../lib/chapters';
+import '../styles/dossier.css';
+import { NOW, accent, catLabel, dayText, kindLabel, otherOrigins, roadsTo, sourcesOf, sourceStrength, stringsOf, whenOf } from '../lib/data';
 
 /* A citation's own date, written the way the board writes a card's — otherwise
    `2024-12-18` and `Dec 2024` sit a few lines apart on one page. */
-import { bearingOn, splitSentences } from '../lib/wiki';
+import { bearingOn, photoOf, splitSentences } from '../lib/wiki';
 import { findingFor } from '../lib/spine';
 import { leadsOf } from '../lib/leads';
 import { leadInFull } from '../lib/bodies/leads';
@@ -18,8 +23,8 @@ import { keptOf } from '../lib/dated';
 import { bibtex, citation } from '../lib/cite';
 import { entitiesOf } from '../lib/files';
 import { paperOf, usePapers } from '../lib/papers';
-import { INK, MONO, SANS, SERIF, STRING_INK, RULE, ROW_RULE, PHOTO_FILTER, frame, ink, micro, shell } from '../lib/styles';
-import { Brief, Btn, CardTriple, Chips, Claim, CopyLink, CopyText, Credit, Disclosure, Eyebrow, Figures, First, Full, FullOnly, Gap, Link, NavRow, Quote, Reading, Ref, Section } from './kit';
+import { INK, MONO, SANS, SERIF, STRING_INK, RULE, ROW_RULE, ink, micro, shell } from '../lib/styles';
+import { Brief, Btn, Chips, Claim, CopyLink, CopyText, Credit, Disclosure, Eyebrow, Figures, First, Full, FullOnly, Gap, Link, NavRow, Quote, Reading, Ref, Section } from './kit';
 import type { NavItem } from './kit';
 import { MachineSection } from './MachineSection';
 import type { Event, Graph, Media, Route, Shot, Source } from '../lib/types';
@@ -105,7 +110,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   // one renders the same hooks in the same order. Most of a dossier is its
   // card's papers, so it draws again when they arrive.
   usePapers();
-  const event = route.id ? graph.index[route.id] : null;
+  const [mode, setMode] = useMode();
+  const event = route.id && Object.hasOwn(graph.index, route.id) ? graph.index[route.id] : null;
   if (!event) {
     return (
       <div style={shell('read')}>
@@ -121,6 +127,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   }
 
   const shot = media(event);
+  const photo = photoOf(event.id);
+  const Heading = embedded ? 'h2' : 'h1';
   const sources = sourcesOf(event);
   const strength = sourceStrength(event);
   const { into, outOf } = stringsOf(graph, event.id);
@@ -150,7 +158,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   // Up to the board at this card, and to the finding it falls in; sideways to the
   // chronological neighbours. No loud item: the dossier is a leaf, not a step.
   const up = ([
-    { label: 'The board', to: { view: 'board', id: event.id } },
+    { label: 'Timeline', to: { view: 'archive', era: chapterOf(event.year)?.year || NOW + 1, category: 'all', query: '' } },
     finding ? { label: String(finding.n).padStart(2, '0') + ' · ' + finding.title, to: { view: 'finding', finding: String(finding.n) } } : null
   ] satisfies (NavItem | null)[]).filter(Boolean) as NavItem[];
   // The neighbours are labelled by date, never by title: `Btn` is nowrap, and a
@@ -165,45 +173,58 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   );
 
   return (
-    <div style={frameStyle}>
-      <div data-year={event.year} style={{ padding: embedded ? '18px 0 0' : '30px 0 0' }}>
+    <div style={frameStyle} className={'dossier' + (embedded ? ' embedded' : '')}>
+      <div data-year={event.year} style={{ padding: embedded ? '18px 0 0' : '24px 0 0' }}>
         {!embedded && nav}
+        <div className="case-tools file-tools">
+          <div className="segmented" role="group" aria-label="Reading detail">
+            {(['brief', 'full'] as const).map(m => <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'brief' ? 'Brief' : 'Full'}</button>)}
+          </div>
+          <div className="file-actions">
+            <SaveButton id={event.id} />
+            <CopyLink label="Copy link" size="md" to={{ view: 'card', id: event.id, category: 'all', query: '' }} />
+          </div>
+        </div>
 
-        <div style={{ marginTop: 34, display: 'flex', gap: 'clamp(16px,3vw,28px)', alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          {shot.img && (
-            // An <img>, not a background: a background is fetched with the
-            // reader's cookies for Wikimedia, and an anonymous image is not.
-            <div aria-hidden="true" style={{
-              ...frame(event.future), flex: 'none', width: 'clamp(120px,18vw,168px)', aspectRatio: '1 / 1', overflow: 'hidden',
-              filter: PHOTO_FILTER
-            }}>
-              <img src={shot.img} alt="" crossOrigin="anonymous" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
-            </div>
+        <div className="dossier-head">
+          {photo && (
+            <figure className="dossier-pic">
+              <Link to={{ view: 'about', hash: 'photo-' + photo.id }} title="Image credit">
+                <img src={photo.url} data-photo={photo.id} alt={photo.subject} decoding="async" />
+                <span>Image credit <ArrowUpRight size={13} /></span>
+              </Link>
+            </figure>
           )}
-          <div style={{ flex: '1 1 340px', minWidth: 0 }}>
-            <CardTriple event={event} size={embedded ? 'panel' : 'page'} as={embedded ? 'h2' : 'h1'} />
-            {event.firsts && <div style={{ marginTop: 12 }}><First>{event.firsts}</First></div>}
-            <p style={{ margin: '16px 0 0', font: '400 clamp(17px,1.6vw,19.5px)/1.6 ' + SANS, color: ink(3), maxWidth: '56ch', textWrap: 'pretty' }}>{event.summary}</p>
-            <Reading event={event} size="lg" maxWidth="50ch" style={{ margin: '16px 0 0' }} />
-            {basedOn && (
-              <div style={{ margin: '16px 0 0', ...micro(5), textTransform: 'none', letterSpacing: '0.06em', font: '400 13px/1.6 ' + MONO, overflowWrap: 'anywhere' }}>
-                Based on · <a href={basedOn.url} target="_blank" rel="noopener" className="ix" style={{ color: ink(3) }}>{basedOn.publisher || basedOn.title}{basedOn.title && basedOn.publisher ? ', ' + basedOn.title : ''}</a>{basedOn.date ? ' · ' + dayText(basedOn.date) : ''}
-              </div>
-            )}
+          <div className="dossier-name">
+            <div className="overline evidence-date">
+              {event.future ? 'Scenario · ' + event.year + ' · ' + event.confidence : whenOf(event)} <span> / </span> {catLabel(event.category)}
+            </div>
+            <Heading>{event.title}</Heading>
+            <p>{event.summary}</p>
+            {basedOn && <a className="event-source" href={basedOn.url} target="_blank" rel="noopener noreferrer"
+              title={basedOn.title}>{basedOn.publisher || basedOn.title} <ArrowUpRight size={15} /></a>}
+          </div>
+        </div>
+        <div className="dossier-copy">
+          {event.firsts && <div style={{ marginTop: 16 }}><First>{event.firsts}</First></div>}
+          <Reading event={event} size="lg" maxWidth="62ch" style={{ margin: '18px 0 0' }} />
+          <Full>
             <Chips label="Names" items={[...names.people, ...names.orgs]} style={{ marginTop: 16 }} />
             <Chips label="Terms" items={names.terms} style={{ marginTop: 8 }} />
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 18 }}>
-              {!embedded && <Btn tone="loud" to={{ view: 'board', id: event.id, category: 'all', query: '' }}>Open on the board →</Btn>}
-              <CopyLink label="Copy link" size="md" to={embedded ? { view: 'card', id: event.id } : undefined} />
-              {onLeads.length > 0 && <Btn to={{ view: 'lead', id: onLeads[0].lead.id, hash: 'rung-' + (onLeads[0].index + 1) }}>On the lead: {onLeads[0].lead.title} →</Btn>}
-              {machine && !embedded && <Btn to={{ view: 'card', id: event.id, hash: 'machine' }}>Run the original ↓</Btn>}
-            </div>
-          </div>
+          </Full>
+          <nav className="file-jumps" aria-label="In this file">
+            {!embedded && <Link to={{ view: 'board', id: event.id, category: 'all', query: '' }}>
+              <Network size={16} /> View connections
+            </Link>}
+            {machine && !embedded && <Link to={{ hash: 'machine' }}>Run the original <ArrowDown size={15} /></Link>}
+            {onLeads.length > 0 && <Link to={{ view: 'lead', id: onLeads[0].lead.id, hash: 'rung-' + (onLeads[0].index + 1) }}>Case file <ArrowUpRight size={15} /></Link>}
+            {!!sources.length && !embedded && <Link to={{ hash: 'sources' }}>Sources ({sources.length}) <ArrowDown size={15} /></Link>}
+          </nav>
         </div>
       </div>
 
       {detail.length > 0 && (
-        <Section id="file" eyebrow="The file" title="What happened, at length" count={detail.length + (detail.length === 1 ? ' paragraph' : ' paragraphs')}>
+        <Section id="file" title="What happened">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '68ch' }}>
             <p style={{ margin: 0, font: '400 clamp(16.5px,1.3vw,17.5px)/1.68 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{detail[0]}</p>
             {detail.length > 1 && (
@@ -225,13 +246,13 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {machine && <MachineSection machine={machine} embedded={embedded} />}
 
       {figures.length > 0 && (
-        <Section id="figures" eyebrow="The figures" title="By the numbers" count={figures.length + (figures.length === 1 ? ' figure' : ' figures')}>
+        <Section id="figures" title="By the numbers" count={figures.length + (figures.length === 1 ? ' figure' : ' figures')}>
           <Figures figures={figures} />
         </Section>
       )}
 
       {onLeads.length > 0 && (
-        <Section id="leads" eyebrow="Leads" title={onLeads.length === 1 ? 'A rung on one lead' : 'A rung on ' + onLeads.length + ' leads'}>
+        <Section id="leads" title="Related case files">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             {onLeads.map(({ lead, index, rung }) => {
               const prevR = lead.rungs[index - 1];
@@ -258,7 +279,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {asked.length > 0 && (
-        <Section id="questions" eyebrow="Plain questions" title={asked.length === 1 ? 'A question this card helps answer' : 'Questions this card helps answer'}>
+        <Section id="questions" title="Related questions">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {asked.map(({ question, note }) => (
               <li key={question.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -271,7 +292,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {checked.length > 0 && (
-        <Section id="checks" eyebrow="Headline checks" title={checked.length === 1 ? 'A headline checked against this card' : 'Headlines checked against this card'}>
+        <Section id="checks" title="Headline checks">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {checked.map(({ check, note }) => (
               <li key={check.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -284,7 +305,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {foretold.length > 0 && (
-        <Section id="said-in-advance" eyebrow="Said in advance" title={foretold.length === 1 ? 'A prediction this card bears on' : 'Predictions this card bears on'}>
+        <Section id="said-in-advance" title="Past predictions">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {foretold.map(({ prediction, note }) => (
               <li key={prediction.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -298,7 +319,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {pledged.length > 0 && (
-        <Section id="promises-made" eyebrow="Promises made" title={pledged.length === 1 ? 'A promise this card bears on' : 'Promises this card bears on'}>
+        <Section id="promises-made" title="Promises">
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {pledged.map(({ pledge, note }) => (
               <li key={pledge.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -312,7 +333,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {strings > 0 && (
-        <Section id="strings" eyebrow="Connect the dots" title="What it came from, and what it led to" count={strings + (strings === 1 ? ' string' : ' strings')}>
+        <Section id="strings" title="Connections" count={strings + (strings === 1 ? ' string' : ' strings')}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(16px,3vw,32px)' }}>
             <div>
               <Eyebrow tier="section" dim style={{ marginBottom: 10 }}>Came from</Eyebrow>
@@ -347,8 +368,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           duplicate id the moment both are, with `:target` free to take the
           hidden one. */}
       {roads.length > 0 && roads[0].length > 1 && (
-        <Section id="road" eyebrow="The road here" title="In the board’s own words" count={roads.length + (roads.length === 1 ? ' road' : ' roads') + ' · ' + roads[0].length + ' hops at the longest'}>
-          <Brief><FullOnly label="The road here, hop by hop, in the board's own claim verbs" /></Brief>
+        <Section id="road" title="Earlier connections" count={roads.length + (roads.length === 1 ? ' road' : ' roads') + ' · ' + roads[0].length + ' hops at the longest'}>
+          <Brief><FullOnly label="See the paths to this event" /></Brief>
           <Full>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '7px 9px' }}>
             <Ref event={roads[0][0].from} to={{ view: 'card', id: roads[0][0].from.id }} />
@@ -378,7 +399,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {!event.future && (
-        <Section id="sources" eyebrow="Read the sources" title="What the sources say" count={strength.total + (strength.total === 1 ? ' source' : ' sources') + (strength.supporting ? ' · ' + strength.supporting + ' quoted in support' : '')}>
+        <Section id="sources" title="Sources" count={strength.total + (strength.total === 1 ? ' source' : ' sources') + (strength.supporting ? ' · ' + strength.supporting + ' quoted in support' : '')}>
           {/* The source the card is based on is read in either mode, so it is
               rendered once and heads the list; the others are the surplus. */}
           {basedOn ? <SourceBlock src={basedOn} event={event} page={shot} /> : <div style={micro(5)}>No source on this entry.</div>}
@@ -397,7 +418,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {event.future && (
-        <Section id="scenario" eyebrow="A scenario" title="Not a record">
+        <Section id="scenario" title="About this scenario">
           <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '60ch' }}>
             Everything past {NOW} is a scenario. It carries a confidence rather than a citation, and the year is a placeholder — read the confidence, not the date. Whether anything on the board argues for it is shown above.
           </p>
@@ -406,7 +427,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
 
       {/* How to cite it: the credit the licence asks for, written out. */}
       {!embedded && (
-        <Section id="cite" eyebrow="On the record" title="Cite this card">
+        <Section id="cite" title="Cite this event">
           <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '72ch', overflowWrap: 'anywhere' }}>{citation(event, kept)}</p>
           <pre tabIndex={0} aria-label="The citation as BibTeX" style={{ margin: '14px 0 0', padding: '12px 14px', font: '400 13.5px/1.6 ' + MONO, color: ink(3), background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 2, overflowX: 'auto', maxWidth: '100%' }}>{bibtex(event, kept)}</pre>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
@@ -425,7 +446,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
         <Section>
           {kept && (
             <p style={{ margin: embedded ? 0 : '0 0 20px', font: '400 13.5px/1.65 ' + MONO, color: ink(4), maxWidth: '72ch', textWrap: 'pretty' }}>
-              Filed on the board on {dayOf(kept.filed)}{kept.changed !== kept.filed ? <>; last revised on {dayOf(kept.changed)}</> : null}.{' '}
+              Added {dayOf(kept.filed)}{kept.changed !== kept.filed ? <> · revised {dayOf(kept.changed)}</> : null}.{' '}
               <Link to={{ view: 'latest', hash: 'changes' }} className="ix-ref" style={{ color: ink(2) }}>What changed lately →</Link>
             </p>
           )}

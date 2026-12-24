@@ -1,5 +1,6 @@
 import React from 'react';
-import { accent, catHue, catLabel, fade } from '../../lib/data';
+import { accent, catHue, catLabel, fade, whenOf } from '../../lib/data';
+import { photoOf } from '../../lib/wiki';
 import { CARD_PHOTO_FILTER, DUR, EASE, MANILA, MONO, PAPER, RED, SERIF, paperInk } from '../../lib/styles';
 import type { Event, Metrics, Node } from '../../lib/types';
 
@@ -11,6 +12,7 @@ export const isCard = (t: EventTarget | null): t is HTMLElement => t instanceof 
    lit / subject / raised state flipped renders again. */
 export interface CardProps {
   node: Node;
+  compact?: boolean;
   m: Metrics;
   img: string;
   lit: boolean;
@@ -25,7 +27,7 @@ export interface CardProps {
   onHover: (id: string | null) => void;
   onFocusCard: (id: string) => void;
 }
-export const Card = React.memo(function Card({ node, m, img, lit, subject, raised, hoverable, tabbable, laneTop, onClick, onHover, onFocusCard }: CardProps) {
+export const Card = React.memo(function Card({ node, m, compact, img, lit, subject, raised, hoverable, tabbable, laneTop, onClick, onHover, onFocusCard }: CardProps) {
   const e = node.event;
   const f = fade(e.year);
   return (
@@ -33,6 +35,7 @@ export const Card = React.memo(function Card({ node, m, img, lit, subject, raise
       type="button"
       id={'card-' + e.id}
       data-card={e.id}
+      title={e.title}
       tabIndex={tabbable ? 0 : -1}
       aria-label={e.year + ', ' + catLabel(e.category) + ', ' + e.title}
       onClick={() => onClick(e)}
@@ -51,7 +54,14 @@ export const Card = React.memo(function Card({ node, m, img, lit, subject, raise
         opacity: lit ? 1 : 0.2, zIndex: raised ? 12 : 2
       }}
     >
-      <span style={{
+      {compact ? <span className={'map-print' + (e.future ? ' future' : '') + (subject ? ' subject' : '')}>
+        <i className="pin" aria-hidden="true" />
+        <span className={'map-photo' + (img ? '' : ' no-photo')}>
+          {img ? <img src={img} data-photo={photoOf(e.id)?.id} alt="" draggable="false" loading="lazy" decoding="async" /> : e.future ? 'What if?' : e.year}
+        </span>
+        <span className="map-topic"><b>{e.future ? 'Scenario' : whenOf(e)}</b>{e.future ? e.confidence : catLabel(e.category)}</span>
+        <span className="map-card-title" style={{ fontSize: m.titlePx }}>{e.title}</span>
+      </span> : <span style={{
         display: 'flex', flexDirection: 'column', position: 'relative', boxSizing: 'border-box',
         width: '100%', height: '100%', overflow: 'hidden',
         background: e.future ? MANILA : PAPER, borderRadius: 1,
@@ -107,7 +117,7 @@ export const Card = React.memo(function Card({ node, m, img, lit, subject, raise
             {e.future ? 'Scenario · ' + (e.confidence || 'Uncertain') : catLabel(e.category)}
           </span>
         )}
-      </span>
+      </span>}
     </button>
   );
 });

@@ -1,0 +1,40 @@
+.dossier { overflow-wrap: anywhere; }
+.file-tools, .file-actions, .file-jumps, .file-jumps a { display: flex; align-items: center; gap: 12px; }
+.file-tools { justify-content: space-between; margin-block: 20px 36px; }
+.file-tools .segmented button { padding: 8px 15px; }
+.dossier-head { display: flex; gap: clamp(24px, 4vw, 46px); align-items: flex-start; }
+.dossier-pic {
+  flex: none; width: clamp(165px, 21vw, 223px); margin: 0 0 12px;
+  padding: 10px 10px 0; background: #e8dfcc url('/fiber.webp'); background-blend-mode: soft-light;
+  color: #24211b; transform: rotate(-2.2deg);
+  box-shadow: 0 2px 6px #0009, 2px 10px 26px #0007;
+}
+.dossier-pic img {
+  display: block; width: 100%; aspect-ratio: 1.15; object-fit: cover; object-position: center 26%; filter: grayscale(1) sepia(.17);
+  background: #dad3c4;
+}
+.dossier-pic a { display: block; }
+.dossier-pic span { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 13px; padding: 7px 0; }
+.dossier-pic a:hover span { text-decoration: underline; }
+.dossier-name :is(h1,h2) { font: 700 clamp(38px, 4.65vw, 56px)/1.03 var(--display); margin: 0; text-wrap: balance; }
+.dossier-name p { margin: 14px 0 9px; font-size: clamp(17px, 1.56vw, 20px); line-height: 1.5; max-width: 60ch; color: #dedad3; text-wrap: pretty; }
+.dossier-copy { padding-top: 6px; }
+.file-jumps { gap: 14px 22px; margin-top: 20px; flex-wrap: wrap; }
+.file-jumps a { gap: 7px; font-weight: 500; font-size: 15px; }
+.file-jumps svg { color: #ff6c5e; }
+.file-jumps a:hover { text-decoration: underline; }
+.dossier.embedded .dossier-name h2 { font-size: 33px; }
+.dossier.embedded .dossier-head { flex-direction: column; }
+.dossier.embedded .dossier-pic { width: 130px; }
+.dossier.embedded .file-tools { flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .file-tools { margin: 17px 0 28px; gap: 8px; flex-wrap: wrap; }
+  .file-actions { gap: 8px; }
+  .file-tools .segmented button { padding-inline: 10px; }
+  .dossier-head { display: block; }
+  .dossier-pic { float: right; width: clamp(92px, 25vw, 139px); padding: 6px 6px 0; margin: 0 0 12px 19px; transform: rotate(2deg); }
+  .dossier-pic span { font-size: 11px; padding: 4px 0; }
+  .dossier-name p { clear: both; padding-top: 8px; }
+  .dossier-name .overline { font-size: 11px; }
+  .file-jumps { gap: 10px 16px; }
+}

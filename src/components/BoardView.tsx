@@ -3,10 +3,12 @@ import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerE
 import { THREADS, TICKS, FIRST, NOW, CATEGORIES, accent, buildChain, catHue, yearAtFraction } from '../lib/data';
 import { PAD, metrics, layout, stringPath, inTime, seek, firstInView } from '../lib/layout';
 import type { Aim, Move } from '../lib/layout';
+import { columnDates, columnMetrics, columns, rowCount } from '../lib/columns';
+import { BoardTools } from './board/BoardTools';
 import { leadById } from '../lib/leads';
 import { leadChain, leadInFull } from '../lib/bodies/leads';
 import { useMode } from '../lib/mode';
-import { BOARD_GROUND, MONO, RED_LIT, CYAN, SERIF, DUR, EASE, FADE, STATE, micro } from '../lib/styles';
+import { MONO, RED_LIT, CYAN, DUR, EASE, FADE, STATE, micro } from '../lib/styles';
 import { Btn, Empty, RouteProvider } from './kit';
 import { panDuration, panPosition, rubberBand, sheetClaims } from '../lib/motion';
 import type { Claim } from '../lib/motion';
@@ -20,10 +22,6 @@ import { keyOf, patchOf, saidOf } from './board/walk';
 import { SHEET_TAIL, SHEET_TRANSITION, settle } from './board/sheet';
 import { useFrameBox, useShellHeight } from './board/frame';
 import type { SheetDrag, Stop } from './board/sheet';
-
-/** Whether focus came by keyboard: the browser's own judgement, which a click
- *  does not meet. A browser that cannot answer is taken to be a mouse. */
-const byKeyboard = (el: Element): boolean => { try { return el.matches(':focus-visible'); } catch { return false; } };
 
 /** The keys that walk the wall, and where each one goes (layout.ts). */
 const MOVES: Partial<Record<string, Move>> = {
@@ -81,7 +79,9 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const [fileOpen, setFileOpen] = useState(false);
   const [, setMode] = useMode();
 
-  const m = useMemo(() => metrics(box.h, box.w), [box.h, box.w]);
+  const [grouped, setGrouped] = useState(false);
+  const rows = rowCount(box.h);
+  const m = useMemo(() => grouped ? metrics(box.h, box.w) : columnMetrics(box.h, box.w), [box.h, box.w, grouped]);
   // In brief the wall shows its landmarks and whatever the reader has open: the
   // pinned card, the card or clue the address names, and every card on a walked
   // chain — all of it, from the first step, so stepping never re-lays the board.
@@ -98,12 +98,16 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   // of the frame from the board; on a narrow one it is a sheet and takes none.
   const railMode = box.w >= 900;
   const RAIL_W = railMode ? (fileOpen ? Math.min(760, Math.round(box.w * 0.58)) : Math.min(440, Math.round(box.w * 0.36))) : 0;
-  const board3 = useMemo(() => layout(visible, m), [visible, m]);
+  const board3 = useMemo(() => grouped ? layout(visible, m) : columns(visible, m, rows), [visible, m, rows, grouped]);
+  const dates = useMemo(() => grouped ? [] : columnDates(board3.nodes, rows), [grouped, board3, rows]);
+  const bands = useMemo(() => grouped ? THREADS : Array.from({ length: rows }, (_, i) =>
+    ({ id: String(i), label: 'Row ' + (i + 1) })), [grouped, rows]);
   const positions = useMemo(() => Object.fromEntries(board3.nodes.map((n) => [n.event.id, n])), [board3]);
   // The wall in order of time, for the keyboard; and lane by lane, for the
   // groups a screen reader names.
   const order = useMemo(() => inTime(board3.nodes), [board3.nodes]);
-  const lanes = useMemo(() => THREADS.map((t) => board3.nodes.filter((n) => n.event.thread === t.id)), [board3.nodes]);
+  const lanes = useMemo(() => bands.map((t, i) => board3.nodes.filter(n => grouped
+    ? n.event.thread === t.id : Math.floor((n.top - m.ruler) / m.lane) === i)), [bands, board3.nodes, grouped, m]);
 
   // The wall is one Tab stop, not one per card: the card the reader last
   // focused, pinned or stepped to, and until there is one, the first card in
@@ -118,8 +122,6 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   followView.current = !chosen;
   // The year and place a run of ↑ ↓ began at, and the card it last landed on.
   const aim = useRef<(Aim & { at: string }) | null>(null);
-  // Whether a card holds keyboard focus: the hint then names the keys.
-  const [keyed, setKeyed] = useState(false);
 
   // A string is coloured by the category of the event it leaves — the kind of thing
   // that did the causing — so the web reads as a mix of forces, not one red tangle.
@@ -134,11 +136,11 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
         // A string into a scenario is drawn dashed, like every manila element:
         // it argues for something that has not happened.
         future: !!(dst && dst.future),
-        tone: accent(cat, 0),
-        lit: 'oklch(0.88 0.17 ' + catHue(cat) + ')',
+        tone: grouped ? accent(cat, 0) : '#e83d33',
+        lit: grouped ? 'oklch(0.88 0.17 ' + catHue(cat) + ')' : '#ff8274',
         ...stringPath(positions[l.from], positions[l.to], m.gutter)
       };
-    }), [graph.edges, graph.index, positions, m.gutter]);
+    }), [graph.edges, graph.index, positions, m.gutter, grouped]);
 
   const current = chain && chain.length ? chain[Math.min(step, chain.length - 1)] : null;
   const chainIds = chain ? [...new Set(chain.flatMap((s) => [s.from, s.to]))] : null;
@@ -292,8 +294,12 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const centre = useCallback((stepData: Step | null) => {
     if (!stepData) return;
     const at = middleOf(stepData.to);
-    if (at) panTo(at.left, at.top ?? undefined);
-  }, [middleOf, panTo]);
+    if (!at) return;
+    const a = positions[stepData.from], b = positions[stepData.to];
+    const room = (scroller.current?.clientWidth || 0) - railInset.current;
+    const fits = a && b && Math.abs(b.x - a.x) + m.cardW + 36 <= room;
+    panTo(fits ? (a.x + b.x - room) / 2 : at.left, at.top ?? undefined);
+  }, [middleOf, panTo, positions, m.cardW]);
 
   /** A card that takes keyboard focus must be in view. Tab lets the browser
    *  scroll it into the frame, but not out from under the rail or the sheet;
@@ -496,8 +502,10 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   // of the frame.
   const headYear = useRef<number | null>(null);
   const wasFull = useRef<boolean>(full);
+  const wasGrouped = useRef(grouped);
   useEffect(() => {
-    if (wasFull.current === full) return;
+    if (wasFull.current === full && wasGrouped.current === grouped) return;
+    wasGrouped.current = grouped;
     wasFull.current = full;
     const el = scroller.current;
     if (!el) return;
@@ -508,7 +516,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
       el.scrollLeft = Math.max(0, board3.xOf(headYear.current) - Math.min(el.clientWidth * 0.4, 380));
       onScroll();
     }
-  }, [full]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [full, grouped]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Filtering a 4200px board to five cards used to leave you staring at empty
   // cork, with the results somewhere off-screen. Changing a filter now pans to
@@ -560,7 +568,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
       // The search field owns its own keys, and so does the header's sheet.
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
-      if (t && t.closest && t.closest('[role="dialog"]')) return;
+      if (t && t.closest && t.closest('dialog, [role="dialog"]')) return;
       if (e.key === 'Escape') {
         // One layer per press: the file, then a chain, then a pinned card, then a preview.
         if (fileOpen) { setFileOpen(false); return; }
@@ -752,9 +760,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     : openId
       ? 'Card selected · ' + ((graph.adjacency[openId] || []).length) + ' strings attached'
       : graph.edges.length + ' strings · click a card for what led to it and what followed';
-  // A card reached by keyboard: Tab no longer goes card to card, so the hint
-  // says what does. Shown, not spoken — the wall's description says it once.
-  const wallKeys = keyed && !chain ? ' · ← → ↑ ↓ to move · Enter to open' : '';
+
 
   const panelOpen = !!(current || openId);
   // The room past the wall's end is kept while anything is open, and given
@@ -1044,49 +1050,17 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
         padding: '0 clamp(10px,1.6vw,20px) 6px', boxSizing: 'border-box'
       }}
     >
-      {/* The status row. One line, always: the hint changes with every hover,
-          and if this row could wrap, the board below would re-measure and jump
-          on each one. The hint ellipsises and the legend scrolls instead. */}
-      <div style={{ flex: 'none', paddingTop: 9 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'nowrap', minWidth: 0, marginBottom: 10 }}>
-          <h1 style={{ margin: 0, font: '400 clamp(16px,1.7vw,21px)/1 ' + SERIF, letterSpacing: '-0.02em', whiteSpace: 'nowrap', flex: 'none' }}>The board</h1>
-          <span style={{ ...micro(chain ? 3 : 5), color: chain ? RED_LIT : undefined, flex: '0 1 auto', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{hint + wallKeys}</span>
-          {/* The hint above changes with every hover, and a live region on it
-              read each one aloud. This one speaks only for what the reader
-              chose — a card pinned, a chain begun, a step along it — never for
-              a pointer passing. A step is said as where it landed, in place of
-              the hint, and said whole: one step's words begin, and often end,
-              as the last step's did, and some screen readers read out only
-              the words that changed. */}
-          <span className="sr-only" aria-live="polite" aria-atomic="true">{chain ? (said ?? hint) : pinned ? hint : ''}</span>
-          {/* What the keys do, as the wall's description: given with the
-              wall's name as focus comes onto it, not with every card. Moving
-              between cards says only the card, and the thread when it changes
-              (each lane is a group named for its thread). */}
-          <span id="wall-keys" hidden>
-            Arrow keys move between cards: left and right through a thread in order of year, up and down to the
-            thread above or below. Home and End go to the first and last card, and Enter opens one. While a chain is
-            walked, left and right step along it.
-          </span>
-          <span style={{ flex: 1 }} />
-          <div style={{
-            display: 'flex', gap: box.w < 820 ? 10 : 14, alignItems: 'center', minWidth: 0, flex: '0 1 auto',
-            flexWrap: 'nowrap', overflowX: 'auto', overflowY: 'hidden', maxWidth: '100%', scrollbarWidth: 'none'
-          }}>
-            <span style={{ ...micro(5), flex: 'none' }}>Colour is the category · lanes are the threads</span>
-            {CATEGORIES.map((c) => (
-              <span key={c.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flex: 'none', ...micro(5), letterSpacing: '0.14em' }}>
-                <span style={{ width: 7, height: 7, borderRadius: '50%', display: 'inline-block', background: accent(c.id, 0) }} />
-                {c.label}
-              </span>
-            ))}
-          </div>
-          <span style={{ ...micro(0.5), letterSpacing: '0.18em', display: 'inline-flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap' }}>
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: CYAN, opacity: 0.8 }} />
-            {viewport[0]} — {viewport[1]}
-          </span>
-        </div>
-      </div>
+      <BoardTools dates={viewport} count={visible.length} grouped={grouped} onGroup={setGrouped}
+        jump={year => {
+          if (chain || pinned) leave();
+          const target = order.find(n => n.event.year >= year) || order.at(-1);
+          if (target) { setStop(target.event.id); panTo(Math.max(0, target.x - m.cardW * .78), padY.current); }
+        }} />
+      <span className="sr-only" aria-live="polite" aria-atomic="true">{chain ? (said ?? hint) : pinned ? hint : ''}</span>
+      <span id="wall-keys" hidden>
+        Arrow keys move between cards. Home and End go to the first and last card.
+        Enter opens a card. Left and right move along an open connection.
+      </span>
 
       <div ref={frameRef} style={{ position: 'relative', flex: 1, minHeight: 0, overflow: 'clip' }}>
         <div
@@ -1098,7 +1072,6 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
           style={{
             position: 'absolute', inset: 0, overflowX: 'auto', overflowY: m.fits ? 'hidden' : 'auto',
             border: '1px solid rgba(243,240,234,0.12)', borderRadius: 3, touchAction: m.fits ? 'pan-x' : 'auto',
-            background: BOARD_GROUND
           }}
         >
           <div style={{ width: board3.width, minWidth: '100%', height: board3.height + 2 * padY.current, paddingTop: padY.current, boxSizing: 'border-box' }}>
@@ -1107,8 +1080,6 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
             aria-label="The wall"
             aria-describedby="wall-keys"
             onKeyDown={onWallKey}
-            onFocus={(e) => setKeyed(isCard(e.target) && byKeyboard(e.target))}
-            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setKeyed(false); }}
             style={{ position: 'relative', width: board3.width, height: board3.height, minWidth: '100%' }}
           >
             {/* The lanes' ground and labels, for the eye: a screen reader has
@@ -1117,26 +1088,27 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
                 has been given at its end, and is what makes the canvas that
                 much wider. */}
             <div ref={lanesRef} style={{ position: 'absolute', left: 0, top: 0 }}>
-            {THREADS.map((thread, i) => (
+            {bands.map((thread, i) => (
               <div key={thread.id} aria-hidden="true" style={{
                 position: 'absolute', left: 0, top: m.ruler + i * m.lane, width: groundW, height: m.lane,
-                borderTop: '1px solid rgba(243,240,234,0.07)',
-                background: i % 2 ? 'rgba(243,240,234,0.012)' : 'transparent'
+                borderTop: grouped ? '1px solid rgba(243,240,234,0.07)' : undefined,
+                background: grouped && i % 2 ? 'rgba(243,240,234,0.012)' : 'transparent'
               }}>
                 {/* The lane's label: pinned to the frame's left edge as the wall
                     pans, and riding with its lane as the wall scrolls. */}
-                <div style={{
+                {grouped && <div style={{
                   position: 'sticky', left: 7, top: 0, display: 'inline-block', marginTop: 2, zIndex: 6, pointerEvents: 'none',
                   maxWidth: 'min(46vw,168px)', padding: '3px 7px', borderRadius: 2,
                   background: 'rgba(10,10,11,0.82)', border: '1px solid rgba(243,240,234,0.14)',
                   color: 'rgba(243,240,234,0.72)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                   font: '500 ' + (m.k < 0.55 ? 7.5 : 8.5) + 'px/1.3 ' + MONO, letterSpacing: '0.13em', textTransform: 'uppercase'
-                }}>{thread.label}</div>
+                }}>{thread.label}</div>}
               </div>
             ))}
             </div>
 
-            {TICKS.map((year) => (
+            {dates.map(d => <div className="map-date" key={d.x} style={{ left: d.x }}>{d.label}</div>)}
+            {grouped && TICKS.map((year) => (
               <div key={year}>
                 <div style={{
                   position: 'absolute', left: board3.xOf(year), top: m.ruler - 6, width: 1, height: board3.height - m.ruler + 6,
@@ -1149,14 +1121,13 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
             ))}
 
             <div style={{
-              position: 'absolute', left: board3.xOf(NOW), top: m.ruler - 6, width: Math.max(0, board3.width - board3.xOf(NOW)),
+              position: 'absolute', left: board3.xOf(NOW + 1), top: m.ruler - 6, width: Math.max(0, board3.width - board3.xOf(NOW + 1)),
               height: board3.height - m.ruler + 6, borderLeft: '1px dashed rgba(243,240,234,0.35)',
               background: 'linear-gradient(90deg,rgba(243,240,234,0.035),transparent 60%)', pointerEvents: 'none'
             }} />
 
-            {/* The strings sit ABOVE the resting cards. A card only rises over them
-                when it is the one being read (zIndex 12). */}
-            <svg style={{ position: 'absolute', inset: 0, width: board3.width, height: board3.height, overflow: 'visible', pointerEvents: 'none', zIndex: 4 }}>
+            {/* Keep unselected strings beneath readable captions. */}
+            <svg style={{ position: 'absolute', inset: 0, width: board3.width, height: board3.height, overflow: 'visible', pointerEvents: 'none', zIndex: grouped ? 4 : 1 }}>
               <defs>
                 {CATEGORIES.map((c) => (
                   <marker key={c.id} id={'tip-' + c.id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
@@ -1167,6 +1138,9 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
               {strings.map((s) => {
                 const onChain = chain ? (chainIds!.includes(s.from) && chainIds!.includes(s.to)) : (active && (s.from === focusId || s.to === focusId));
                 const isStep = current && ((current.from === s.from && current.to === s.to) || (current.from === s.to && current.to === s.from));
+                // Long cross-era links would cover dozens of unrelated entries.
+                // Reveal their full path when either end is being inspected.
+                if (!grouped && !onChain && Math.abs(positions[s.to].x - positions[s.from].x) > m.gap * 4.5) return null;
                 return <StringPath key={s.id} s={s} strong={!!(isStep || (!chain && onChain))} onChain={!!onChain} dim={!!active} />;
               })}
               {/* The ladder: a lead's rungs joined in order, in the lead's hue,
@@ -1196,7 +1170,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
 
             {strings.filter((s) => current
               ? (current.from === s.from && current.to === s.to) || (current.from === s.to && current.to === s.from)
-              : active && (s.from === focusId || s.to === focusId)
+              : grouped && active && (s.from === focusId || s.to === focusId)
             ).map((s) => (
               // The claim rides its string, above every card — a raised card
               // sits at 12, and a tag half-hidden behind it reads as a typo.
@@ -1205,7 +1179,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
                 zIndex: 14, pointerEvents: 'none', background: '#efe9da', color: '#17161a',
                 border: '1px solid rgba(23,22,26,0.3)', boxShadow: '0 5px 12px rgba(0,0,0,0.5)', padding: '4px 7px',
                 borderLeft: '3px solid ' + s.tone,
-                font: '400 9px/1 ' + MONO, letterSpacing: '0.13em', textTransform: 'uppercase', whiteSpace: 'nowrap',
+                font: '500 12px/1.3 ' + MONO, textAlign: 'center', maxWidth: 200,
                 animation: FADE
               }}>{s.claim}</div>
             ))}
@@ -1213,7 +1187,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
             {/* The cards, lane by lane: each lane a group named for its thread,
                 so a screen reader names the thread as the keyboard crosses into
                 it, and only the card while it moves along one. */}
-            {THREADS.map((thread, i) => {
+            {bands.map((thread, i) => {
               const laneTop = m.ruler + i * m.lane;
               return (
                 <div
@@ -1227,6 +1201,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
                       <Card
                         key={e.id}
                         node={node}
+                        compact={!grouped}
                         m={m}
                         img={media(e).img}
                         lit={!active || active.includes(e.id)}

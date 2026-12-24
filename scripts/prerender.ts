@@ -14,7 +14,7 @@ import { VIEWS } from '../src/lib/views';
 import { pages } from '../src/lib/pages';
 import { chunkOf } from '../src/components/viewChunks';
 import type { Carried } from '../src/lib/papers';
-import type { Check, EventRaw, Finding, Lead, Org, PageMeta, Person, Prediction, Question, Route, Term, WikiCache, WikiPage } from '../src/lib/types';
+import type { Check, EventRaw, Finding, Lead, Org, PageMeta, Person, Prediction, Question, Route, Term, WikiCache } from '../src/lib/types';
 import { VERDICTS } from '../src/lib/checks';
 import { SHARE_H, SHARE_W, writeShareImages } from './share-images';
 import type { ShareImage } from './share-images';
@@ -215,6 +215,12 @@ function page(route: Route, html: string, meta: PageMeta, media: WikiCache, pape
   const own = clientOnly ? BOARD_SRC : (chunkOf(route.view) || { src: '' }).src;
   const entries = route.view === 'corrections' ? 1 : route.view === 'register' ? Number(route.id) : 0;
   const named = [...new Set([...(own ? preloadsOf(own) : []), ...(entries ? preloadsOf(REGISTER_SRC + entries) : [])])];
+  // Styles imported by a lazy route belong in its initial HTML as well.
+  // Otherwise the prerender would be unstyled until hydration.
+  if (own) {
+    const styles = new Set([...reach(own)].filter(k => !SHIPPED.has(k)).flatMap(k => MANIFEST[k].css || []));
+    for (const css of styles) out = out.replace('</head>', '  <link rel="stylesheet" crossorigin href="' + BASE + css + '">\n  </head>');
+  }
   if (named.length) out = out.replace('</head>', named.map((f) => '  <link rel="modulepreload" crossorigin href="' + BASE + f + '">\n').join('') + '  </head>');
   out = out.replace('<div id="root"></div>', '<div id="root">' + html + '</div>');
   return out;
@@ -226,28 +232,6 @@ function routeToPath(route: Route): string {
   return v.path.split('/').map((seg) => (seg[0] === ':' ? enc(route[seg.slice(1) === 'finding' ? 'finding' : 'id']) : seg)).join('/') + '/';
 }
 
-/* The board is the one page the server does not render as itself: a crawler
-   gets the static listing, and the canvas is drawn fresh in the browser. That
-   listing reads no photograph, so the board used to ship with no inline block
-   at all — the wall painted hatched, and the 120KB cache raced the 44KB canvas
-   chunk to fill it in. The board's own subset is therefore built here, from
-   the same events, cache and fallbacks the rest of this file already holds:
-   every title a card can illustrate, images only, no extracts.
-
-   It is a projection of data that must exist. If it comes out empty the cache
-   has gone missing and the whole wall would be hatched, so the build stops
-   rather than shipping it. */
-function boardMedia(): WikiCache {
-  const out: WikiCache = {};
-  for (const e of events) {
-    for (const title of [e.wikiTitle, fallbacks[e.id]]) {
-      if (title && cache[title] && cache[title].img) out[title] = { img: cache[title].img } as WikiPage;
-    }
-  }
-  return out;
-}
-const BOARD_MEDIA = boardMedia();
-
 /* Every page but the front page draws from a chunk of its own
    (src/components/viewChunks.ts), and the board's canvas is one too. A page
    that named only the main script and React had its chunk asked for after both
@@ -255,7 +239,7 @@ const BOARD_MEDIA = boardMedia();
    source became and what each file imports, so a page names its chunk and
    every file the chunk needs that the main script does not already bring, and
    the browser fetches them all at once. The manifest is read here, not shipped. */
-interface ManifestEntry { file: string; imports?: string[]; isEntry?: boolean }
+interface ManifestEntry { file: string; css?: string[]; imports?: string[]; isEntry?: boolean }
 const MANIFEST = JSON.parse(await readFile(join(dist, '.vite', 'manifest.json'), 'utf8')) as Record<string, ManifestEntry>;
 const reach = (key: string, out: Set<string> = new Set()): Set<string> => {
   if (!MANIFEST[key] || out.has(key)) return out;
@@ -275,19 +259,12 @@ function preloadsOf(src: string): string[] {
 const BOARD_SRC = 'src/components/BoardView.tsx';
 /** A page of the corrections register, as the manifest names it, but for its number (scripts/split-events.ts). */
 const REGISTER_SRC = 'data/corrections.json?page=';
-if (!Object.keys(BOARD_MEDIA).length) throw new Error('prerender: no photographs for the board — is public/wiki-cache.json missing?');
+
 
 let n = 0;
 for (const path of routes) {
   const { html, route, meta, media: used, papers } = render(BASE + path, cache);
-  // A page that touched many entries — the archive, the plates — only needs
-  // their photographs; the extracts are for a card's own page.
-  const media: WikiCache = route.view === 'board'
-    ? BOARD_MEDIA
-    : Object.keys(used).length > 12
-      ? Object.fromEntries(Object.entries(used).map(([k, v]) => [k, { img: v.img || '' } as WikiPage]))
-      : used;
-  const out = page(route, html, meta, media, papers);
+  const out = page(route, html, meta, used, papers);
   const dir = join(dist, path);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'index.html'), out);

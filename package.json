@@ -19,6 +19,7 @@
     "gen:feed": "tsx scripts/gen-feed.ts"
   },
   "dependencies": {
+    "lucide-react": "^1.96.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

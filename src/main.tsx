@@ -19,7 +19,7 @@ const root = document.getElementById('root') as HTMLElement;
 // old-form ?view= address names a different page than the one served: the
 // server rendered neither, so such a page is drawn afresh, not hydrated.
 const q = new URLSearchParams(window.location.search);
-const refined = q.has('cat') || q.has('q') || q.has('view');
+const refined = ['cat', 'q', 'view', 'era', 'id', 'clue', 'order'].some(key => q.has(key));
 const prerendered = root.hasChildNodes() && !refined && !document.documentElement.hasAttribute('data-client-render');
 if (prerendered) {
   const hydrate = () => hydrateRoot(root, <App />, {
@@ -69,7 +69,7 @@ if (prerendered) {
 const WARM = ['pointerover', 'focusin', 'touchstart'] as const;
 const warm = (e: Event) => {
   const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
-  if (!(a instanceof HTMLAnchorElement) || a.origin !== window.location.origin) return;
+  if (!(a instanceof HTMLAnchorElement) || a.origin !== window.location.origin || a.hasAttribute('data-preview')) return;
   const to = parse(a.pathname, a.search, a.hash);
   if (!papersVersion() && !hasPapers(to)) loadPapers().catch(() => {});
   const own = chunkOf(to.view);

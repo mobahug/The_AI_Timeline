@@ -1,3 +1,5 @@
+import { SaveButton } from './Drawer';
+import { photoOf } from '../lib/wiki';
 import React from 'react';
 import type { CSSProperties } from 'react';
 import type { Adjacent, Event, Graph, Media, Step } from '../lib/types';
@@ -101,7 +103,7 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
           <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
             {shot.img && (
               <div aria-hidden="true" style={{ flex: 'none', width: 84, height: 84, ...frame(card.future), overflow: 'hidden', filter: PHOTO_FILTER }}>
-                <img src={shot.img} alt="" crossOrigin="anonymous" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={shot.img} alt="" data-photo={photoOf(card.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
               </div>
             )}
             <div style={{ flex: '1 1 240px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -205,15 +207,15 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
               card to card made the panel a different shape every time. */}
           {shot.img && (
             <div aria-hidden="true" style={{
-              flex: 'none', width: 112, height: 112, margin: '16px 0 0 16px', ...frame(focus.future), overflow: 'hidden',
+              flex: 'none', width: 105, height: 105, margin: '16px 0 0 16px', ...frame(focus.future), overflow: 'hidden',
               filter: PHOTO_FILTER
             }}>
-              <img src={shot.img} alt="" crossOrigin="anonymous" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img src={shot.img} alt="" data-photo={photoOf(focus.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
             </div>
           )}
           <div style={{ flex: '1 1 280px', minWidth: 0, padding: 'clamp(13px,3vw,18px) clamp(14px,3vw,22px)', display: 'flex', gap: 'clamp(14px,3vw,26px)', flexWrap: 'wrap' }}>
             <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <CardTriple event={focus} size="panel" />
+              <CardTriple event={focus} size="panel" titleStyle={{ font: '700 31px/1.05 var(--display)', letterSpacing: 0 }} />
               {focus.firsts && <First>{focus.firsts}</First>}
               <div style={{ font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{focus.summary}</div>
               <Reading event={focus} style={{ marginTop: 2 }} />
@@ -233,12 +235,13 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
                   </div>
                 ) : null;
               })()}
-              <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 }}>
+              <div className="case-tools" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 }}>
                 {/* The file opens here, on the board; the dossier is also a page of its own. */}
-                {onOpenFile && <Btn tone="loud" onClick={onOpenFile}>Open the file →</Btn>}
+                {onOpenFile && <Btn tone="loud" onClick={onOpenFile}>Open file →</Btn>}
                 {(graph.adjacency[focus.id] || []).length > 0 &&
-                  <Btn onClick={() => onOpenChain(focus.id)}>Walk the chain →</Btn>}
-                <Btn tone="dim" to={{ view: 'card', id: focus.id }}>Dossier page</Btn>
+                  <Btn onClick={() => onOpenChain(focus.id)}>Follow connections →</Btn>}
+                <Btn tone="dim" to={{ view: 'card', id: focus.id }}>Event page</Btn>
+                <SaveButton id={focus.id} compact />
                 {focus.url && <a href={focus.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{focus.source || 'Source'} ↗</a>}
                 <span style={{ flex: 1 }} />
                 {/* The card's own page, not the board's address: it is the one a link

@@ -22,7 +22,7 @@ export const BASE = (typeof import.meta !== 'undefined' && import.meta.env && im
  *  address (scripts/site.ts says the same for the build). */
 export const PUBLISHED = 'https://mobahug.github.io';
 
-const CLEAN: RoutePatch = { id: null, clue: null, finding: null, lead: null, rung: null, hash: null };
+const CLEAN: RoutePatch = { era: null, newest: false, id: null, clue: null, finding: null, lead: null, rung: null, hash: null };
 
 const DEFAULT: Route = { view: 'landing', id: null, finding: null, category: 'all', query: '', clue: null, lead: null, rung: null, hash: null };
 
@@ -61,10 +61,16 @@ export function parse(pathname: string, search = '', hash = ''): Route {
     route.missing = segments.join('/');
   }
 
-  if (route.view === 'board') {
+  if (q.get('order') === 'newest' && ['archive', 'plates', 'mosaic'].includes(route.view)) route.newest = true;
+  if (q.has('era') && (route.view === 'landing' || route.view === 'archive' || route.view === 'plates' || route.view === 'mosaic')) {
+    const year = Number(q.get('era'));
+    if (Number.isInteger(year) && year > 0) route.era = year;
+  }
+  if (route.view === 'board' || route.view === 'landing') {
     const clue = q.get('clue');
     route.id = q.get('id') || null;
     route.clue = clue && clue.includes('>') ? { from: clue.split('>')[0], to: clue.split('>')[1] } : null;
+    if (route.view !== 'board') return route;
     route.lead = q.get('lead') || null;
     const rung = Number(q.get('rung'));
     route.rung = Number.isInteger(rung) && rung > 0 ? rung : null;
@@ -81,8 +87,10 @@ export function hrefFor(route: Pick<Route, 'view'> & Partial<Route>): string {
   const segments = segmentsFor(route) || [];
   const path = BASE + segments.join('/') + (segments.length ? '/' : '');
   const q = new URLSearchParams();
-  if (route.view === 'board') {
-    if (route.lead) {
+  if (route.newest) q.set('order', 'newest');
+  if (route.era) q.set('era', String(route.era));
+  if (route.view === 'board' || route.view === 'landing') {
+    if (route.view === 'board' && route.lead) {
       q.set('lead', route.lead);
       if (route.rung !== null && route.rung !== undefined) q.set('rung', String(route.rung));
     } else if (route.clue) q.set('clue', route.clue.from + '>' + route.clue.to);

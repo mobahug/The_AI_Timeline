@@ -1,8 +1,45 @@
-:root { color-scheme: dark; }
-html { background: #0a0a0b; scroll-behavior: smooth; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('/fonts/barlow-condensed-700-latin.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 100 900; font-display: swap; src: url('/fonts/dm-sans.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 600; font-display: swap; src: url('/fonts/caveat-600-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Special Elite'; font-weight: 400; font-display: swap; src: url('/fonts/special-elite-400-latin.woff2') format('woff2'); }
+
+:root {
+  color-scheme: dark;
+  --bar: 72px;
+  --side: clamp(20px, 3.25vw, 72px);
+  --paper: #f6f0e5;
+  --secondary: #b7b4ad;
+  --red: #ff4d43;
+  --line: 1px solid #ffffff26;
+  --sans: 'DM Sans', Helvetica, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --typewriter: 'Special Elite', 'Courier New', monospace;
+  --hand: 'Caveat', cursive;
+  scroll-padding-top: calc(var(--bar) + 10px);
+}
+@media (max-width: 760px), (max-height: 600px) {
+  :root { --bar: 60px; --side: 18px; }
+}
+:where(.masthead, .wall, .drawer, .reading-page, .about-page, .case-tools, .endmatter),
+:where(.masthead, .wall, .drawer, .reading-page, .about-page, .case-tools, .endmatter) * { box-sizing: border-box; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+:where(.masthead, .wall, .drawer, .reading-page, .about-page, .case-tools, .endmatter) :where(a, button) {
+  color: inherit; text-decoration: none; cursor: pointer;
+}
+:where(.masthead, .wall, .drawer, .reading-page, .case-tools) button {
+  appearance: none; background: none; padding: 0; border: 0;
+}
+:where(.masthead, .wall, .drawer, .reading-page, .case-tools) button:disabled { cursor: default; opacity: .43; }
+:where(.masthead, .wall, .drawer, .reading-page, .case-tools) svg { flex-shrink: 0; }
+
+html { background: #111112; scroll-behavior: smooth; }
 body {
-  margin: 0; background: #0a0a0b; color: #f3f0ea;
-  font: 400 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0; background: #111112; color: #f3f0ea;
+  font: 400 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }
 /* A link in running text is told apart from the text by its underline, not by
@@ -20,21 +57,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: rgba(243, 240, 234, 0.16); border-radius: 9px; }
 ::-webkit-scrollbar-track { background: transparent; }
-/* ─── The two chromes, and the grid that does its own arithmetic ─────────
-   The header renders both of its shapes into every page and CSS shows one, so
-   the document the server sends is already the document the reader gets. A
-   phone used to be handed the desk chrome — 185px of it, wider than the screen
-   — and then watched it collapse to 49px the moment the script ran. Nothing is
-   measured here and nothing is swapped: `display` decides, before the first
-   frame, and the hidden chrome leaves the accessibility tree with it.
-
-   1180 divides the phone's chrome (a wordmark and a Menu) from the desk's one
-   row; it is the narrowest window that row holds in. `Header.tsx` states the
-   number in prose and asks about it only for the sheet. */
-.chrome { display: none; }
-@media (max-width: 1179.98px) { .chrome-narrow { display: block; } }
-@media (min-width: 1180px)    { .chrome-desk   { display: flex; } }
-
 /* Brief and full. Every page is prerendered once and carries both readings;
    `data-mode` on <html>, set before the first paint, chooses. `display:
    contents` means neither wrapper is a box of its own, so the children lay out
@@ -44,14 +66,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .mode-brief, .mode-full { display: contents; }
 :root[data-mode="full"] .mode-brief { display: none; }
 :root:not([data-mode="full"]) .mode-full { display: none; }
-
-/* A landmark tile spans two columns — but only once there are two columns to
-   span. The grid already computes its own column count from the same width, so
-   the span is told by the same media query rather than by a second opinion
-   from JavaScript, which used to disagree with it until hydration and leave a
-   featured tile two pixels tall on a phone. */
-.tile-featured { grid-column: span 1; height: 250px; }
-@media (min-width: 560px) { .tile-featured { grid-column: span 2; height: 330px; } }
 
 /* ─── One interaction language ──────────────────────────────────────────
    Every control on the site answers a pointer the same way, by kind, and at
@@ -137,4 +151,27 @@ main[aria-busy="true"], main[aria-busy="true"] * { cursor: progress; }
   .lanes > .lane-gap { display: none; }
   .lanes > .lane-label { min-height: 0 !important; padding: 12px 0 0 !important; }
   .lanes > .lane-label + .lane-track { border-top: none !important; }
+}
+
+/* The sources and credits are readable without opening a second panel. */
+.about-page { overflow-wrap: anywhere; }
+.about-page > section { margin-top: 36px; }
+.about-page h2 { margin: 0 0 14px; font: 700 31px/1.1 var(--display); }
+.about-page p { margin: 10px 0; color: #dedad2; font-size: 17px; line-height: 1.65; }
+.about-page a { text-decoration: underline; text-decoration-color: #ebbd8aaa; }
+.about-page a:hover { color: #f7c58c !important; }
+.photo-credits { padding: 0; margin-top: 20px; list-style: none; }
+.photo-credits li { border-top: var(--line); padding: 15px 12px; display: flex; gap: 18px; align-items: center; }
+.photo-credits li:target { background-color: #ffad461a; outline: 1px solid #ffbb84; }
+.photo-credits img { object-fit: cover; background: #d7cebe; filter: grayscale(1); flex-shrink: 0; }
+.photo-credits li > div > div { color: #c7c0b7; font-size: 14px; margin-top: 4px; }
+.endmatter {
+  max-width: 1180px; width: calc(100% - var(--side) * 2); margin: 0 auto; padding: 26px 0 36px;
+  border-top: var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 22px;
+  color: #c5c0b6; font-size: 14px;
+}
+.endmatter a:hover { text-decoration: underline; }
+.endmatter a:first-child { margin-right: auto; font-weight: 600; color: var(--paper) !important; }
+img:is([data-photo="chatgpt"], [data-photo="microsoft-copilot"], [data-photo="stanford-university"], [data-photo="openai"]) {
+  object-fit: contain; background: #e9dfcf; box-sizing: border-box; padding: 6%;
 }

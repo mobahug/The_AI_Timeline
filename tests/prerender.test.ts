@@ -15,25 +15,25 @@ const render = (path: string) => renderToString(React.createElement(App, { initi
 describe('server rendering', () => {
   it('renders every kind of page with its heading', () => {
     const cases = [
-      ['/', 'Everything that led here'],
+      ['/', 'The birth of AI'],
       ['/line/', 'How a machine that could not add'],
       ['/line/3/', 'The field is named'],
       ['/case/', 'The case as it stands'],
       ['/horizon/', 'The horizon'],
       ['/board/', 'The board'],
       ['/card/chatgpt/', 'ChatGPT'],
-      ['/leads/', 'Follow a lead'],
+      ['/leads/', 'Case files'],
       ['/lead/' + LEADS[0].id + '/', LEADS[0].title],
-      ['/archive/', 'Everything, in the order it happened'],
-      ['/archive/plates/', 'Everything, in the order it happened'],
+      ['/archive/', 'Timeline'],
+      ['/archive/plates/', 'Timeline'],
       ['/files/', 'Every name on the board'],
       ['/glossary/', 'The words the board uses'],
       ['/person/alan-turing/', 'Alan Turing'],
       ['/org/openai/', 'OpenAI'],
       ['/term/rlhf/', 'RLHF'],
       ['/about/', 'About the board'],
-      ['/start/', 'New to all this? Start here.'],
-      ['/latest/', 'What happened lately.'],
+      ['/start/', 'Board guide'],
+      ['/latest/', 'Latest events'],
       ['/charts/', 'The record, counted.']
     ];
     cases.forEach(([path, text]) => {
@@ -59,14 +59,13 @@ describe('server rendering', () => {
     });
   });
 
-  /* The header's two shapes are both in the document the server sends, and CSS
-     shows one. A phone used to be handed the desk chrome and watched it
-     collapse; if either class goes missing from the HTML, that is back. */
-  it('sends both chromes, so no width is measured after the first paint', () => {
+  it('sends one responsive header with a menu on every viewport', () => {
     const html = render('/line/');
-    expect(html).toContain('chrome chrome-narrow');
-    expect(html).toContain('chrome chrome-desk');
+    expect(html.match(/data-chrome="header"/g)).toHaveLength(1);
+    expect(html).toContain('primary-nav');
     expect(html).toContain('Open menu');
+    expect(html).toContain('Search timeline');
+    expect(html).toContain('Saved events');
   });
 
   /* The faces are this site's own. A stylesheet from a third party blocks the
@@ -83,20 +82,14 @@ describe('server rendering', () => {
     preloads.forEach((p) => expect(p).toContain('crossorigin'));
   });
 
-  /* The board is drawn fresh in the browser, so the photographs it needs are
-     written into its HTML at build time rather than waited for. A title that
-     quietly stops resolving does not empty the set — it thins it — so the
-     count is held here, not only the "not zero" the build itself checks. */
-  it('has a photograph on file for most of the wall', () => {
-    const read = (p: string) => JSON.parse(readFileSync(join(__dirname, '..', p), 'utf8'));
-    const cache = read('public/wiki-cache.json') as Record<string, { img?: string }>;
-    const fallbacks = read('data/image-fallbacks.json') as Record<string, string>;
-    const events = read('data/events.json') as { id: string; wikiTitle?: string }[];
-    const titles = new Set<string>();
-    events.forEach((e) => [e.wikiTitle, fallbacks[e.id]].forEach((t) => {
-      if (t && cache[t] && cache[t].img) titles.add(t);
-    }));
-    expect(titles.size).toBeGreaterThan(120);
+  it('delivers the wall, links to full event files, and locally hosted photos without JavaScript', () => {
+    const html = render('/');
+    expect(html.match(/href="\/card\//g)).toHaveLength(7);
+    expect(html.match(/src="\/photos\//g)).toHaveLength(6);
+    expect(html).toContain('The Turing Test');
+    expect(html).toContain('Can machines think?');
+    expect(html).toContain('Connection between The Turing Test and ELIZA');
+    expect(html).not.toContain('upload.wikimedia.org');
   });
 
   /* A dossier is prerendered once and read in either mode, so it carries both

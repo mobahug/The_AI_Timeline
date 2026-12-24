@@ -187,6 +187,8 @@ export interface Split {
   marks?: Record<string, string>;
 }
 export const SPLITS: Record<string, Split> = {
+  // The wall needs only the local file name and its subjects. About carries the credits.
+  '/data/photos.json': { id: ['id'], heads: ['events', 'subject'], bodies: ['file', 'artist', 'licence'] },
   // Said in advance: a prediction is listed from its title, who said it, the
   // year it named, the verdict and the cards it bears on; its own pages print
   // the words, the verdict at length and the sources.

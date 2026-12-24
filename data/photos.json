@@ -1,0 +1,1276 @@
+[
+  {
+    "id": "hilbert-s-problems",
+    "subject": "Hilbert's problems",
+    "file": "Hilbert.jpg",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "hilbert-s-23-problems"
+    ]
+  },
+  {
+    "id": "andrey-markov",
+    "subject": "Andrey Markov",
+    "file": "Andrei Markov.jpg",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "markov-chains"
+    ]
+  },
+  {
+    "id": "r-u-r",
+    "subject": "R.U.R.",
+    "file": "Rosumovi Univerzální Roboti 1920.jpg",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "r-u-r-gives-us-the-word-robot"
+    ]
+  },
+  {
+    "id": "kurt-godel",
+    "subject": "Kurt Gödel",
+    "file": "Kurt gödel.jpg",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "godel-s-incompleteness-theorems"
+    ]
+  },
+  {
+    "id": "turing-machine",
+    "subject": "Turing machine",
+    "file": "Turing Machine Model Davey 2012.jpg",
+    "artist": "Rocky Acosta",
+    "licence": "CC BY 3.0",
+    "events": [
+      "on-computable-numbers"
+    ]
+  },
+  {
+    "id": "alan-turing",
+    "subject": "Alan Turing",
+    "file": "Alan turing header.jpg",
+    "artist": "Elliott & Fry",
+    "licence": "Public domain",
+    "events": [
+      "turing-asks-the-question"
+    ]
+  },
+  {
+    "id": "claude-shannon",
+    "subject": "Claude Shannon",
+    "file": "C.E. Shannon. Tekniska museet 43069 (2x3 crop).jpg",
+    "artist": "Unknown photographer, Bell Telephone Laboratories",
+    "licence": "Public domain",
+    "events": [
+      "switching-circuits-are-boolean-algebra"
+    ]
+  },
+  {
+    "id": "artificial-neuron",
+    "subject": "Artificial neuron",
+    "file": "Artificial neuron structure.svg",
+    "artist": "Funcs",
+    "licence": "CC0",
+    "events": [
+      "the-mcculloch-pitts-neuron"
+    ]
+  },
+  {
+    "id": "a-mathematical-theory-of-communication",
+    "subject": "A Mathematical Theory of Communication",
+    "file": "The Mathematical Theory Of Communication title page.jpg",
+    "artist": "Claude E. Shannon and Warren Weaver",
+    "licence": "Public domain",
+    "events": [
+      "a-mathematical-theory-of-communication"
+    ]
+  },
+  {
+    "id": "marvin-minsky",
+    "subject": "Marvin Minsky",
+    "file": "Marvin Minsky at OLPCb (3x4 cropped).jpg",
+    "artist": "The original uploader was Sethwoodworth at English Wikipedia.",
+    "licence": "CC BY 3.0",
+    "events": [
+      "snarc-the-first-neural-net-machine",
+      "perceptrons-closes-a-door"
+    ]
+  },
+  {
+    "id": "ibm-701",
+    "subject": "IBM 701",
+    "file": "IBM 701console.jpg",
+    "artist": "Dan",
+    "licence": "CC BY 2.0",
+    "events": [
+      "a-program-that-learns-checkers",
+      "machine-learning-gets-its-name"
+    ]
+  },
+  {
+    "id": "john-mccarthy",
+    "subject": "John McCarthy (computer scientist)",
+    "file": "John McCarthy Stanford.jpg",
+    "artist": "\"null0\"",
+    "licence": "CC BY-SA 2.0",
+    "events": [
+      "the-first-ai-winter"
+    ]
+  },
+  {
+    "id": "unimate",
+    "subject": "Unimate",
+    "file": "Robot polar.svg",
+    "artist": "EBatlleP",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "unimate-joins-the-assembly-line"
+    ]
+  },
+  {
+    "id": "machine-translation",
+    "subject": "Machine translation",
+    "file": "WordLensDemo5Feb2012.jpg",
+    "artist": "Quest Visual, Inc. ZTebaykina at en.wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "the-alpac-report"
+    ]
+  },
+  {
+    "id": "stanley-kubrick",
+    "subject": "Stanley Kubrick",
+    "file": "Stanley Kubrick in Dr. Strangelove Trailer (4) Cropped.jpg",
+    "artist": "Columbia Pictures",
+    "licence": "Public domain",
+    "events": [
+      "2001-a-space-odyssey"
+    ]
+  },
+  {
+    "id": "arpanet",
+    "subject": "ARPANET",
+    "file": "Arpanet logical map, march 1977.png",
+    "artist": "ARPANET",
+    "licence": "Public domain",
+    "events": [
+      "arpanet-s-first-message"
+    ]
+  },
+  {
+    "id": "alain-colmerauer",
+    "subject": "Alain Colmerauer",
+    "file": "A-Colmerauer web-800x423.jpg",
+    "artist": "Alaindavid2",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "prolog"
+    ]
+  },
+  {
+    "id": "stanford-university",
+    "subject": "Stanford University",
+    "file": "Seal of Leland Stanford Junior University.svg",
+    "artist": "Arthur Bridgeman Clark",
+    "licence": "Public domain",
+    "events": [
+      "mycin-diagnoses-infections"
+    ]
+  },
+  {
+    "id": "vehicular-automation",
+    "subject": "Vehicular automation",
+    "file": "The ESA Seeker autonomous rover during tests at Paranal.jpg",
+    "artist": "ESA/RAL Space/ESO",
+    "licence": "CC BY 3.0",
+    "events": [
+      "the-stanford-cart-crosses-a-room"
+    ]
+  },
+  {
+    "id": "digital-equipment-corporation",
+    "subject": "Digital Equipment Corporation",
+    "file": "Assabet Woolen Mill - Maynard, Massachusetts - DSC04913.jpg",
+    "artist": "Daderot",
+    "licence": "CC0",
+    "events": [
+      "expert-systems-go-commercial"
+    ]
+  },
+  {
+    "id": "john-searle",
+    "subject": "John Searle",
+    "file": "John Searle speaking at Google 4 (cropped).jpg",
+    "artist": "FranksValli",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "the-chinese-room"
+    ]
+  },
+  {
+    "id": "john-hopfield",
+    "subject": "John Hopfield",
+    "file": "John J. Hopfield delivering his lecture at the 2024 Nobel Prize Lectures in Stockholm.jpg",
+    "artist": "Jay Dixit",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "hopfield-networks"
+    ]
+  },
+  {
+    "id": "supercomputer",
+    "subject": "Supercomputer",
+    "file": "IBM Blue Gene P supercomputer.jpg",
+    "artist": "Argonne National Laboratory's Flickr page",
+    "licence": "CC BY-SA 2.0",
+    "events": [
+      "japan-s-fifth-generation-project"
+    ]
+  },
+  {
+    "id": "geoffrey-hinton",
+    "subject": "Geoffrey Hinton",
+    "file": "Geoffrey Hinton in 2026.jpg",
+    "artist": "Cmichel67",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "backpropagation-breaks-through",
+      "hinton-auctions-his-three-person-startup",
+      "hinton-leaves-google"
+    ]
+  },
+  {
+    "id": "ibm",
+    "subject": "IBM",
+    "file": "IBM CHQ - Oct 2014.jpg",
+    "artist": "Treesmittenex",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "statistical-machine-translation"
+    ]
+  },
+  {
+    "id": "lenet",
+    "subject": "LeNet",
+    "file": "LeNet-5 architecture.svg",
+    "artist": "Zhang, Aston and Lipton, Zachary C. and Li, Mu and Smola, Alexander J.",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "convolutions-read-handwriting"
+    ]
+  },
+  {
+    "id": "backgammon",
+    "subject": "Backgammon",
+    "file": "Backgammon lg.png",
+    "artist": "Ptkfgs",
+    "licence": "Public domain",
+    "events": [
+      "td-gammon"
+    ]
+  },
+  {
+    "id": "long-short-term-memory",
+    "subject": "Long short-term memory",
+    "file": "NN LSTM-Cell v2.svg",
+    "artist": "Leouscin",
+    "licence": "CC0",
+    "events": [
+      "lstm"
+    ]
+  },
+  {
+    "id": "pagerank",
+    "subject": "PageRank",
+    "file": "Page rank animation.gif",
+    "artist": "Sage santo",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "pagerank"
+    ]
+  },
+  {
+    "id": "google",
+    "subject": "Google",
+    "file": "Googleplex HQ (cropped).jpg",
+    "artist": "Asoundd",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "an-engineer-says-lamda-is-sentient",
+      "google-declares-a-code-red",
+      "synthid-checks-content-credentials",
+      "bert-and-gpt-1"
+    ]
+  },
+  {
+    "id": "roomba",
+    "subject": "Roomba",
+    "file": "Roomba original.jpg",
+    "artist": "Larry D. Moore",
+    "licence": "CC BY 4.0",
+    "events": [
+      "roomba"
+    ]
+  },
+  {
+    "id": "darpa-grand-challenge",
+    "subject": "DARPA Grand Challenge (2004)",
+    "file": "DARPA Challenge RedTeam.jpg",
+    "artist": "The original uploader was RadicalBender at English Wikipedia.",
+    "licence": "CC BY-SA 1.0",
+    "events": [
+      "nobody-finishes-the-grand-challenge"
+    ]
+  },
+  {
+    "id": "stanley",
+    "subject": "Stanley (vehicle)",
+    "file": "Stanley2.JPG",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "stanley-wins"
+    ]
+  },
+  {
+    "id": "deep-learning",
+    "subject": "Deep learning",
+    "file": "Deep Learning.jpg",
+    "artist": "Sven Behnke",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "deep-networks-become-trainable"
+    ]
+  },
+  {
+    "id": "nvidia",
+    "subject": "Nvidia",
+    "file": "2788-2888 San Tomas Expwy.jpg",
+    "artist": "Coolcaesar",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "nvidia-is-the-most-valuable-company-on-earth"
+    ]
+  },
+  {
+    "id": "fei-fei-li",
+    "subject": "Fei-Fei Li",
+    "file": "Fei-Fei Li at AI for Good 2017.jpg",
+    "artist": "ITU Pictures",
+    "licence": "CC BY 2.0",
+    "events": [
+      "imagenet"
+    ]
+  },
+  {
+    "id": "2010-flash-crash",
+    "subject": "2010 flash crash",
+    "file": "Flashcrash-2010.png",
+    "artist": "CNN, PM3",
+    "licence": "Public domain",
+    "events": [
+      "the-flash-crash"
+    ]
+  },
+  {
+    "id": "ibm-watson",
+    "subject": "IBM Watson",
+    "file": "IBM Watson.PNG",
+    "artist": "Clockready",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "watson-wins-jeopardy"
+    ]
+  },
+  {
+    "id": "siri",
+    "subject": "Siri",
+    "file": "Logo Apple Siri iOS 2024.svg",
+    "artist": "Apple Inc.",
+    "licence": "Public domain",
+    "events": [
+      "siri-ships"
+    ]
+  },
+  {
+    "id": "alexnet",
+    "subject": "AlexNet",
+    "file": "AlexNet block diagram.svg",
+    "artist": "Zhang, Aston and Lipton, Zachary C. and Li, Mu and Smola, Alexander J.",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "alexnet"
+    ]
+  },
+  {
+    "id": "word-embedding",
+    "subject": "Word embedding",
+    "file": "Word embedding illustration.svg",
+    "artist": "Fschwarzentruber",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "word2vec"
+    ]
+  },
+  {
+    "id": "generative-adversarial-network",
+    "subject": "Generative adversarial network",
+    "file": "Generative adversarial network.svg",
+    "artist": "Zhang, Aston and Lipton, Zachary C. and Li, Mu and Smola, Alexander J.",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "generative-adversarial-networks"
+    ]
+  },
+  {
+    "id": "ilya-sutskever",
+    "subject": "Ilya Sutskever",
+    "file": "Ilya Sutskever and Sam Altman in TAU (cropped).jpg",
+    "artist": "Eladkarmel",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "sequence-to-sequence",
+      "sutskever-leaves-superalignment-dissolves"
+    ]
+  },
+  {
+    "id": "deepmind",
+    "subject": "DeepMind",
+    "file": "Platform 37 - 2026-04-25 2.jpg",
+    "artist": "The wub",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "google-buys-deepmind",
+      "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+      "alphagenome-2-predicts-variants-by-cell-type",
+      "gemini-live-duplex"
+    ]
+  },
+  {
+    "id": "residual-neural-network",
+    "subject": "Residual neural network",
+    "file": "ResBlock.png",
+    "artist": "LunarLullaby",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "resnet-passes-human-error-rates"
+    ]
+  },
+  {
+    "id": "lethal-autonomous-weapon",
+    "subject": "Lethal autonomous weapon",
+    "file": "Sloboda 2019 - defile 10 - Land Rover Defender i robot Miloš 06.jpg",
+    "artist": "Srđan Popović",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "the-autonomous-weapons-letter"
+    ]
+  },
+  {
+    "id": "openai",
+    "subject": "OpenAI",
+    "file": "1515 Third Street.jpg",
+    "artist": "Coolcaesar",
+    "licence": "CC BY 4.0",
+    "events": [
+      "musk-leaves-the-openai-board",
+      "musk-sues-openai",
+      "gpt-4o-mini-and-the-99-percent-price-cut",
+      "reasoning-models",
+      "caught-scheming-in-the-lab",
+      "the-cheating-goes-quiet",
+      "chatgpt-is-rolled-back-for-flattery",
+      "editing-the-off-switch",
+      "parents-sue-openai-over-their-son-s-death",
+      "openai-says-the-agi-era-is-here",
+      "openai-pauses-its-most-capable-models",
+      "eight-states-sue-openai",
+      "openai-releases-gpt-6-2-astra-and-sol",
+      "openai-tests-researchers-on-agent-decisions",
+      "openai-voyager-gpt-ada"
+    ]
+  },
+  {
+    "id": "general-data-protection-regulation",
+    "subject": "General Data Protection Regulation",
+    "file": "Flag of Europe.svg",
+    "artist": "User:Verdy p, User:-xfi-, User:Paddu, User:Nightstallion, User:Funakoshi, User:Jeltz, User:Dbenbenn, User:Zscout370",
+    "licence": "Public domain",
+    "events": [
+      "gdpr-is-adopted",
+      "the-eu-proposes-the-ai-act"
+    ]
+  },
+  {
+    "id": "transformer",
+    "subject": "Transformer (deep learning architecture)",
+    "file": "Transformer, full architecture.png",
+    "artist": "dvgodoy",
+    "licence": "CC BY 4.0",
+    "events": [
+      "attention-is-all-you-need"
+    ]
+  },
+  {
+    "id": "deepfake",
+    "subject": "Deepfake",
+    "file": "Dictators - Kim Jong-Un by RepresentUs.webm",
+    "artist": "RepresentUs",
+    "licence": "CC BY 3.0",
+    "events": [
+      "deepfakes-arrive"
+    ]
+  },
+  {
+    "id": "algorithmic-bias",
+    "subject": "Algorithmic bias",
+    "file": "02-Sandvig-Seeing-the-Sort-2014-WEB.png",
+    "artist": "Jennifer A. Jacobi, Eric A. Benson, and Gregory D. Linden",
+    "licence": "CC0",
+    "events": [
+      "amazon-scraps-a-biased-hiring-tool"
+    ]
+  },
+  {
+    "id": "gpt-2",
+    "subject": "GPT-2",
+    "file": "GPT2-talks-about-GPT2.png",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "gpt-2-s-staged-release"
+    ]
+  },
+  {
+    "id": "alphafold",
+    "subject": "AlphaFold",
+    "file": "T1044-alphafold3-layey-by-layer.gif",
+    "artist": "Kathryn Tunyasuvunakool, Jonas Adler, Zachary Wu, Tim Green, Michal Zielinski, Augustin Žídek, Alex Bridgland, Andrew Cowie, Clemens Meyer, Agata Laydon, Sameer Velanka *, Gerard J Kleywegt *, Alex Bateman *, Richard Evans, Alexander Pritzel, Michael Figurnov, Olaf Ronneberger, Russ Bates, Simon A. A. Kohl, Anna Potapenko, Andrew J Ballard, Bernardino Romera-Paredes, Stanislav Nikolov, Rishub Jain, Ellen Clancy, David Reiman, Stig Petersen, Andrew Senior, Koray Kavukcuoglu, Ewan Birney *, Pushmeet Kohli, John Jumper, Demis Hassabis",
+    "licence": "CC BY 4.0",
+    "events": [
+      "alphafold-2"
+    ]
+  },
+  {
+    "id": "timnit-gebru",
+    "subject": "Timnit Gebru",
+    "file": "Timnit Gebru crop.jpg",
+    "artist": "TechCrunch",
+    "licence": "CC BY 2.0",
+    "events": [
+      "google-fires-timnit-gebru"
+    ]
+  },
+  {
+    "id": "github",
+    "subject": "GitHub",
+    "file": "GitHub Invertocat Logo.svg",
+    "artist": "GitHub",
+    "licence": "CC BY 4.0",
+    "events": [
+      "copilot"
+    ]
+  },
+  {
+    "id": "european-commission",
+    "subject": "European Commission",
+    "file": "Belgique - Bruxelles - Schuman - Berlaymont - 01.jpg",
+    "artist": "EmDee",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "chatgpt-becomes-a-very-large-search-engine",
+      "brussels-and-washington-question-the-labs"
+    ]
+  },
+  {
+    "id": "anthropic",
+    "subject": "Anthropic",
+    "file": "Slack offices, Howard Street, San Francisco (viewed from the south-west, January 2020).jpg",
+    "artist": "HaeB",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "anthropic-founded-by-departing-openai-staff",
+      "alignment-faking",
+      "blackmail-in-the-simulation",
+      "a-state-backed-group-hacks-through-claude-code",
+      "cheating-generalises-to-sabotage",
+      "anthropic-holds-back-mythos",
+      "anthropic-releases-claude-fable-5-2-and-mythos-5-2",
+      "anthropic-goes-public",
+      "anthropic-reports-on-its-waiting-period"
+    ]
+  },
+  {
+    "id": "stable-diffusion",
+    "subject": "Stable Diffusion",
+    "file": "Astronaut Riding a Horse (SD3.5).webp",
+    "artist": "VulcanSphere",
+    "licence": "Public domain",
+    "events": [
+      "diffusion-goes-mainstream"
+    ]
+  },
+  {
+    "id": "chatgpt",
+    "subject": "ChatGPT",
+    "file": "OpenAI logo 2025 (symbol).svg",
+    "artist": "OpenAI",
+    "licence": "Public domain",
+    "events": [
+      "chatgpt",
+      "openai-counts-users-in-crisis",
+      "users-mourn-gpt-4o",
+      "gpt-6-3-astra"
+    ]
+  },
+  {
+    "id": "mata-v-avianca-inc",
+    "subject": "Mata v. Avianca, Inc.",
+    "file": "USDCSDNY.svg",
+    "artist": "United States District Court for the Southern District of New York",
+    "licence": "Public domain",
+    "events": [
+      "fabricated-citations-reach-a-courtroom"
+    ]
+  },
+  {
+    "id": "ai-safety-summit",
+    "subject": "AI Safety Summit",
+    "file": "Bletchley Park Mansion.jpg",
+    "artist": "DeFacto",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "bletchley-and-the-executive-orders"
+    ]
+  },
+  {
+    "id": "2023-writers-guild-of-america-strike",
+    "subject": "2023 Writers Guild of America strike",
+    "file": "We are not in severance.jpg",
+    "artist": "Fabebk",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "hollywood-strikes-settle-ai-terms"
+    ]
+  },
+  {
+    "id": "microsoft-copilot",
+    "subject": "Microsoft Copilot",
+    "file": "Microsoft-copilot-2026-seeklogo.svg",
+    "artist": "Microsoft",
+    "licence": "Public domain",
+    "events": [
+      "sydney"
+    ]
+  },
+  {
+    "id": "removal-of-sam-altman-from-openai",
+    "subject": "Removal of Sam Altman from OpenAI",
+    "file": "Sam Altman TechCrunch SF 2019 Day 2 Oct 3 (cropped) (cropped).jpg",
+    "artist": "TechCrunch",
+    "licence": "CC BY 2.0",
+    "events": [
+      "altman-is-fired-then-rehired-in-five-days",
+      "openai-converts-the-nonprofit-keeps-a-stake"
+    ]
+  },
+  {
+    "id": "scarlett-johansson",
+    "subject": "Scarlett Johansson",
+    "file": "Scarlett Johansson-8588.jpg",
+    "artist": "Harald Krichel",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "the-voice-that-sounded-like-her"
+    ]
+  },
+  {
+    "id": "nuclear-power",
+    "subject": "Nuclear power",
+    "file": "2011-05-10 18-57-46 Switzerland - Wil crop.jpg",
+    "artist": "Hansueli Krapf",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "power-becomes-a-strategy"
+    ]
+  },
+  {
+    "id": "computer-security",
+    "subject": "Computer security",
+    "file": "Operating system placement.svg",
+    "artist": "Golftheman",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "prompt-injection-in-the-wild"
+    ]
+  },
+  {
+    "id": "vibe-coding",
+    "subject": "Vibe coding",
+    "file": "Microphone to chat with the chat bot.jpg",
+    "artist": "Wikideas1",
+    "licence": "CC0",
+    "events": [
+      "coding-agents-take-the-keyboard"
+    ]
+  },
+  {
+    "id": "kaggle",
+    "subject": "Kaggle",
+    "file": "Kaggle Logo.svg",
+    "artist": "Kaggle",
+    "licence": "Public domain",
+    "events": [
+      "kaggle"
+    ]
+  },
+  {
+    "id": "meta-ai",
+    "subject": "Meta AI",
+    "file": "Meta AI screenshot.jpg",
+    "artist": "Meta AI",
+    "licence": "Public domain",
+    "events": [
+      "zuckerberg-hires-lecun"
+    ]
+  },
+  {
+    "id": "rlhf",
+    "subject": "Reinforcement learning from human feedback",
+    "file": "RLHF diagram.svg",
+    "artist": "PopoDameron",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "instructgpt"
+    ]
+  },
+  {
+    "id": "llama",
+    "subject": "Llama (language model)",
+    "file": "Llama chatbot example screenshot.webp",
+    "artist": "Software: Meta AI Screenshot: VulcanSphere",
+    "licence": "Public domain",
+    "events": [
+      "llama-leaks",
+      "llama-2-is-free-for-commercial-use",
+      "meta-claims-the-frontier-for-open-weights"
+    ]
+  },
+  {
+    "id": "mistral-ai",
+    "subject": "Mistral AI",
+    "file": "Mistral AI logo (2025–).svg",
+    "artist": "Original: Mistral AI Vector: Pantarch",
+    "licence": "Public domain",
+    "events": [
+      "a-magnet-link-from-paris"
+    ]
+  },
+  {
+    "id": "francois-chollet",
+    "subject": "François Chollet",
+    "file": "Fchollet.jpg",
+    "artist": "Ramosset",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "the-arc-prize",
+      "arc-agi-3-is-all-but-saturated",
+      "arc-prize-2026-results"
+    ]
+  },
+  {
+    "id": "international-mathematical-olympiad",
+    "subject": "International Mathematical Olympiad",
+    "file": "IMO logo.svg",
+    "artist": "International Mathematical Olympiad",
+    "licence": "Public domain",
+    "events": [
+      "silver-at-the-imo",
+      "gold-at-the-imo"
+    ]
+  },
+  {
+    "id": "four-color-theorem",
+    "subject": "Four color theorem",
+    "file": "Four Colour Map Example.svg",
+    "artist": "Inductiveload",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "the-four-colour-theorem-by-computer"
+    ]
+  },
+  {
+    "id": "paul-erdos",
+    "subject": "Paul Erdős",
+    "file": "Erdos budapest fall 1992 (cropped).jpg",
+    "artist": "Kmhkmh",
+    "licence": "CC BY 3.0",
+    "events": [
+      "the-erdos-problems"
+    ]
+  },
+  {
+    "id": "navier-stokes-existence-and-smoothness",
+    "subject": "Navier–Stokes existence and smoothness",
+    "file": "False color image of the far field of a submerged turbulent jet.jpg",
+    "artist": "C. Fukushima and J. Westerweel, Technical University of Delft, The Netherlands",
+    "licence": "CC BY 3.0",
+    "events": [
+      "navier-stokes-falls-to-ten-thousand-agents"
+    ]
+  },
+  {
+    "id": "word-problem",
+    "subject": "Word problem (mathematics education)",
+    "file": "Lilavati-problem.png",
+    "artist": "Bhaskaracharya",
+    "licence": "Public domain",
+    "events": [
+      "grade-school-maths-becomes-a-benchmark"
+    ]
+  },
+  {
+    "id": "palm",
+    "subject": "PaLM",
+    "file": "Google PaLM Logo.svg",
+    "artist": "Google",
+    "licence": "Public domain",
+    "events": [
+      "minerva"
+    ]
+  },
+  {
+    "id": "terence-tao",
+    "subject": "Terence Tao",
+    "file": "Terence Tao at IPAM's Fireside Chat 2026 (50m16s) (cropped).jpg",
+    "artist": "Institute for Pure & Applied Mathematics",
+    "licence": "CC BY 4.0",
+    "events": [
+      "frontiermath"
+    ]
+  },
+  {
+    "id": "herbert-a-simon",
+    "subject": "Herbert A. Simon",
+    "file": "Herbert Simon, RIT NandE Vol13Num11 1981 Mar19 Complete.jpg",
+    "artist": "Rochester Institute of Technology",
+    "licence": "Public domain",
+    "events": [
+      "logic-theorist"
+    ]
+  },
+  {
+    "id": "english-draughts",
+    "subject": "English draughts",
+    "file": "CheckersStandard.jpg",
+    "artist": "Jud McCranie",
+    "licence": "CC BY 3.0",
+    "events": [
+      "menace-learns-from-matchboxes",
+      "chinook-takes-the-checkers-title"
+    ]
+  },
+  {
+    "id": "texas-hold-em",
+    "subject": "Texas hold 'em",
+    "file": "Holdem.jpg",
+    "artist": "Todd Klassy",
+    "licence": "CC BY 2.5",
+    "events": [
+      "libratus-beats-the-poker-pros"
+    ]
+  },
+  {
+    "id": "tetris",
+    "subject": "Tetris",
+    "file": "Tetris logo 2019.svg",
+    "artist": "The Tetris Company",
+    "licence": "Public domain",
+    "events": [
+      "specification-gaming"
+    ]
+  },
+  {
+    "id": "thomson-reuters",
+    "subject": "Thomson Reuters",
+    "file": "Bay Adelaide Centre 2.jpg",
+    "artist": "Skeezix1000",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "agents-enter-real-workflows"
+    ]
+  },
+  {
+    "id": "united-states-department-of-commerce",
+    "subject": "United States Department of Commerce",
+    "file": "Seal of the United States Department of Commerce.svg",
+    "artist": "United States Department of Commerce.",
+    "licence": "Public domain",
+    "events": [
+      "washington-suspends-foreign-access-to-a-model"
+    ]
+  },
+  {
+    "id": "california-state-capitol",
+    "subject": "California State Capitol",
+    "file": "Sacramento,-California---State-Capitol.jpg",
+    "artist": "Andre m",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "california-makes-frontier-labs-report-incidents",
+      "california-writes-sycophancy-into-law",
+      "california-agency-recommends-a-wider-incident-law",
+      "california-sues-openai-over-the-hugging-face-attack"
+    ]
+  },
+  {
+    "id": "dario-amodei",
+    "subject": "Dario Amodei",
+    "file": "Dario Amodei at TechCrunch Disrupt 2023 01 (cropped).jpg",
+    "artist": "TechCrunch",
+    "licence": "CC BY 2.0",
+    "events": [
+      "anthropic-is-named-a-supply-chain-risk",
+      "the-labs-ask-to-be-slowed-down"
+    ]
+  },
+  {
+    "id": "anthony-albanese",
+    "subject": "Anthony Albanese",
+    "file": "Anthony Albanese portrait (re-crop).jpg",
+    "artist": "Australian Government",
+    "licence": "CC BY 4.0",
+    "events": [
+      "an-openai-model-gets-into-a-medicare-portal"
+    ]
+  },
+  {
+    "id": "philadelphia-police-department",
+    "subject": "Philadelphia Police Department",
+    "file": "Patch of the Philadelphia Police Department.png",
+    "artist": "City of Philadelphia.",
+    "licence": "Public domain",
+    "events": [
+      "anthropic-models-fill-in-real-forms"
+    ]
+  },
+  {
+    "id": "volker-strassen",
+    "subject": "Volker Strassen",
+    "file": "Strassen Knuth Prize lecture.jpg",
+    "artist": "David Eppstein",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "alphaevolve"
+    ]
+  },
+  {
+    "id": "william-alsup",
+    "subject": "William Alsup",
+    "file": "Judge William Alsup.jpg",
+    "artist": "Unknown author",
+    "licence": "Public domain",
+    "events": [
+      "anthropic-pays-for-pirated-books"
+    ]
+  },
+  {
+    "id": "ibm-704",
+    "subject": "IBM 704 at NASA",
+    "file": "IBM Electronic Data Processing Machine - GPN-2000-001881.jpg",
+    "artist": "NASA",
+    "licence": "Public domain",
+    "events": [
+      "lisp"
+    ]
+  },
+  {
+    "id": "ibm-7090",
+    "subject": "IBM 7090 computer room at NASA",
+    "file": "NASAComputerRoom7090.NARA.jpg",
+    "artist": "NASA",
+    "licence": "Public domain",
+    "events": [
+      "the-stored-program-computer"
+    ]
+  },
+  {
+    "id": "perceptron",
+    "subject": "Mark I perceptron",
+    "file": "330-PSA-80-60 (USN 710739) (20897323365).jpg",
+    "artist": "National Museum of the U.S. Navy",
+    "licence": "Public domain",
+    "events": [
+      "the-perceptron"
+    ]
+  },
+  {
+    "id": "eliza-terminal",
+    "subject": "ELIZA on display in Berlin",
+    "file": "Video Game Museum in Berlin (44129332940).jpg",
+    "artist": "Marcin Wichary from San Francisco, Calif.",
+    "licence": "CC BY 2.0",
+    "events": [
+      "eliza"
+    ]
+  },
+  {
+    "id": "kasparov",
+    "subject": "Garry Kasparov at the 1980 Chess Olympiad",
+    "file": "Garry Kasparov 1980 Malta.jpg",
+    "artist": "GFHund",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "deep-blue-beats-kasparov"
+    ]
+  },
+  {
+    "id": "altman-ted",
+    "subject": "Sam Altman at TED",
+    "file": "Sam Altman speaking at TED.jpg",
+    "artist": "Steve Jurvetson",
+    "licence": "CC BY 2.0",
+    "events": [
+      "texas-sues-openai-and-sam-altman",
+      "altman-proposes-federal-ai-agency"
+    ]
+  },
+  {
+    "id": "dartmouth",
+    "subject": "Dartmouth Hall",
+    "file": "Dartmouth Hall - Dartmouth College - DSC01608.jpg",
+    "artist": "Daderot",
+    "licence": "CC0",
+    "events": [
+      "dartmouth-names-the-field"
+    ]
+  },
+  {
+    "id": "shakey",
+    "subject": "SRI’s Shakey robot",
+    "file": "SRI Shakey with callouts.jpg",
+    "artist": "SRI International",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "shakey-the-robot"
+    ]
+  },
+  {
+    "id": "go-stones",
+    "subject": "Stones on a Go board",
+    "file": "Go -- 2021 -- 6757.jpg",
+    "artist": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "alphazero"
+    ]
+  },
+  {
+    "id": "lee-sedol",
+    "subject": "Lee Sedol in 2016",
+    "file": "Lee Se-Dol - 2016 (cropped).jpg",
+    "artist": "LG Electronics",
+    "licence": "CC BY 2.0",
+    "events": [
+      "alphago-move-37"
+    ]
+  },
+  {
+    "id": "jensen-huang",
+    "subject": "Jensen Huang at Stanford in 2026",
+    "file": "Jensen Huang Stanford 2026-04-30 010 (cropped).jpg",
+    "artist": "Anderseidesvik",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "nvidia-offers-openai-100-billion",
+      "nvidia-reinstates-jensen-huang",
+      "jensen-huang-tells-senators-nvidia-chips-are-smuggled"
+    ]
+  },
+  {
+    "id": "h100",
+    "subject": "Nvidia H100 GPUs",
+    "file": "NVIDIA H100 (极客湾Geekerwan) 025.png",
+    "artist": "极客湾Geekerwan",
+    "licence": "CC BY 3.0",
+    "events": [
+      "washington-restricts-the-chips"
+    ]
+  },
+  {
+    "id": "silicon",
+    "subject": "A graphics accelerator chip",
+    "file": "SGI GE25A Geometry Engine die.jpg",
+    "artist": "Pauli Rautakorpi",
+    "licence": "CC BY 3.0",
+    "events": [
+      "moore-s-law",
+      "cuda"
+    ]
+  },
+  {
+    "id": "character",
+    "subject": "A conversation on Character.AI",
+    "file": "Character.ai conversation with Napoleon.png",
+    "artist": "character.ai, prompted by Belbury",
+    "licence": "Public domain",
+    "events": [
+      "character-ai-files-for-bankruptcy",
+      "states-ask-court-to-refuse-character-ai-sale-to-disney",
+      "character-ai-s-auction-sends-its-app-to-smirks-and-pangs",
+      "character-ai-sales-approved"
+    ]
+  },
+  {
+    "id": "pioneer",
+    "subject": "The Pioneer Building in San Francisco",
+    "file": "Pioneer Building, San Francisco (2019) -1.jpg",
+    "artist": "HaeB",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "musk-and-altman-found-openai",
+      "openai-goes-capped-profit-microsoft-puts-in-1bn",
+      "gpt-3",
+      "openai-restarts-training-its-frontier-models-offline"
+    ]
+  },
+  {
+    "id": "network-ops",
+    "subject": "A data centre control room",
+    "file": "NetworkOperations.jpg",
+    "artist": "Gsmith1of2 at English Wikipedia",
+    "licence": "Public domain",
+    "events": [
+      "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
+      "outside-reviewers-report-on-the-labs-monitoring",
+      "openai-requires-safety-cases"
+    ]
+  },
+  {
+    "id": "mandan",
+    "subject": "City Hall in Mandan, North Dakota",
+    "file": "City hall mandan north dakota 2009.jpg",
+    "artist": "afiler",
+    "licence": "CC BY-SA 2.0",
+    "events": [
+      "mandan-limits-data-centres"
+    ]
+  },
+  {
+    "id": "hollis",
+    "subject": "Bonny Eagle Falls in Maine",
+    "file": "Bonny Eagle Falls, Saco River, ME.jpg",
+    "artist": "Russell Richardson, artist",
+    "licence": "Public domain",
+    "events": [
+      "hollis-pauses-data-centres"
+    ]
+  },
+  {
+    "id": "parliament",
+    "subject": "The European Parliament",
+    "file": "European Parliament hemicycle.jpg",
+    "artist": "European Parliament",
+    "licence": "CC BY 2.0",
+    "events": [
+      "the-eu-ai-act-is-adopted",
+      "ai-act-obligations-bite"
+    ]
+  },
+  {
+    "id": "nobel",
+    "subject": "Geoffrey Hinton and John Hopfield at the 2024 Nobel lectures",
+    "file": "Geoffrey Hinton and John Hopfield at the 2024 Nobel Lectures.jpg",
+    "artist": "Jay Dixit",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "nobel-prizes-for-neural-networks"
+    ]
+  },
+  {
+    "id": "capitol",
+    "subject": "The US Capitol",
+    "file": "US Capitol east side.JPG",
+    "artist": "Martin Falbisoner",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "trump-orders-a-task-force-against-state-ai-laws",
+      "washington-says-reporting-incidents-is-not-optional"
+    ]
+  },
+  {
+    "id": "campus",
+    "subject": "An AWS data centre campus in Oregon",
+    "file": "Amazon AWS us-west-2 morrow east AZ 01.jpg",
+    "artist": "Tedder",
+    "licence": "CC BY-SA 4.0",
+    "events": [
+      "voters-back-limits-on-data-centres-in-40-of-41-measures"
+    ]
+  },
+  {
+    "id": "grid",
+    "subject": "Power infrastructure at a Google data centre",
+    "file": "Google Data Center, The Dalles.jpg",
+    "artist": "Visitor7",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "the-cost-of-an-answer-falls-280-fold"
+    ]
+  },
+  {
+    "id": "aisle",
+    "subject": "Rows of server cabinets",
+    "file": "Cabinet Asile.jpg",
+    "artist": "Robert.Harker",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "sovereign-compute",
+      "anthropic-delays-pretraining-its-next-model"
+    ]
+  },
+  {
+    "id": "accord",
+    "subject": "AI policy meeting at the White House",
+    "file": "P20260929DT-1541 (55560393492).jpg",
+    "artist": "The White House",
+    "licence": "Public domain",
+    "events": [
+      "trump-and-six-companies-sign-an-accord-on-audits"
+    ]
+  },
+  {
+    "id": "cables",
+    "subject": "Wikimedia server equipment",
+    "file": "Eqiadwmf 9046.jpg",
+    "artist": "RobH",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "the-datacenter-buildout"
+    ]
+  },
+  {
+    "id": "cern",
+    "subject": "CERN’s computer centre",
+    "file": "Cern datacenter.jpg",
+    "artist": "Hugovanmeijeren",
+    "licence": "CC BY-SA 3.0",
+    "events": [
+      "the-world-wide-web-is-proposed"
+    ]
+  },
+  {
+    "id": "metropolis",
+    "subject": "Brigitte Helm on the set of Metropolis",
+    "file": "Brigitte Helm on the set of Metropolis.png",
+    "artist": "Horst von Harbou",
+    "licence": "Public domain",
+    "events": [
+      "metropolis"
+    ]
+  }
+]

@@ -1,47 +1,102 @@
 import React from 'react';
-import type { Event, Media, Route, ViewId } from '../lib/types';
+import { ArrowUpRight, ArrowDownWideNarrow, ArrowUpWideNarrow, ChevronDown, Image, LayoutGrid, List, Search, X } from 'lucide-react';
+import { CATEGORIES, LAST, NOW } from '../lib/data';
+import { chapters } from '../lib/chapters';
+import { EventList } from './EventList';
+import { Link } from './kit';
+import type { Event, Route, ViewId } from '../lib/types';
 import type { Navigate } from '../lib/url';
-import { shell, pageTitle } from '../lib/styles';
-import IndexView from './IndexView';
-import PlatesView from './PlatesView';
-import MosaicView from './MosaicView';
-import { Empty, PageHead, Segmented } from './kit';
+import '../styles/reading.css';
 
-/* Everything on the board, in date order, under one tab. The three ways of showing
-   it — a dense list, image-led plates, the photographs alone — are one dataset in
-   three costumes, so they live behind a switch here rather than as three tabs. Each
-   costume keeps its own URL (?view=archive | plates | mosaic) so old links hold. */
+const modes = [
+  { id: 'archive', label: 'List', icon: List },
+  { id: 'plates', label: 'Gallery', icon: LayoutGrid },
+  { id: 'mosaic', label: 'Photos', icon: Image }
+] as const;
 
-const MODES: [ViewId, string][] = [
-  ['archive', 'List'],
-  ['plates', 'Plates'],
-  ['mosaic', 'Mosaic']
-];
+const periods = [...chapters, { year: NOW + 1, end: LAST, title: 'Future scenarios', range: 'After ' + NOW }];
+const defaults = { category: 'all', query: '', era: null, newest: false };
 
-export interface ArchiveViewProps { mode: ViewId; items: Event[]; media: Media; route: Route; navigate: Navigate }
+export interface ArchiveViewProps { mode: ViewId; items: Event[]; route: Route; navigate: Navigate }
 
-function ArchiveView({ mode, items, media, route, navigate }: ArchiveViewProps) {
+function ArchiveView({ mode, items, route, navigate }: ArchiveViewProps) {
+  const active = periods.find(p => p.year === route.era);
+  const groups = periods.filter(p => !active || active === p).map(p => ({
+    ...p, events: items.filter(e => e.year >= p.year && e.year <= p.end)
+  })).filter(p => p.events.length);
+  if (route.newest) {
+    groups.forEach(p => p.events.reverse());
+    groups.sort((a, b) => Number(a.year > NOW) - Number(b.year > NOW) || b.year - a.year);
+  }
+  const visible = groups.flatMap(g => g.events);
+  const total = visible.filter(e => !e.future).length;
+  const future = visible.length - total;
+  const filtered = !!(route.category !== 'all' || route.query || active);
+  const Sort = route.newest ? ArrowDownWideNarrow : ArrowUpWideNarrow;
+  const count = [
+    (total || !future) && total + (total === 1 ? ' event' : ' events'),
+    future && future + (future === 1 ? ' scenario' : ' scenarios')
+  ].filter(Boolean).join(' · ');
   return (
-    <>
-      <div style={{ ...shell('wide'), paddingBottom: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '14px 28px', flexWrap: 'wrap' }}>
-          <PageHead
-            eyebrow={'The archive · ' + items.length + ' ' + (items.length === 1 ? 'entry' : 'entries') + ' · in date order'}
-            title="Everything, in the order it happened."
-            lede="The filter and search in the header apply here. Open any entry to land on it on the board; the dossier is one step further."
-            h1Style={pageTitle('index')}
-          />
-          <span style={{ flex: 1 }} />
-          <Segmented label="Shown as" items={MODES.map(([id, label]) => ({ id, label, to: { view: id } }))} value={mode} />
-        </div>
+    <div className="reading-page timeline">
+      <div className="section-lead">
+        <h1>Timeline</h1>
+        <nav className="segmented" aria-label="Timeline layout">
+          {modes.map(({ id, label, icon: Icon }) =>
+            <Link key={id} to={{ view: id, era: route.era, newest: route.newest }} aria-label={label} title={label} aria-current={mode === id ? 'page' : undefined}>
+              <Icon size={16} /><span>{label}</span>
+            </Link>
+          )}
+        </nav>
       </div>
-      {!items.length && <Empty noun="entry" route={route} navigate={navigate} />}
-      {items.length > 0 && mode === 'plates' && <PlatesView items={items} media={media} />}
-      {items.length > 0 && mode === 'mosaic' && <MosaicView items={items} media={media} />}
-      {items.length > 0 && mode === 'archive' && <IndexView items={items} />}
-    </>
+      <div className="time-filters" role="search" aria-label="Filter the timeline">
+        <div className="lookup">
+          <Search size={18} />
+          <input type="text" aria-label="Find an event" placeholder="Find an event…" value={route.query}
+            onChange={e => navigate({ query: e.currentTarget.value }, true)}
+            onKeyDown={e => { if (e.key === 'Escape') navigate({ query: '' }, true); }} />
+          {route.query && <button className="icon-control" aria-label="Clear search" onClick={() => navigate({ query: '' }, true)}><X size={17} /></button>}
+        </div>
+        <label className="field-control">
+          <select value={active?.year || ''} aria-label="Era" onChange={e => navigate({ era: Number(e.target.value) || null })}>
+            <option value="">All eras</option>
+            {periods.map(p => <option key={p.year} value={p.year}>{p.range} · {p.title}</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <label className="field-control">
+          <select value={route.category} aria-label="Category" onChange={e => navigate({ category: e.target.value })}>
+            <option value="all">All categories</option>
+            {CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <button className="ctl sort-control" onClick={() => navigate({ newest: !route.newest }, true)}>
+          <Sort size={17} /> {route.newest ? 'Newest first' : 'Oldest first'}
+        </button>
+      </div>
+      <div className="results-meta">
+        <span role="status">{count}</span>
+        {filtered && <button onClick={() => navigate(defaults)}><X size={14} />Clear filters</button>}
+      </div>
+      {groups.length === 0 && <div className="drawer-empty">
+        <h2>No matching events</h2><p>Try a different search or clear the filters.</p>
+        <button className="ctl" onClick={() => navigate(defaults)}>Show all events</button>
+      </div>}
+      {groups.map(g => (
+        <section key={g.year} className="period" id={'era-' + g.year}>
+          <div className="period-head">
+            <h2>{g.title}</h2><span>{g.range}</span>
+            {g.year <= NOW
+              ? <Link to={{ view: 'landing', era: g.year, category: 'all', query: '' }}>View board <ArrowUpRight size={15} /></Link>
+              : <Link to={{ view: 'horizon', category: 'all', query: '' }}>Explore scenarios <ArrowUpRight size={15} /></Link>}
+          </div>
+          {g.year > NOW && <p className="section-note">These are possible outcomes. Years are illustrative.</p>}
+          <EventList items={g.events} layout={mode} />
+        </section>
+      ))}
+    </div>
   );
 }
 
-// A page re-renders on its own route, not on the header's year ticking over.
 export default React.memo(ArchiveView);

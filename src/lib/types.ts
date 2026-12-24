@@ -488,6 +488,9 @@ export interface Clue { from: string; to: string }
 
 /** The route: the address, parsed. */
 export interface Route {
+  /** First year of the selected era on the investigation board or timeline. */
+  era?: number | null;
+  newest?: boolean;
   view: ViewId;
   id: string | null;
   finding: string | null;

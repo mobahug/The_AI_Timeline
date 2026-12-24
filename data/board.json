@@ -1,0 +1,254 @@
+[
+  {
+    "year": 1900,
+    "title": "AI foundations",
+    "label": "Foundations",
+    "question": "Can logic become a machine?",
+    "cards": [
+      {
+        "id": "hilbert-s-23-problems",
+        "label": "Hilbert’s Problems"
+      },
+      {
+        "id": "on-computable-numbers",
+        "label": "The Turing Machine"
+      },
+      {
+        "id": "switching-circuits-are-boolean-algebra",
+        "label": "Switching Circuits"
+      },
+      {
+        "id": "metropolis",
+        "label": "Metropolis"
+      },
+      {
+        "id": "godel-s-incompleteness-theorems",
+        "label": "Incompleteness"
+      },
+      {
+        "id": "markov-chains",
+        "label": "Markov Chains"
+      },
+      {
+        "id": "r-u-r-gives-us-the-word-robot",
+        "label": "The Word “Robot”"
+      }
+    ]
+  },
+  {
+    "year": 1943,
+    "title": "The birth of AI",
+    "label": "Birth of AI",
+    "question": "Can machines think?",
+    "cards": [
+      {
+        "id": "turing-asks-the-question",
+        "label": "The Turing Test"
+      },
+      {
+        "id": "dartmouth-names-the-field",
+        "label": "Dartmouth Workshop"
+      },
+      {
+        "id": "the-perceptron",
+        "label": "The Perceptron"
+      },
+      {
+        "id": "shakey-the-robot",
+        "label": "Shakey the Robot"
+      },
+      {
+        "id": "the-mcculloch-pitts-neuron",
+        "label": "Artificial Neurons"
+      },
+      {
+        "id": "lisp",
+        "label": "LISP"
+      },
+      {
+        "id": "eliza",
+        "label": "ELIZA"
+      }
+    ]
+  },
+  {
+    "year": 1974,
+    "title": "The AI winters",
+    "label": "AI winters",
+    "question": "Rules or examples?",
+    "cards": [
+      {
+        "id": "the-first-ai-winter",
+        "label": "First AI Winter"
+      },
+      {
+        "id": "expert-systems-go-commercial",
+        "label": "Expert Systems"
+      },
+      {
+        "id": "hopfield-networks",
+        "label": "Hopfield Networks"
+      },
+      {
+        "id": "deep-blue-beats-kasparov",
+        "label": "Deep Blue"
+      },
+      {
+        "id": "mycin-diagnoses-infections",
+        "label": "MYCIN"
+      },
+      {
+        "id": "backpropagation-breaks-through",
+        "label": "Backpropagation"
+      },
+      {
+        "id": "convolutions-read-handwriting",
+        "label": "Reading Digits"
+      }
+    ]
+  },
+  {
+    "year": 2000,
+    "title": "The age of data",
+    "label": "Big data",
+    "question": "How much data is enough?",
+    "cards": [
+      {
+        "id": "nobody-finishes-the-grand-challenge",
+        "label": "The Desert Race"
+      },
+      {
+        "id": "stanley-wins",
+        "label": "Stanley Wins"
+      },
+      {
+        "id": "imagenet",
+        "label": "ImageNet"
+      },
+      {
+        "id": "watson-wins-jeopardy",
+        "label": "IBM Watson"
+      },
+      {
+        "id": "roomba",
+        "label": "Roomba"
+      },
+      {
+        "id": "deep-networks-become-trainable",
+        "label": "Deep Belief Nets"
+      },
+      {
+        "id": "cuda",
+        "label": "CUDA"
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "title": "Deep learning",
+    "label": "Deep learning",
+    "question": "What happens at scale?",
+    "cards": [
+      {
+        "id": "hinton-auctions-his-three-person-startup",
+        "label": "Hinton’s Auction"
+      },
+      {
+        "id": "alexnet",
+        "label": "AlexNet"
+      },
+      {
+        "id": "attention-is-all-you-need",
+        "label": "The Transformer"
+      },
+      {
+        "id": "gpt-3",
+        "label": "GPT-3"
+      },
+      {
+        "id": "google-buys-deepmind",
+        "label": "DeepMind Deal"
+      },
+      {
+        "id": "alphago-move-37",
+        "label": "AlphaGo"
+      },
+      {
+        "id": "bert-and-gpt-1",
+        "label": "BERT and GPT"
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "title": "Generative AI",
+    "label": "Generative AI",
+    "question": "Who holds the power?",
+    "cards": [
+      {
+        "id": "altman-is-fired-then-rehired-in-five-days",
+        "label": "OpenAI Coup"
+      },
+      {
+        "id": "chatgpt",
+        "label": "ChatGPT"
+      },
+      {
+        "id": "google-declares-a-code-red",
+        "label": "Code Red"
+      },
+      {
+        "id": "sydney",
+        "label": "Bing Chat"
+      },
+      {
+        "id": "nvidia-offers-openai-100-billion",
+        "label": "Nvidia’s Offer"
+      },
+      {
+        "id": "nvidia-is-the-most-valuable-company-on-earth",
+        "label": "Nvidia on Top"
+      },
+      {
+        "id": "the-datacenter-buildout",
+        "label": "Data Centre Boom"
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "title": "AI oversight",
+    "label": "AI today",
+    "question": "Who checks the labs?",
+    "cards": [
+      {
+        "id": "the-labs-ask-to-be-slowed-down",
+        "label": "Calls to Slow AI"
+      },
+      {
+        "id": "trump-and-six-companies-sign-an-accord-on-audits",
+        "label": "Audit Accord"
+      },
+      {
+        "id": "washington-says-reporting-incidents-is-not-optional",
+        "label": "Incident Reports"
+      },
+      {
+        "id": "altman-proposes-federal-ai-agency",
+        "label": "Agency Proposal"
+      },
+      {
+        "id": "anthropic-delays-pretraining-its-next-model",
+        "label": "Training Delayed"
+      },
+      {
+        "id": "anthropic-reports-on-its-waiting-period",
+        "label": "The 14-Day Trial"
+      },
+      {
+        "id": "openai-requires-safety-cases",
+        "label": "OpenAI Safety Cases"
+      }
+    ]
+  }
+]

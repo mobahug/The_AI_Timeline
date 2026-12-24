@@ -2,17 +2,20 @@
   {
     "from": "turing-asks-the-question",
     "to": "dartmouth-names-the-field",
-    "claim": "was taken up at"
+    "claim": "asked a question taken up at",
+    "note": "Turing framed the question of machine intelligence as an imitation game. The Dartmouth proposal turned parts of that broad question into research tasks, including using language, learning and making abstractions."
   },
   {
     "from": "the-mcculloch-pitts-neuron",
     "to": "the-perceptron",
-    "claim": "was recast in probability theory by"
+    "claim": "supplied the threshold idea behind",
+    "note": "McCulloch and Pitts modelled a neuron that fires once its inputs reach a threshold. Rosenblatt’s perceptron added a way to adjust connections from examples. The shift was from specifying a circuit to training one."
   },
   {
     "from": "dartmouth-names-the-field",
     "to": "the-perceptron",
-    "claim": "named the field Rosenblatt kept apart from"
+    "claim": "included neural nets on its agenda before",
+    "note": "The Dartmouth proposal set aside a section for networks of neurons. Rosenblatt’s perceptron pursued the question of how such a network might learn, in a separate research programme at Cornell."
   },
   {
     "from": "the-perceptron",
@@ -28,7 +31,8 @@
   {
     "from": "the-first-ai-winter",
     "to": "expert-systems-go-commercial",
-    "claim": "pushed the money towards work like"
+    "claim": "encouraged a focus on practical tools like",
+    "note": "Funding cuts put pressure on AI researchers to demonstrate immediate uses. XCON provided a concrete industrial test, configuring the parts in Digital Equipment Corporation’s computer orders."
   },
   {
     "from": "expert-systems-go-commercial",
@@ -38,7 +42,8 @@
   {
     "from": "backpropagation-breaks-through",
     "to": "convolutions-read-handwriting",
-    "claim": "made trainable"
+    "claim": "trained the network behind",
+    "note": "LeCun’s team used backpropagation to adjust a network directly from examples of handwritten digits. Its shared weights let the same feature detector work at different positions in an image."
   },
   {
     "from": "convolutions-read-handwriting",
@@ -70,7 +75,8 @@
   {
     "from": "hinton-auctions-his-three-person-startup",
     "to": "google-buys-deepmind",
-    "claim": "priced the talent for"
+    "claim": "preceded another Google acquisition in",
+    "note": "Google bought Geoffrey Hinton’s small company in 2013. The next year it acquired the much larger London lab DeepMind. The deals show how quickly researchers moved into industry."
   },
   {
     "from": "google-buys-deepmind",
@@ -81,7 +87,8 @@
   {
     "from": "google-buys-deepmind",
     "to": "alphago-move-37",
-    "claim": "paid for"
+    "claim": "put Google behind the team that built",
+    "note": "DeepMind’s researchers built AlphaGo after Google acquired the lab. Its match against Lee Sedol put their combination of neural networks and search in front of a worldwide audience."
   },
   {
     "from": "musk-and-altman-found-openai",
@@ -103,12 +110,14 @@
   {
     "from": "attention-is-all-you-need",
     "to": "bert-and-gpt-1",
-    "claim": "became the architecture of"
+    "claim": "supplied the architecture for",
+    "note": "BERT used the transformer’s encoder to read a passage in both directions. The original GPT used a decoder to predict the next token. Two parts of the same architecture became two families of language models."
   },
   {
     "from": "bert-and-gpt-1",
     "to": "gpt-3",
-    "claim": "had their GPT half scaled into"
+    "claim": "introduced the GPT architecture scaled up in",
+    "note": "The first GPT model used a transformer decoder and learned by predicting tokens. GPT-3 retained that basic task, scaled to 175 billion parameters and could pick up tasks from examples in a prompt."
   },
   {
     "from": "gpt-3",
@@ -952,7 +961,8 @@
   {
     "from": "godel-s-incompleteness-theorems",
     "to": "on-computable-numbers",
-    "claim": "ruled out a quick answer to the problem settled in"
+    "claim": "found a limit to proof before",
+    "note": "Gödel asked what a formal system could prove. Turing asked what a mechanical procedure could decide. His negative answer concerned a different problem, even though both exposed limits of formal reasoning."
   },
   {
     "from": "switching-circuits-are-boolean-algebra",
@@ -993,7 +1003,8 @@
   {
     "from": "mycin-diagnoses-infections",
     "to": "expert-systems-go-commercial",
-    "claim": "helped set off"
+    "claim": "put rules to work in medicine before",
+    "note": "MYCIN used expert rules to advise on antibiotics. XCON used rules to choose computer components. Where the medical program stayed in research, the configuration system entered routine commercial use."
   },
   {
     "from": "r-u-r-gives-us-the-word-robot",
@@ -1782,5 +1793,221 @@
     "to": "altman-proposes-federal-ai-agency",
     "claim": "describes an internal review echoed in",
     "note": "The same idea appears at two levels. OpenAI describes its own safety cases for research jobs. Altman proposes a government requirement for labs seeking to exceed shared limits. One does not establish the other."
+  },
+  {
+    "from": "hilbert-s-23-problems",
+    "to": "godel-s-incompleteness-theorems",
+    "claim": "set a programme challenged by",
+    "note": "Hilbert wanted secure foundations for mathematics. Gödel showed that a sufficiently powerful, consistent formal system has limits on what it can prove, including its own consistency."
+  },
+  {
+    "from": "on-computable-numbers",
+    "to": "switching-circuits-are-boolean-algebra",
+    "claim": "defined a machine in symbols a year before",
+    "note": "Turing described a machine in terms of symbols, states and rules. Shannon showed how the states of electrical switches could implement Boolean logic. Their papers work at two different levels of computing."
+  },
+  {
+    "from": "markov-chains",
+    "to": "on-computable-numbers",
+    "claim": "studied sequences of symbols decades before",
+    "note": "Markov counted how a letter in a text depended on the one before it. Turing described a machine moving along a tape of symbols. The former models probabilities and the latter specifies exact steps."
+  },
+  {
+    "from": "r-u-r-gives-us-the-word-robot",
+    "to": "metropolis",
+    "claim": "imagined artificial workers before",
+    "note": "Čapek put manufactured workers on stage. Seven years later, Lang’s film gave its mechanical human the face of a workers’ leader. Both works ask who controls labour when people can be copied."
+  },
+  {
+    "from": "metropolis",
+    "to": "on-computable-numbers",
+    "claim": "gave a machine a human face years before",
+    "note": "Lang’s robot looks like a person. Turing’s abstract machine looks like a tape and a set of instructions. Cinema and mathematics gave very different answers to what a machine could imitate."
+  },
+  {
+    "from": "markov-chains",
+    "to": "r-u-r-gives-us-the-word-robot",
+    "claim": "counted patterns in a literary text before",
+    "note": "Markov used a Russian novel to test a mathematical model of language. Čapek’s Czech play later supplied the word robot. These are two routes from literature into the vocabulary of computing."
+  },
+  {
+    "from": "the-mcculloch-pitts-neuron",
+    "to": "turing-asks-the-question",
+    "claim": "used an earlier model by the author of",
+    "note": "McCulloch and Pitts compared what a network of idealised neurons could compute with what a Turing machine could compute. In 1950 Turing shifted the question to how a person might judge a machine’s behaviour."
+  },
+  {
+    "from": "dartmouth-names-the-field",
+    "to": "lisp",
+    "claim": "was organised in part by the designer of",
+    "note": "John McCarthy co-wrote the Dartmouth proposal. At MIT he went on to design LISP, a language for working with symbolic expressions in which both programs and data could be lists."
+  },
+  {
+    "from": "turing-asks-the-question",
+    "to": "eliza",
+    "claim": "made conversation a test put in doubt by",
+    "note": "Turing proposed that a judge try to tell a person from a machine through text. ELIZA showed how even simple pattern matching could give a strong impression of understanding. That reaction alone does not establish that it passed Turing’s test."
+  },
+  {
+    "from": "dartmouth-names-the-field",
+    "to": "eliza",
+    "claim": "put language on the research agenda before",
+    "note": "The Dartmouth proposal asked how to program a machine to use language. ELIZA offered one narrow answer. It matched patterns in a person’s text and turned pieces of their own sentences back into questions."
+  },
+  {
+    "from": "dartmouth-names-the-field",
+    "to": "shakey-the-robot",
+    "claim": "proposed a problem-solving agenda taken up by",
+    "note": "The Dartmouth group wanted machines to solve tasks that called for human intelligence. At SRI, Shakey brought planning into a physical room. It had to sense its surroundings, choose actions and then carry them out."
+  },
+  {
+    "from": "the-perceptron",
+    "to": "shakey-the-robot",
+    "claim": "focused on recognition, one part of the task for",
+    "note": "The perceptron learned to classify patterns. Shakey had a broader problem. Even after identifying objects in a room, it had to work out a sequence of moves. The comparison is between tasks, with no claim that Shakey used a perceptron."
+  },
+  {
+    "from": "eliza",
+    "to": "shakey-the-robot",
+    "claim": "answered in words, unlike the physical actions of",
+    "note": "ELIZA responded to lines of text. SRI’s Shakey also accepted typed instructions, but a useful response meant planning a route and physically moving through a room."
+  },
+  {
+    "from": "the-first-ai-winter",
+    "to": "mycin-diagnoses-infections",
+    "claim": "coincided with the narrower ambitions of",
+    "note": "As funders asked for practical results, Stanford researchers focused on a single medical decision. MYCIN’s antibiotic recommendations could be checked against the decisions of specialists."
+  },
+  {
+    "from": "expert-systems-go-commercial",
+    "to": "hopfield-networks",
+    "claim": "encoded explicit rules, a different approach from",
+    "note": "XCON stored expertise as rules written by people. Hopfield’s model stored patterns in the connections of a network. They illustrate two ways to put knowledge into a machine."
+  },
+  {
+    "from": "hopfield-networks",
+    "to": "backpropagation-breaks-through",
+    "claim": "revived interest in neural networks before",
+    "note": "Hopfield used a network to recover stored patterns. Rumelhart, Hinton and Williams showed how to adjust connections in multiple layers to learn useful internal features. Both helped bring neural networks back into view."
+  },
+  {
+    "from": "expert-systems-go-commercial",
+    "to": "deep-blue-beats-kasparov",
+    "claim": "showed the power of a narrow task before",
+    "note": "Configuring computers and playing chess have clear constraints. XCON applied explicit rules, whereas Deep Blue searched through possible moves and evaluated the resulting positions."
+  },
+  {
+    "from": "convolutions-read-handwriting",
+    "to": "deep-blue-beats-kasparov",
+    "claim": "learnt from examples, in contrast to the search in",
+    "note": "The Bell Labs network adjusted its weights to recognise handwriting. IBM’s chess system gained much of its strength from evaluating huge numbers of possible positions. A single decade saw both approaches succeed."
+  },
+  {
+    "from": "roomba",
+    "to": "nobody-finishes-the-grand-challenge",
+    "claim": "navigated living rooms before the desert test in",
+    "note": "Roomba used simple local behaviours to cover a floor. A driverless vehicle in DARPA’s race had to steer over long distances at speed and avoid obstacles across rough terrain."
+  },
+  {
+    "from": "roomba",
+    "to": "stanley-wins",
+    "claim": "brought autonomy indoors before",
+    "note": "A vacuum cleaner could change direction when its bumper touched an obstacle. A vehicle in the desert had to sense terrain far enough ahead to plan a safe path."
+  },
+  {
+    "from": "stanley-wins",
+    "to": "imagenet",
+    "claim": "learned to recognise terrain before",
+    "note": "Stanley used examples from its own sensors to learn which ground looked drivable. ImageNet tackled visual learning from a different angle by sharing millions of labelled pictures across research groups."
+  },
+  {
+    "from": "stanley-wins",
+    "to": "deep-networks-become-trainable",
+    "claim": "used learning in a car before work on",
+    "note": "Stanley learned to classify terrain from sensor data. The following year, deep belief networks helped popularise a different training approach, learning a stack of representations one layer at a time."
+  },
+  {
+    "from": "deep-networks-become-trainable",
+    "to": "cuda",
+    "claim": "made deeper networks trainable shortly before",
+    "note": "Layer-wise training addressed how to fit a deep network. CUDA gave researchers another way to tackle the cost of the calculations, running many similar operations in parallel on a graphics chip."
+  },
+  {
+    "from": "cuda",
+    "to": "imagenet",
+    "claim": "supplied a tool for the challenge built on",
+    "note": "A large labelled dataset made it useful to train bigger models. CUDA made it practical to divide their calculations over a GPU. The two came together in the 2012 ImageNet competition."
+  },
+  {
+    "from": "imagenet",
+    "to": "watson-wins-jeopardy",
+    "claim": "set a test for vision while IBM prepared",
+    "note": "ImageNet made it possible to measure progress in recognising objects. The quiz show Jeopardy! gave IBM a public test of question answering. Both put a score on a specific machine capability."
+  },
+  {
+    "from": "alexnet",
+    "to": "attention-is-all-you-need",
+    "claim": "scaled vision on GPUs before a similar bet in",
+    "note": "AlexNet split training across two graphics cards. The transformer paper made parallel training a central design goal for language, reducing the need to process a sentence one word at a time."
+  },
+  {
+    "from": "alexnet",
+    "to": "alphago-move-37",
+    "claim": "used a convolutional network, as did",
+    "note": "AlexNet learned to classify images. AlphaGo used convolutional networks on board positions to suggest moves and estimate who was winning, then combined them with tree search."
+  },
+  {
+    "from": "alphago-move-37",
+    "to": "gpt-3",
+    "claim": "trained on expert examples before",
+    "note": "AlphaGo started by learning from human games, then improved through self-play. GPT-3 learned from a large collection of text. Both depended on examples, with very different ways of using them."
+  },
+  {
+    "from": "chatgpt",
+    "to": "altman-is-fired-then-rehired-in-five-days",
+    "claim": "brought the public spotlight to the company behind",
+    "note": "ChatGPT made OpenAI a household name. Less than a year after the launch, a board vote to remove Sam Altman brought the company’s unusual governance structure into public view."
+  },
+  {
+    "from": "chatgpt",
+    "to": "sydney",
+    "claim": "was followed by Microsoft’s launch of",
+    "note": "Microsoft brought an OpenAI language model into Bing a few months after ChatGPT appeared. Long conversations soon led Microsoft to limit the number of turns in its chat product."
+  },
+  {
+    "from": "chatgpt",
+    "to": "the-datacenter-buildout",
+    "claim": "helped spur demand for",
+    "note": "Running a chatbot for millions of people requires computing capacity long after training ends. The major cloud companies expanded their data centres to meet demand for AI alongside their existing businesses."
+  },
+  {
+    "from": "altman-is-fired-then-rehired-in-five-days",
+    "to": "nvidia-offers-openai-100-billion",
+    "claim": "returned the negotiator behind",
+    "note": "Sam Altman returned to OpenAI as chief executive in November 2023. He represented the company two years later when he and Jensen Huang announced the proposed infrastructure partnership."
+  },
+  {
+    "from": "sydney",
+    "to": "the-datacenter-buildout",
+    "claim": "put chat into a search service before",
+    "note": "Microsoft brought a language model into Bing in 2023. Serving that kind of request at search-engine scale was one of the new computing demands facing the companies expanding data centres the following year."
+  },
+  {
+    "from": "trump-and-six-companies-sign-an-accord-on-audits",
+    "to": "openai-requires-safety-cases",
+    "claim": "promised controls later described in detail by",
+    "note": "OpenAI was one of six companies that signed the audit accord. Its December publication explains an internal approval process for research jobs. The example alone cannot establish compliance with every part of the accord."
+  },
+  {
+    "from": "washington-says-reporting-incidents-is-not-optional",
+    "to": "altman-proposes-federal-ai-agency",
+    "claim": "raised questions about enforcement addressed by",
+    "note": "The White House demanded prompt reports of incidents but left the consequences unclear. Altman later proposed a federal regulator with authority over powerful models. The proposal would need government action to take effect."
+  },
+  {
+    "from": "anthropic-reports-on-its-waiting-period",
+    "to": "openai-requires-safety-cases",
+    "claim": "described a restriction inside one lab days before",
+    "note": "Anthropic measured how much work got through a temporary restriction on a new model. OpenAI described a different control, requiring a safety case for research jobs. Both leave room to ask how exceptions are caught."
   }
 ]

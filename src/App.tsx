@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef } from 'react';
 import type { ComponentType } from 'react';
 import Header from './components/Header';
 import { Link, RouteProvider } from './components/kit';
@@ -10,15 +10,14 @@ import { boardIfLoaded, loadBoard } from './components/boardChunk';
 import { CHUNKS, chunkOf } from './components/viewChunks';
 import type { Chunk } from './components/viewChunks';
 import { registerFor } from './lib/corrections';
-import { buildGraph, events as canonEvents, forwardLedger, FIRST, NOW } from './lib/data';
+import { buildGraph } from './lib/data';
 import { matches } from './lib/files';
 import { papersFor, usePapers } from './lib/papers';
 import { useMedia } from './lib/wiki';
 import { useRoute } from './lib/url';
 import { useMode } from './lib/mode';
 import { metaFor, applyMeta } from './lib/meta';
-import { viewById } from './lib/views';
-import { MONO, SANS, GUTTER, RULE, button, ink, shell } from './lib/styles';
+import { button } from './lib/styles';
 import type { Route } from './lib/types';
 
 /* The board is the one heavy view — the canvas, the drag, the pan animation —
@@ -52,13 +51,13 @@ export default function App({ initialRoute }: AppProps) {
   const papers = usePapers();
   const Board = boardIfLoaded() || LazyBoardView;
   const graph = useMemo(() => buildGraph(), []);
-  const media = useMedia(graph.all);
-  const [mode, , full] = useMode();
-  const [year, setYear] = useState(String(FIRST));
+  const media = useMedia(route.view === 'card' || route.view === 'finding' || (route.view === 'board' && !!(route.id || route.clue || route.lead)),
+    route.view + '/' + (route.id || route.finding || ''));
+  const [, , full] = useMode();
   // The 1px progress bar is painted straight into the DOM: a scroll must not
   // re-render the header and the whole page to move it.
   const barRef = useRef<HTMLDivElement>(null);
-  const paint = (p: number) => { if (barRef.current) barRef.current.style.width = (p * 100).toFixed(2) + '%'; };
+  const paint = (p: number) => { if (barRef.current) barRef.current.style.transform = 'scaleX(' + p + ')'; };
 
   // The field and the dropdown read the same index — see `searchText` in
   // files.ts — so the count in the header is a count of what the page shows.
@@ -71,27 +70,25 @@ export default function App({ initialRoute }: AppProps) {
     );
   }, [graph.all, route.category, route.query, route.query ? papers : 0]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // In brief the board shows its landmarks — featured cards, rungs on a lead,
-  // the ends of every case-noted string — plus whatever the reader has open;
-  // the board itself decides that, since the walked chain lives there.
-  const shown = useMemo(() => (full ? items.length : items.filter((e) => e.landmark).length), [items, full]);
-
-  // The page scroll drives the year marker in every view except the board,
-  // which reports its own horizontal position.
+  // One composited transform per frame, independent of the number of events.
   useEffect(() => {
-    if (route.view === 'board') return;
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      paint(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-      const nodes = document.querySelectorAll('[data-year]');
-      let found: string | null = null;
-      nodes.forEach((n) => { if (n.getBoundingClientRect().top < 180) found = n.getAttribute('data-year'); });
-      setYear(found || String(items[0] ? items[0].year : FIRST));
+    paint(0);
+    if (route.view === 'board' || route.view === 'landing') return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      paint(max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0);
     };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [route.view, items]);
 
   // Every route carries its own title, description and canonical URL, so a
@@ -110,8 +107,11 @@ export default function App({ initialRoute }: AppProps) {
   // is, even when the register first sends the reader on to the page that now
   // prints it (CorrectionsView); a section chosen later glides into view.
   const opened = useRef(route.hash);
+  const lastView = useRef(route.view);
   useEffect(() => {
-    if (route.view === 'board') return;
+    const withinBoard = route.view === 'landing' && lastView.current === 'landing';
+    lastView.current = route.view;
+    if (route.view === 'board' || withinBoard) { firstRoute.current = false; return; }
     if (route.hash) {
       // The target may be rendered a frame later than the route; look twice.
       const instant = firstRoute.current || route.hash === opened.current;
@@ -166,19 +166,9 @@ export default function App({ initialRoute }: AppProps) {
   }, [route.view]);
 
   const openOnBoard = useCallback((id: string) => navigate({ view: 'board', id, clue: null, category: 'all', query: '' }), [navigate]);
-  const onBoardPosition = useCallback((y: string, p: number) => { setYear(y); paint(p); }, []);
-
-  const fwd = useMemo(() => forwardLedger(graph), [graph]);
-  const status = route.view === 'board'
-    ? shown + '/' + canonEvents.length + ' cards · ' + graph.edges.length + ' strings · ' + mode
-    : route.view === 'horizon'
-      ? fwd.argued + '/' + fwd.total + ' scenarios carry a string · ' + fwd.crossing + ' cross ' + NOW
-      : route.view === 'case'
-        ? fwd.crossing + ' strings cross ' + NOW + ' · ' + fwd.argued + '/' + fwd.total + ' scenarios argued'
-        : items.length + '/' + canonEvents.length + ' entries · ' + mode;
+  const onBoardPosition = useCallback((_: string, p: number) => paint(p), []);
 
   const view = route.view;
-  const footKind = (viewById[view] && viewById[view].shell) || 'wide';
 
   const About = pick(CHUNKS.about);
   const ArchiveView = pick(CHUNKS.archive);
@@ -215,14 +205,13 @@ export default function App({ initialRoute }: AppProps) {
         onFocus={(e) => { e.currentTarget.style.left = '8px'; }}
         onBlur={(e) => { e.currentTarget.style.left = '-9999px'; }}
       >Skip to content</a>
-      <div style={{ position: 'fixed', inset: 0, zIndex: 60, pointerEvents: 'none', mixBlendMode: 'overlay', backgroundImage: 'repeating-linear-gradient(0deg,rgba(255,255,255,0.028) 0 1px,transparent 1px 3px)' }} />
-      <Header route={route} navigate={navigate} year={year} barRef={barRef} status={status} graph={graph} />
+      <Header barRef={barRef} graph={graph} />
 
       <ErrorBoundary resetKey={view + '|' + (route.finding || '') + '|' + (route.id || '')}>
         <main id="main" tabIndex={-1} aria-busy={turning || undefined} style={{ outline: 'none' }}>
           <Suspense fallback={null}>
           {view === 'landing' && route.missing && <Missing path={route.missing} graph={graph} />}
-          {view === 'landing' && <Landing media={media} />}
+          {view === 'landing' && <Landing graph={graph} />}
           {view === 'about' && <About />}
           {view === 'board' && !isBrowser && <BoardStatic items={items} graph={graph} route={route} />}
           {view === 'board' && isBrowser && (
@@ -239,7 +228,7 @@ export default function App({ initialRoute }: AppProps) {
             </Suspense>
           )}
           {(view === 'archive' || view === 'plates' || view === 'mosaic') && (
-            <ArchiveView mode={view} items={items} media={media} route={route} navigate={navigate} />
+            <ArchiveView mode={view} items={items} route={route} navigate={navigate} />
           )}
           {view === 'horizon' && <HorizonView items={items} graph={graph} route={route} navigate={navigate} onOpen={openOnBoard} />}
           {view === 'case' && <CaseView graph={graph} />}
@@ -253,8 +242,8 @@ export default function App({ initialRoute }: AppProps) {
           {view === 'checks' && <ChecksView />}
           {view === 'check' && <CheckView graph={graph} route={route} />}
           {view === 'charts' && <ChartsView graph={graph} />}
-          {view === 'latest' && <LatestView graph={graph} media={media} />}
-          {view === 'start' && <StartView graph={graph} media={media} />}
+          {view === 'latest' && <LatestView graph={graph} />}
+          {view === 'start' && <StartView graph={graph} />}
           {view === 'files' && <FilesView graph={graph} />}
           {view === 'glossary' && <GlossaryView graph={graph} />}
           {(view === 'person' || view === 'org' || view === 'term') && <EntityView graph={graph} route={route} />}
@@ -269,20 +258,14 @@ export default function App({ initialRoute }: AppProps) {
       </ErrorBoundary>
 
       {view !== 'landing' && view !== 'board' && (
-        <footer style={{ ...shell(footKind), padding: '26px ' + GUTTER + ' 90px', borderTop: RULE, display: 'flex', gap: 34, flexWrap: 'wrap' }}>
-          <p style={{ margin: 0, font: '400 13px/1.65 ' + MONO, color: ink(4), maxWidth: '46ch', textWrap: 'pretty' }}>
-            The board's own text is CC BY-NC-ND 4.0; the code is PolyForm Noncommercial. Quoted sentences and photographs
-            remain under their sources' licences — Wikipedia text is CC BY-SA 4.0.
-          </p>
-          <p style={{ margin: 0, font: '400 13px/1.65 ' + MONO, color: ink(4), maxWidth: '40ch', textWrap: 'pretty' }}>
-            Entries after {NOW} are scenarios, not forecasts. The confidence label is the point;
-            the date is a placeholder.
-          </p>
-          <p style={{ margin: 0, font: '400 11px/1.85 ' + SANS, color: ink(4), display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <Link to={{ view: 'corrections' }}>Corrections</Link>
-            <a href="https://github.com/mobahug/The_AI_Timeline">Source ↗</a>
-            <a href="https://github.com/mobahug/The_AI_Timeline/blob/main/LICENSE">Licence ↗</a>
-          </p>
+        <footer className="endmatter">
+          <Link to={{ view: 'landing', category: 'all', query: '' }}>The AI Timeline</Link>
+          <Link to={{ view: 'about' }}>About</Link>
+          <Link to={{ view: 'start' }}>Board guide</Link>
+          <Link to={{ view: 'corrections' }}>Corrections</Link>
+          <Link to={{ view: 'about', hash: 'licence' }}>Licence</Link>
+          <Link to={{ view: 'about', hash: 'photographs' }}>Image credits</Link>
+          <a href="https://github.com/mobahug/The_AI_Timeline">GitHub</a>
         </footer>
       )}
     </RouteProvider>

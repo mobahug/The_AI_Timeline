@@ -129,3 +129,8 @@ declare module 'virtual:board-changes' {
   const changes: import('./lib/types').Change[];
   export default changes;
 }
+
+declare module '*/data/photos.json?heads' {
+  const photos: { id: string; events: string[]; subject: string }[];
+  export default photos;
+}

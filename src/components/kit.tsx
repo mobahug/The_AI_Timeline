@@ -7,7 +7,7 @@ import { useMode } from '../lib/mode';
 import { paperOf, usePapers } from '../lib/papers';
 import { absolute, copyText } from '../lib/dom';
 import {
-  INK, MONO, SANS, SERIF, STRING_INK, RULE, ROW_RULE, DASHED_RULE, DASHED_ROW, GUTTER,
+  INK, MONO, SANS, SERIF, DISPLAY, STRING_INK, RULE, ROW_RULE, DASHED_RULE, DASHED_ROW, GUTTER,
   badge, button, headline, ink, micro, prose, reading, ref as refStyle, tag, yearBit
 } from '../lib/styles';
 import type { HeadlineSize, Size, Tier, Tone } from '../lib/styles';
@@ -213,11 +213,11 @@ export function Anchor({ id, label, style, children }: { id: string; label?: Rea
 export interface SectionProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> { id?: string; eyebrow?: ReactNode; title?: ReactNode; count?: ReactNode }
 export function Section({ id, eyebrow, title, count, style, children, ...rest }: SectionProps) {
   return (
-    <section id={id} style={{ marginTop: 44, paddingTop: 22, borderTop: RULE, scrollMarginTop: 96, ...style }} {...rest}>
+    <section id={id} style={{ marginTop: 44, paddingTop: 22, borderTop: RULE, scrollMarginTop: 8, ...style }} {...rest}>
       {(eyebrow || title || count) && (
         <div className={id ? 'anchored' : undefined} style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
           {eyebrow && <Eyebrow tier="section" dim>{eyebrow}</Eyebrow>}
-          {title && <h2 style={{ margin: 0, font: '400 clamp(24px,2.7vw,31px)/1.1 ' + SERIF, letterSpacing: '-0.02em', color: INK }}>{id ? <Anchor id={id} label={title}>{title}</Anchor> : title}</h2>}
+          {title && <h2 style={{ margin: 0, font: '700 clamp(25px,2.7vw,32px)/1.1 ' + DISPLAY, letterSpacing: '0', color: INK }}>{id ? <Anchor id={id} label={title}>{title}</Anchor> : title}</h2>}
           {count && <span style={micro(5)}>{count}</span>}
           {id && !title && <Anchor id={id} label={eyebrow} />}
         </div>
@@ -255,7 +255,7 @@ export function FullOnly({ label }: { label?: ReactNode }) {
       onClick={() => setMode('full')}
       style={{ ...micro(4), background: 'transparent', border: '1px dashed rgba(243,240,234,0.22)', borderRadius: 2, padding: '8px 11px', cursor: 'pointer', textAlign: 'left', display: 'inline-block' }}
     >
-      {label || 'More in the full file'} · switch to full →
+      {label || 'More in the full file'} →
     </button>
   );
 }
