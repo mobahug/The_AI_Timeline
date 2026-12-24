@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Rss } from 'lucide-react';
 import { AS_OF, HORIZONS, dayText } from '../lib/data';
 import { dateOf, lately, watchList } from '../lib/latest';
+import news from '../../data/news.json';
 import { changes } from '../lib/changes';
 import { BASE } from '../lib/url';
 import { absolute } from '../lib/dom';
@@ -11,7 +12,7 @@ import type { Graph, Watch } from '../lib/types';
 import '../styles/reading.css';
 
 const sections = [
-  ['record', 'Events'], ['watch', 'Watch list'], ['next', 'Scenarios'],
+  ['record', 'Events'], ['news', 'News desk'], ['watch', 'Watch list'], ['next', 'Scenarios'],
   ['changes', 'Change log'], ['follow', 'Follow updates']
 ];
 
@@ -82,6 +83,22 @@ function LatestView({ graph }: LatestViewProps) {
             </details>;
         })}
         <Link className="ctl more-link" to={{ view: 'archive', newest: true }}>Full timeline <ArrowRight size={16} /></Link>
+      </section>
+
+      <section id="news" className="latest-section">
+        <h2>News desk</h2>
+        <p className="section-note">Headlines from publisher feeds. These leads still need review before they enter the timeline.</p>
+        <ol className="news-desk">
+          {news.map(article => (
+            <li key={article.url}>
+              <a href={article.url} target="_blank" rel="noopener noreferrer">
+                <time dateTime={article.published}>{dayText(article.published.slice(0, 10))}</time>
+                <span className="news-title">{article.title}</span>
+                <span className="news-source">{article.publisher}<ArrowUpRight size={16} aria-hidden /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="watch" className="latest-section">
