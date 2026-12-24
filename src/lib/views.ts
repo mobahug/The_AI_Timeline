@@ -43,12 +43,12 @@ export const VIEWS: View[] = [
     title: 'History of AI by chapter',
     description: 'Read the history of artificial intelligence in chronological chapters covering the mathematics, machines and people behind it.' },
   { id: 'finding', path: 'line/:finding', parent: 'line', sitemap: false, shell: 'route', papers: true },
-  { id: 'case', path: 'case', parent: 'line', sitemap: true, shell: 'route', papers: true,
+  { id: 'case', path: 'case', parent: 'line', sitemap: true, shell: 'route',
     title: 'The case as it stands',
-    description: 'Where the board stands, the road here, and what the case does not do — derived from the data.' },
+    description: 'Trace the events behind future AI scenarios. Follow the links from each documented milestone to the assumptions it informs.' },
   { id: 'horizon', path: 'horizon', parent: 'line', sitemap: true, shell: 'route', papers: true,
     title: 'Future AI scenarios',
-    description: 'Explore three time horizons for AI, each with a confidence rating and the evidence behind the scenario.' },
+    description: 'Explore future AI scenarios by time horizon, with confidence ratings, assumptions and links to the events behind each scenario.' },
   { id: 'predictions', path: 'predictions', parent: 'line', sitemap: true, shell: 'route',
     title: 'Said in advance',
     description: 'Famous predictions about AI — Turing, Simon, Minsky, Kurzweil, Hinton, Musk, Altman, Amodei and more — each quoted from where it was made and set beside what happened.' },
@@ -123,7 +123,7 @@ export const SITEMAP_VIEWS = VIEWS.filter((v) => v.sitemap).map((v) => v.id);
 
 /** The case's lede, printed on its page and on the line's open file. Here, not on
  *  the case's page, so that the line does not bring the case's chunk with it. */
-export const CASE_LEDE = 'Why the present looks the way it does — the road here, what carries forward, and which parts of the record the board has never argued from.';
+export const CASE_LEDE = 'Start with a documented event and follow the red thread to a possible future.';
 
 /** The header tab that belongs to a view — itself, or the tab it files under. */
 export const tabOf = (id: ViewId): ViewId => (viewById[id] && viewById[id].parent) || id;

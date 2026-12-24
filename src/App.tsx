@@ -238,7 +238,7 @@ export default function App({ initialRoute }: AppProps) {
           {(view === 'archive' || view === 'plates' || view === 'mosaic') && (
             <ArchiveView mode={view} items={items} route={route} navigate={navigate} />
           )}
-          {view === 'horizon' && <HorizonView items={items} graph={graph} route={route} navigate={navigate} onOpen={openOnBoard} />}
+          {view === 'horizon' && <HorizonView items={items} graph={graph} route={route} navigate={navigate} />}
           {view === 'case' && <CaseView graph={graph} />}
           {view === 'line' && <LineView graph={graph} />}
           {view === 'finding' && <FindingView graph={graph} route={route} navigate={navigate} onOpen={openOnBoard} media={media} />}

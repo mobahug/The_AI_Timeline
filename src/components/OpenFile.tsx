@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Graph, RoutePatch } from '../lib/types';
-import { NOW, forwardLedger } from '../lib/data';
+import { NOW, LAST, forwardLedger } from '../lib/data';
 import { Door, Doors, Section } from './kit';
 import { CASE_LEDE } from '../lib/views';
 
@@ -17,19 +17,19 @@ export default function OpenFile({ graph }: { graph: Graph }) {
       eyebrow: 'Where it stands',
       title: 'The case as it stands',
       body: CASE_LEDE,
-      figure: fwd.crossing + ' of ' + graph.edges.length + ' strings cross ' + NOW
+      figure: fwd.crossing + ' links to future scenarios'
     },
     {
       to: { view: 'horizon' } as RoutePatch,
       eyebrow: 'What comes next',
       title: 'The horizon',
-      body: 'Every entry past ' + NOW + ' as three horizons — scenarios with a confidence, never a citation — and the strings, if any, that argue for each.',
-      figure: fwd.argued + ' of ' + fwd.total + ' scenarios carry a string'
+      body: 'Explore each scenario, its assumptions and the events behind it.',
+      figure: fwd.total + ' scenarios · ' + (NOW + 1) + '–' + LAST
     }
   ];
 
   return (
-    <Section eyebrow="The open file · two pages">
+    <Section eyebrow="Possible futures">
       <Doors>
         {doors.map((d) => <Door key={d.to.view} {...d} />)}
       </Doors>

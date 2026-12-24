@@ -6,6 +6,7 @@ import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { parse } from '../src/lib/url';
 import { LEADS } from '../src/lib/leads';
+import { projections } from '../src/lib/data';
 
 /* Every page renders on the server — no window, no document — and says what it
    is. This is what the prerenderer relies on, checked without a build. */
@@ -117,12 +118,25 @@ describe('server rendering', () => {
      no route from a scenario to its own dossier at all. */
   it('leaves no card named without a way to it', () => {
     const cards = (html: string) => new Set((html.match(/href="\/card\/([^"]+)\//g) || []));
-    // Every scenario on the horizon, its parents, and the cards its ledgers name.
+    // Every scenario on the horizon and the events behind it.
     expect(cards(render('/horizon/')).size).toBeGreaterThan(20);
-    // The load-bearing record, the roads' other starts, and Movement I's cards.
+    // The historical records and the scenarios that draw on them.
     expect(cards(render('/case/')).size).toBeGreaterThan(20);
     // Every entry of a stretch of the line, not only its lead card.
     expect(cards(render('/line/16/')).size).toBeGreaterThan(5);
+  });
+
+  it('publishes the scenarios, their assumptions and the links back to events without JavaScript', () => {
+    const outlook = render('/horizon/');
+    const evidence = render('/case/');
+    expect(outlook).not.toContain('data/events.json');
+    expect(evidence).not.toContain('data/links.json');
+    expect(outlook.match(/Evidence and assumptions/g)).toHaveLength(projections.length);
+    for (const scenario of projections) {
+      expect(outlook).toContain('/card/' + scenario.id + '/');
+      expect(outlook).toContain('/board/?id=' + scenario.id);
+      expect(evidence).toContain('/card/' + scenario.id + '/');
+    }
   });
 
   it('says so when an address names nothing, without throwing', () => {

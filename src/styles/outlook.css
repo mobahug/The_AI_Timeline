@@ -1,0 +1,70 @@
+/* Each page reads the same connections in a different direction. */
+.outlook .overline, .outlook time { color: #ff8074; }
+.outlook .section-lead p, .outlook section > p, .outlook-footer p {
+  margin: 12px 0 0; max-width: 65ch; color: #cdc9c0; font: 400 17px/1.55 var(--sans); text-wrap: pretty;
+}
+.outlook section { margin-top: 40px; }
+.outlook .period-head { margin-bottom: 14px; }
+.outlook .period-head h2 { width: auto; }
+.outlook .entry-copy, .outlook .entry-pic { grid-area: auto; }
+.outlook-row { display: grid; align-items: start; gap: clamp(18px, 3vw, 48px); padding: 26px 0; border-top: var(--line); }
+.outlook-row > *, .evidence-file > * { min-width: 0; overflow-wrap: anywhere; }
+.outlook-row svg { vertical-align: middle; }
+.outlook-row .entry-title svg { color: #b6b2ab; }
+.outlook-row .entry-title a:hover, .evidence-file:hover h3, .outlook section a:not(.ctl, .evidence-file):hover {
+  text-decoration: underline; text-underline-offset: .15em;
+}
+.scenario { grid-template-columns: 135px minmax(0,1fr) auto; }
+.scenario-date { display: flex; flex-direction: column; align-items: start; gap: 5px; }
+.scenario-date time { font: 400 28px/1.25 var(--typewriter); }
+.scenario-date span { font: 500 14px/1.4 var(--mono); color: var(--secondary); }
+.outlook summary {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; min-height: 42px;
+  list-style: none; font-size: 15px; font-weight: 580;
+}
+.outlook summary::-webkit-details-marker { display: none; }
+.outlook summary svg { flex: none; }
+.outlook details[open] > summary svg { transform: rotate(180deg); }
+.outlook summary:hover, .outlook details[open] > summary { color: #ff8379; }
+.scenario .outlook-connections { margin: 20px 0 0 4px; }
+.outlook-connections li {
+  position: relative; display: grid; gap: 5px; padding: 0 0 20px 18px; border-left: 1px solid #ca4139;
+}
+.outlook-connections li:last-child { padding-bottom: 0; }
+.outlook-connections li::before {
+  content: ''; position: absolute; width: 9px; height: 9px; border-radius: 50%; left: -5px; top: 0;
+  background: #e44338; box-shadow: inset 1px 1px 3px #ffffff57;
+}
+.outlook-connections p { font: 400 15px/1.55 var(--sans); color: #c8c4be; text-wrap: pretty; }
+.outlook-connections a { font: 600 17px/1.36 var(--sans); }
+.outlook a.follow-claim { color: #ff9389 !important; font: 400 15px/1.55 var(--sans); }
+.evidence { grid-template-columns: minmax(0,1.7fr) minmax(270px,1fr); align-items: center; }
+.evidence-file { display: grid; grid-template-columns: 108px minmax(0,1fr); align-items: start; gap: 22px; }
+.evidence-file .entry-pic { transform: rotate(-2deg); }
+.outlook-group { border-top: var(--line); }
+.outlook-group:first-of-type { margin-top: 22px; }
+.outlook-group summary { font: 600 18px/1.4 var(--sans); padding: 18px 0; }
+.outlook-group summary span { color: var(--secondary); font: 500 14px var(--mono); }
+.outlook-group summary svg { margin-left: auto; }
+.outlook-group .outlook-connections { margin: 6px 6px 28px; }
+.outlook-list { display: grid; gap: 14px; padding-bottom: 26px; }
+.outlook-list a { width: fit-content; }
+.outlook-group time { font: 500 15px var(--mono); margin-right: 8px; }
+.outlook-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; border-top: var(--line); padding-top: 34px; }
+.outlook-footer > div { flex: 1 1 470px; }
+@media (max-width: 840px) {
+  .evidence, .scenario { grid-template-columns: 1fr; gap: 14px; padding-block: 22px; }
+  .scenario-date { flex-direction: row; align-items: baseline; gap: 14px; }
+  .scenario-date time { font-size: 22px; }
+  .scenario .ctl { justify-self: start; }
+  .evidence .outlook-connections { margin: 8px 0 0 5px; }
+  .outlook .section-lead p, .outlook-footer p { font-size: 16px; }
+  .outlook-footer > div { margin-bottom: 10px; }
+}
+@media (max-width: 560px) {
+  .evidence-file { display: block; }
+  .evidence-file .entry-copy { display: block; }
+  .evidence-file .entry-pic { float: right; height: 74px; width: 80px; margin: 0 2px 8px 16px; }
+  .evidence-file h3 { margin: 8px 0; }
+  .evidence-file .entry-kind { display: block; }
+}

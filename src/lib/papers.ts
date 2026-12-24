@@ -2,7 +2,6 @@ import { useSyncExternalStore } from 'react';
 import { PAPER_FIELDS } from './types';
 import cards from '../../data/events.json?cards';
 import loaders from '../../data/events.json?loaders';
-import links from '../../data/links.json?heads';
 import { findings } from '../../data/spine.json';
 import { span } from '../../data/threads.json';
 import { PER_PART, searchWordsOf } from './paperParts';
@@ -147,10 +146,6 @@ function required(route: Route): string[] {
     }
     case 'horizon':
       return cards.filter(e => e.year > span.now).map(e => e.id);
-    case 'case': {
-      const future = new Set(cards.filter(e => e.year > span.now).map(e => e.id));
-      return [...new Set(links.filter(l => future.has(l.to) && !future.has(l.from)).map(l => l.from))];
-    }
     default:
       return [];
   }

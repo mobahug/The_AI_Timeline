@@ -295,6 +295,24 @@ async function exercise(mobile: boolean) {
   await page.waitForURL('**/*rung=2');
   await open('latest/#news');
   assert((await el('#news time').count()) > 0);
+  await open('horizon/');
+  const scenario = el('.scenario').first();
+  const date = scenario.locator('time');
+  const year = await date.boundingBox();
+  assert(year && year.width > 40 && year.height < 50, 'Keep the scenario date on a single line');
+  await scenario.locator('summary').click();
+  assert(await scenario.locator('.outlook-connections a').first().isVisible());
+  await checkPage(page);
+  await el('.section-lead a[href*="/case/"]').click();
+  const thread = el('.evidence .follow-claim').first();
+  await thread.waitFor();
+  await checkPage(page);
+  const clueUrl = await thread.getAttribute('href');
+  assert(clueUrl && clueUrl.includes('board/?clue='));
+  await thread.click();
+  await page.waitForURL(new URL(clueUrl, base).href);
+  await el('.map-file').waitFor();
+  await checkPage(page);
   await page.close();
   console.log((mobile ? 'Phone' : 'Desktop') + ' interactions passed.');
 }
