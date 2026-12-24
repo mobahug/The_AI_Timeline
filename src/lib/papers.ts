@@ -136,8 +136,9 @@ const knows = (id: string) => loaded.has(id) || (!!carried[id] && PAPER_FIELDS.e
 
 function required(route: Route): string[] {
   switch (route.view) {
+    // Board summaries and connections are already in the graph. The
+    // details panel subscribes to notes if a reader opens the full file.
     case 'card':
-    case 'board':
     case 'landing':
       return route.id ? [route.id] : [];
     case 'finding': {

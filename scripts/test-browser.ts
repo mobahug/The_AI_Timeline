@@ -133,7 +133,18 @@ async function exercise(mobile: boolean) {
 
   await open('board/?id=chatgpt');
   await el('.map-summary').waitFor();
+  const cachedExcerpts = () => performance.getEntriesByType('resource')
+    .some(entry => entry.name.endsWith('/wiki-cache.json'));
+  assert.equal(await page.evaluate(cachedExcerpts), false, 'A map summary must not download the article cache');
+  const cards = el('#board-canvas button[data-card]');
+  assert((await cards.count()) > 100);
+  assert((await el('#board-canvas .map-print').count()) < (await cards.count()) / 2);
   if (mobile) {
+    const print = await el('#card-chatgpt .map-print').boundingBox();
+    const panel = await el('.sheet-heading').boundingBox();
+    const frame = await el('#board-canvas').boundingBox();
+    assert(print && panel && frame && print.y > frame.y && print.y + print.height < panel.y,
+      'The selected event should fit above the bottom sheet');
     const handle = el('[data-sheet-handle]');
     await handle.tap();
     await el('[data-sheet-handle][aria-expanded="false"]').waitFor();
@@ -142,12 +153,39 @@ async function exercise(mobile: boolean) {
     assert.equal(await handle.locator('button').count(), 0);
   }
   await button('Open file').click();
-  await el('.dossier.embedded').waitFor();
+  await el('.dossier.embedded #sources blockquote').first().waitFor({ state: 'attached' });
+  await page.waitForFunction(cachedExcerpts);
   await button('Back to the card').click();
   await button('Follow connections').click();
   await button('Next clue →').waitFor();
   await checkPage(page);
 
+  // A card far beyond the visible columns must remain a reachable focus
+  // target. Check the paint after a keyboard jump in each arrangement.
+  await open('board/');
+  await button('All').click();
+  const jumpAcross = async (key: 'Home' | 'End') => {
+    const stop = el('#board-canvas [data-card][tabindex="0"]');
+    const before = await stop.getAttribute('data-card');
+    await stop.press(key);
+    await page.waitForFunction(old => {
+      const card = document.activeElement as HTMLElement;
+      const frame = document.getElementById('board-canvas')!.getBoundingClientRect();
+      const rect = card.getBoundingClientRect();
+      return card.dataset.card && card.dataset.card !== old && card.childElementCount > 0 &&
+        rect.x >= frame.x && rect.right <= frame.right;
+    }, before);
+    assert.equal(await stop.count(), 1);
+  };
+  await jumpAcross('End');
+  await jumpAcross('Home');
+  await button('Group by topic').click();
+  await jumpAcross('End');
+  await jumpAcross('Home');
+  await page.getByLabel('Filter by category').selectOption('research');
+  await page.waitForURL('**/*cat=research');
+  await checkPage(page);
+  await button('Highlights').click();
   await open('lead/games-fall/');
   await el('a[href*="board/?lead=games-fall"]').first().click();
   await button('Next rung →').click();

@@ -13,7 +13,7 @@ import { registerFor } from './lib/corrections';
 import { buildGraph } from './lib/data';
 import { matches } from './lib/files';
 import { loadSearch, papersFor, usePapers } from './lib/papers';
-import { citedTitle } from './lib/citation';
+import { findingByNumber } from './lib/spine';
 import { useMedia } from './lib/wiki';
 import { useRoute } from './lib/url';
 import { useMode } from './lib/mode';
@@ -55,11 +55,9 @@ export default function App({ initialRoute }: AppProps) {
   }, [route.query, route.missing]);
   const Board = boardIfLoaded() || LazyBoardView;
   const graph = useMemo(() => buildGraph(), []);
-  const citedArticle = route.id && (route.view === 'card' || route.view === 'board')
-    ? citedTitle(graph.index[route.id]?.url) : null;
-  const needExtracts = !!citedArticle || route.view === 'finding' ||
-    (route.view === 'board' && !!(route.clue || route.lead));
-  const media = useMedia(needExtracts, route.view + '/' + (route.id || route.finding || ''));
+  const cited = route.view === 'finding' ? findingByNumber(route.finding || 1)?.lead
+    : route.view === 'card' ? route.id : null;
+  const media = useMedia(cited ? graph.index[cited] : null);
   const [, , full] = useMode();
   // The 1px progress bar is painted straight into the DOM: a scroll must not
   // re-render the header and the whole page to move it.
@@ -220,13 +218,12 @@ export default function App({ initialRoute }: AppProps) {
           {view === 'landing' && route.missing && <Missing path={route.missing} graph={graph} />}
           {view === 'landing' && <Landing graph={graph} />}
           {view === 'about' && <About />}
-          {view === 'board' && !isBrowser && <BoardStatic items={items} graph={graph} route={route} />}
+          {view === 'board' && !isBrowser && <BoardStatic items={items} />}
           {view === 'board' && isBrowser && (
-            <Suspense fallback={<BoardStatic items={items} graph={graph} route={route} loading />}>
+            <Suspense fallback={<BoardStatic items={items} loading />}>
               <Board
                 items={items}
                 graph={graph}
-                media={media}
                 route={route}
                 navigate={navigate}
                 onYear={onBoardPosition}

@@ -107,27 +107,27 @@ export function bearingOn(event: Event | null | undefined, extract: string | nul
   return { sentences, hits, mentions: hits.length > 0 };
 }
 
-/** A dossier or a finding may need one or more extracts. The static page
- * carries those already. Fetch the remaining text only on client navigation. */
-export function useMedia(needExtracts: boolean, currentId?: string | null): Media {
+/** Load the local cache only when a visible citation needs an excerpt
+ * beyond what the server embedded in the current document. */
+export function useMedia(citation?: Event | null): Media {
+  const titleNeeded = citedTitle(citation?.url);
   const [version, bump] = useState(0);
-  const [first] = useState(currentId);
   useEffect(() => {
-    if (!needExtracts || (currentId === first && Object.keys(cache).length)) return;
+    if (!titleNeeded || cache[titleNeeded]?.extract) return;
     let active = true;
     void readExtracts().then(() => { if (active) bump(v => v + 1); });
     return () => { active = false; };
-  }, [needExtracts, currentId, first]);
+  }, [titleNeeded]);
 
   return useCallback((event): Shot => {
     if (!event || event.future) return { img: '', extract: '', cited: null };
     const title = citedTitle(event.url);
-    if (needExtracts && title) recording?.add(title);
+    if (title && title === titleNeeded) recording?.add(title);
     const extract = title ? cache[title]?.extract || '' : '';
     const cited = !event.url ? null : {
       title: title || event.source || '', url: event.url, extract, wikipedia: !!title
     };
     const photo = photoOf(event.id);
     return { img: photo?.url || '', borrowed: photo?.subject, extract, cited };
-  }, [needExtracts, version]);
+  }, [titleNeeded, version]);
 }

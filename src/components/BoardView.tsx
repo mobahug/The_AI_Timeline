@@ -8,12 +8,13 @@ import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { BoardTools } from './board/BoardTools';
 import { leadById } from '../lib/leads';
 import { leadChain, leadInFull } from '../lib/bodies/leads';
+import { useMedia } from '../lib/wiki';
 import { useMode } from '../lib/mode';
 import { MONO, RED_LIT, CYAN, DUR, EASE, FADE, STATE, micro } from '../lib/styles';
 import { Btn, Empty, RouteProvider } from './kit';
 import { panDuration, panPosition, rubberBand, sheetClaims } from '../lib/motion';
 import type { Claim } from '../lib/motion';
-import type { Event, Graph, Media, Node, Route, Step } from '../lib/types';
+import type { Event, Graph, Node, Route, Step } from '../lib/types';
 import type { Navigate } from '../lib/url';
 import CluePanel from './CluePanel';
 import CardView from './CardView';
@@ -23,6 +24,8 @@ import { keyOf, patchOf, saidOf } from './board/walk';
 import { SHEET_TAIL, SHEET_TRANSITION, settle } from './board/sheet';
 import { useFrameBox, useShellHeight } from './board/frame';
 import type { SheetDrag, Stop } from './board/sheet';
+
+const BLOCK_WIDTH = 320;
 
 /** The keys that walk the wall, and where each one goes (layout.ts). */
 const MOVES: Partial<Record<string, Move>> = {
@@ -36,14 +39,13 @@ let lastFraction: number | null = null;
 export interface BoardViewProps {
   items: Event[];
   graph: Graph;
-  media: Media;
   route: Route;
   navigate: Navigate;
   onYear?: (year: string, fraction: number) => void;
   full: boolean;
 }
 
-export default function BoardView({ items, graph, media, route, navigate, onYear, full }: BoardViewProps) {
+export default function BoardView({ items, graph, route, navigate, onYear, full }: BoardViewProps) {
   const root = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -58,7 +60,8 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     || !window.matchMedia('(hover: none), (pointer: coarse)').matches);
   // A click pins a card open. Hover is only ever a transient preview, so without
   // this the context you deliberately clicked for vanished on mouseleave.
-  const [pinned, setPinned] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(() =>
+    route.id && items.some(e => e.id === route.id) && !route.clue && !route.lead ? route.id : null);
   const [chain, setChain] = useState<Step[] | null>(null);
   const [step, setStep] = useState(0);
   // What the live region says for the last step the reader took along a walk
@@ -80,6 +83,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const [fileOpen, setFileOpen] = useState(false);
   const [, setMode] = useMode();
 
+  const media = useMedia(pinned && (full || fileOpen) ? graph.index[pinned] : null);
   const [grouped, setGrouped] = useState(false);
   const rows = rowCount(box.h);
   const m = useMemo(() => grouped ? metrics(box.h, box.w) : columnMetrics(box.h, box.w), [box.h, box.w, grouped]);
@@ -100,6 +104,13 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const railMode = box.w >= 900;
   const RAIL_W = railMode ? (fileOpen ? Math.min(760, Math.round(box.w * 0.58)) : Math.min(440, Math.round(box.w * 0.36))) : 0;
   const board3 = useMemo(() => grouped ? layout(visible, m) : columns(visible, m, rows), [visible, m, rows, grouped]);
+  // The graph and keyboard order always cover the entire record. Expensive
+  // prints, date labels and SVG curves only need to cover the viewport plus
+  // a margin for fast pans. Advance by a block, never by individual pixels.
+  const [block, setBlock] = useState(0);
+  const drawLeft = (block - 2) * BLOCK_WIDTH;
+  const drawRight = (block + 3) * BLOCK_WIDTH + box.w;
+  const drawAt = (x: number) => x >= drawLeft && x <= drawRight;
   const dates = useMemo(() => grouped ? [] : columnDates(board3.nodes, rows), [grouped, board3, rows]);
   const bands = useMemo(() => grouped ? THREADS : Array.from({ length: rows }, (_, i) =>
     ({ id: String(i), label: 'Row ' + (i + 1) })), [grouped, rows]);
@@ -118,7 +129,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   const chosen = !!(stop && positions[stop]);
   const tabStop = chosen ? stop : firstSeen && positions[firstSeen] ? firstSeen : order.length ? order[0].event.id : null;
   // Read by onScroll, which follows the first card in view only while it is
-  // the stop: once the reader has chosen a card, a pan re-renders nothing.
+  // the stop. Once a reader chooses a card, focus stays put while panning.
   const followView = useRef<boolean>(true);
   followView.current = !chosen;
   // The year and place a run of ↑ ↓ began at, and the card it last landed on.
@@ -607,6 +618,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
     const span = el.scrollWidth - endRoom.current;
     const max = span - el.clientWidth;
     const left = el.scrollLeft;
+    setBlock(Math.floor(Math.max(0, left) / BLOCK_WIDTH));
     const along = Math.min(left, max);
     const right = left + el.clientWidth;
     const fr = (x: number) => Math.min(1, Math.max(0, (x - PAD) / (board3.width - PAD * 2)));
@@ -818,7 +830,8 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
   // space under short content, and never a snap between sizes: the height is
   // measured and the change is animated.
   const PEEK_H = 58;
-  const CAP = { half: Math.max(180, Math.round(shellH * 0.46)), full: Math.max(240, Math.round(shellH * 0.8)) };
+  const halfRoom = Math.max(180, box.h - Math.ceil(m.cardH * 1.1) - 22);
+  const CAP = { half: Math.min(halfRoom, Math.max(180, Math.round(shellH * 0.46))), full: Math.max(240, Math.round(shellH * 0.8)) };
   const [sheet, setSheet] = useState<Stop>('half');
   // The sheet is always its full height and is slid down by what is not shown,
   // so pulling it moves a transform — composited, no layout per frame — and
@@ -1075,7 +1088,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
             border: '1px solid rgba(243,240,234,0.12)', borderRadius: 3, touchAction: m.fits ? 'pan-x' : 'auto',
           }}
         >
-          <div style={{ width: board3.width, minWidth: '100%', height: board3.height + 2 * padY.current, paddingTop: padY.current, boxSizing: 'border-box' }}>
+          <div style={{ width: board3.width, minWidth: '100%', height: board3.height + 2 * padY.current + (railMode ? 0 : CAP.half), paddingTop: padY.current, boxSizing: 'border-box' }}>
           <div
             role="group"
             aria-label="The wall"
@@ -1108,7 +1121,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
             ))}
             </div>
 
-            {dates.map(d => <div className="map-date" key={d.x} style={{ left: d.x }}>{d.label}</div>)}
+            {dates.filter(d => drawAt(d.x)).map(d => <div className="map-date" key={d.x} style={{ left: d.x }}>{d.label}</div>)}
             {grouped && TICKS.map((year) => (
               <div key={year}>
                 <div style={{
@@ -1137,11 +1150,15 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
                 ))}
               </defs>
               {strings.map((s) => {
+                const from = positions[s.from].x, to = positions[s.to].x;
+                // The two cubic control points lie between the pins. Keep
+                // crossings even when both endpoint photos are far away.
+                if (Math.max(from, to) < drawLeft || Math.min(from, to) > drawRight) return null;
                 const onChain = chain ? (chainIds!.includes(s.from) && chainIds!.includes(s.to)) : (active && (s.from === focusId || s.to === focusId));
                 const isStep = current && ((current.from === s.from && current.to === s.to) || (current.from === s.to && current.to === s.from));
                 // Long cross-era links would cover dozens of unrelated entries.
                 // Reveal their full path when either end is being inspected.
-                if (!grouped && !onChain && Math.abs(positions[s.to].x - positions[s.from].x) > m.gap * 4.5) return null;
+                if (!grouped && !onChain && Math.abs(to - from) > m.gap * 4.5) return null;
                 return <StringPath key={s.id} s={s} strong={!!(isStep || (!chain && onChain))} onChain={!!onChain} dim={!!active} />;
               })}
               {/* The ladder: a lead's rungs joined in order, in the lead's hue,
@@ -1204,7 +1221,7 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
                         node={node}
                         compact={!grouped}
                         m={m}
-                        img={media(e).img}
+                        draw={drawAt(node.x) || e.id === tabStop || e.id === focusId || e.id === current?.to}
                         lit={!active || active.includes(e.id)}
                         subject={current ? current.to === e.id : focusId === e.id}
                         raised={!!((current && (current.from === e.id || current.to === e.id)) || focusId === e.id)}

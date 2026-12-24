@@ -136,7 +136,10 @@ describe('a turn waits only for papers that are not here', () => {
     expect(hasPapers(parse('/horizon/'))).toBe(false);
     expect(hasPapers(parse('/board/'))).toBe(true);
     expect(hasPapers(parse('/board/', '?id=chatgpt'))).toBe(true);
-    expect(hasPapers(parse('/board/', '?id=gpt-3'))).toBe(false);
+    // The summary panel only needs the graph. A full dossier still needs its own papers.
+    expect(hasPapers(parse('/board/', '?id=gpt-3'))).toBe(true);
+    expect(papersFor(parse('/board/', '?id=gpt-3'), null)).toBe(null);
+    expect(hasPapers(parse('/card/gpt-3/'))).toBe(false);
     expect(hasPapers(parse('/board/', '?clue=gpt-3%3Echatgpt'))).toBe(true);
     // The field reads every card's papers, and so does the guess on a missed address.
     expect(hasPapers(parse('/archive/', '?q=hinton'))).toBe(false);

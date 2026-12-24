@@ -14,7 +14,9 @@ export interface CardProps {
   node: Node;
   compact?: boolean;
   m: Metrics;
-  img: string;
+  /** Outside the paint range the button and accessible name remain in the
+   * keyboard order. Mount the print and image only as the card approaches. */
+  draw: boolean;
   lit: boolean;
   subject: boolean;
   raised: boolean;
@@ -27,10 +29,9 @@ export interface CardProps {
   onHover: (id: string | null) => void;
   onFocusCard: (id: string) => void;
 }
-export const Card = React.memo(function Card({ node, m, compact, img, lit, subject, raised, hoverable, tabbable, laneTop, onClick, onHover, onFocusCard }: CardProps) {
+export const Card = React.memo(function Card({ node, m, compact, draw, lit, subject, raised, hoverable, tabbable, laneTop, onClick, onHover, onFocusCard }: CardProps) {
   const e = node.event;
-  const f = fade(e.year);
-  const photo = photoOf(e.id);
+  const photo = draw ? photoOf(e.id) : undefined;
   return (
     <button
       type="button"
@@ -55,9 +56,9 @@ export const Card = React.memo(function Card({ node, m, compact, img, lit, subje
         opacity: lit ? 1 : 0.2, zIndex: raised ? 12 : 2
       }}
     >
-      {compact ? <span className={'map-print' + (e.future ? ' future' : '') + (subject ? ' subject' : '')}>
+      {!draw ? null : compact ? <span className={'map-print' + (e.future ? ' future' : '') + (subject ? ' subject' : '')}>
         <i className="pin" aria-hidden="true" />
-        <span className={'map-photo' + (img ? '' : ' no-photo')}>
+        <span className={'map-photo' + (photo ? '' : ' no-photo')}>
           {photo ? <img {...photoAttrs(photo)} alt="" draggable="false" loading="lazy" decoding="async" /> : e.future ? 'What if?' : e.year}
         </span>
         <span className="map-topic"><b>{e.future ? 'Scenario' : whenOf(e)}</b>{e.future ? e.confidence : catLabel(e.category)}</span>
@@ -72,7 +73,7 @@ export const Card = React.memo(function Card({ node, m, compact, img, lit, subje
       }}>
         <span style={{
           position: 'absolute', left: '50%', top: 2, marginLeft: -5, width: 10, height: 10, borderRadius: '50%',
-          background: 'radial-gradient(circle at 35% 30%, oklch(0.9 0.05 ' + catHue(e.category) + '), ' + accent(e.category, f) + ')',
+          background: 'radial-gradient(circle at 35% 30%, oklch(0.9 0.05 ' + catHue(e.category) + '), ' + accent(e.category, fade(e.year)) + ')',
           border: '1px solid rgba(0,0,0,0.35)', boxShadow: '0 2px 4px rgba(0,0,0,0.6)', zIndex: 2
         }} />
         {m.side ? (
@@ -86,8 +87,8 @@ export const Card = React.memo(function Card({ node, m, compact, img, lit, subje
                 font: '400 ' + m.titlePx + 'px/1.14 ' + SERIF, color: '#17161a'
               }}>{e.title}</span>
             </span>
-            {img ? (
-              <img src={img} alt="" crossOrigin="anonymous" loading="lazy" decoding="async" style={{ flex: 'none', width: m.thumb, height: m.thumb, objectFit: 'cover', display: 'block', border: '1px solid rgba(23,22,26,0.22)', filter: CARD_PHOTO_FILTER }} />
+            {photo ? (
+              <img {...photoAttrs(photo)} alt="" loading="lazy" decoding="async" style={{ flex: 'none', width: m.thumb, height: m.thumb, objectFit: 'cover', display: 'block', border: '1px solid rgba(23,22,26,0.22)', filter: CARD_PHOTO_FILTER }} />
             ) : (
               <span aria-hidden="true" style={{
                 flex: 'none', width: m.thumb, height: m.thumb, border: '1px solid rgba(23,22,26,0.22)',
@@ -96,8 +97,8 @@ export const Card = React.memo(function Card({ node, m, compact, img, lit, subje
             )}
           </span>
         ) : (<>
-        {m.photo && (img ? (
-          <img src={img} alt="" crossOrigin="anonymous" loading="lazy" decoding="async" style={{ flex: '1 1 auto', minHeight: 0, width: '100%', objectFit: 'cover', display: 'block', border: '1px solid rgba(23,22,26,0.22)', filter: CARD_PHOTO_FILTER }} />
+        {m.photo && (photo ? (
+          <img {...photoAttrs(photo)} alt="" loading="lazy" decoding="async" style={{ flex: '1 1 auto', minHeight: 0, width: '100%', objectFit: 'cover', display: 'block', border: '1px solid rgba(23,22,26,0.22)', filter: CARD_PHOTO_FILTER }} />
         ) : (
           <span style={{
             flex: '1 1 auto', minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%',

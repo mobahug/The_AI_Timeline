@@ -84,7 +84,7 @@ function describe(route: Route, graph?: Graph | null): { title: string; descript
   if ((route.view === 'card' || route.view === 'board') && route.id && graph) {
     const e = graph.index[route.id];
     if (e) {
-      const why = paperOf(e, 'why');
+      const why = route.view === 'card' ? paperOf(e, 'why') : undefined;
       return { title: e.year + ' · ' + e.title + ' · ' + SITE, description: e.summary + (why ? ' ' + why : '') };
     }
   }

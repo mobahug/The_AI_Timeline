@@ -20,7 +20,7 @@ describe('server rendering', () => {
       ['/line/3/', 'The field is named'],
       ['/case/', 'The case as it stands'],
       ['/horizon/', 'The horizon'],
-      ['/board/', 'The board'],
+      ['/board/', 'Connections'],
       ['/card/chatgpt/', 'ChatGPT'],
       ['/leads/', 'Case files'],
       ['/lead/' + LEADS[0].id + '/', LEADS[0].title],
