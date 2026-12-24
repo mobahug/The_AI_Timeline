@@ -42,8 +42,15 @@ export function useWall(year: number) {
   }, []);
   useEffect(() => {
     reset();
-    window.addEventListener('resize', reset);
-    return () => window.removeEventListener('resize', reset);
+    let width = window.innerWidth;
+    const resized = () => {
+      // A phone's address bar can change viewport height while scrolling.
+      if (!canvas.current || width === window.innerWidth && getComputedStyle(canvas.current).getPropertyValue('--compact').trim() === '1') return;
+      width = window.innerWidth;
+      reset();
+    };
+    window.addEventListener('resize', resized);
+    return () => window.removeEventListener('resize', resized);
   }, [year, reset]);
 
   function magnify(step: number) {

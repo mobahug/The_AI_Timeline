@@ -38,3 +38,5 @@
   .dossier-name .overline { font-size: 11px; }
   .file-jumps { gap: 10px 16px; }
 }
+.citation-code { margin-top: 12px; }
+.citation-code summary { cursor: pointer; font-size: 15px; color: #e2d9cb; padding: 6px 0; }

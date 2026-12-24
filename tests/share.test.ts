@@ -108,22 +108,21 @@ describe('share images', () => {
     expect(made.alt).toContain('3 of its ' + lead.rungs.length + ' rungs');
   });
 
-  /* The site's own image draws three cards on two strings. They are strings
-     the board has — record to record to scenario — not ones drawn for show,
-     and what the image counts is what the board holds. */
-  it('strings the site’s three cards with strings the board has, and counts what it holds', async () => {
-    const ctx = offline(true);
+  it('connects three historical photographs from the opening era and credits each one', async () => {
+    const ctx = shareContext();
     const chain = siteChain(ctx);
-    if (!chain) throw new Error('no chain from the record to a scenario');
+    if (!chain) throw new Error('Missing opening sequence');
     const [a, b, c] = chain;
-    expect([a.future, b.future, c.future]).toEqual([false, false, true]);
-    expect(graph.edges.some((l) => l.from === a.id && l.to === b.id)).toBe(true);
-    expect(graph.edges.some((l) => l.from === b.id && l.to === c.id)).toBe(true);
-
+    expect([a.future, b.future, c.future]).toEqual([false, false, false]);
+    expect(graph.edges.some(l => l.from === a.id && l.to === b.id)).toBe(true);
+    expect(graph.edges.some(l => l.from === b.id && l.to === c.id)).toBe(true);
     const made = await siteShare(ctx);
     expect(await shape(made.png)).toEqual(PREVIEW);
-    expect(made.alt).toContain(graph.all.length + ' entries, ' + graph.edges.length + ' strings, '
-      + graph.edges.filter((l) => l.noted).length + ' case notes');
+    for (const e of chain) {
+      expect(made.alt).toContain(ctx.photoOf(e)!.credit);
+      expect(made.alt).toContain(String(e.year));
+    }
+    await expect(siteShare(offline(false))).rejects.toThrow('three connected photographs');
   });
 
   /* The prerenderer writes each page's image, size and alt into these tags;

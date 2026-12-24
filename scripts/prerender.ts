@@ -185,17 +185,17 @@ function page(route: Route, html: string, meta: PageMeta, media: WikiCache, pape
   const ld = jsonLd(route, meta, url, image);
   const clientOnly = route.view === 'board';
   let out = template;
-  out = out.replace(/<title>[^<]*<\/title>/, '<title>' + esc(meta.title) + '</title>');
-  out = out.replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="' + esc(meta.description) + '" />');
-  out = out.replace(/<meta property="og:title" content="[^"]*" \/>/, '<meta property="og:title" content="' + esc(meta.title) + '" />');
-  out = out.replace(/<meta property="og:description" content="[^"]*" \/>/, '<meta property="og:description" content="' + esc(meta.description) + '" />');
-  out = out.replace(/<meta property="og:image" content="[^"]*" \/>/, '<meta property="og:image" content="' + esc(image) + '" />');
+  out = out.replace(/<title>[^<]*<\/title>/, () => '<title>' + esc(meta.title) + '</title>');
+  out = out.replace(/<meta name="description" content="[^"]*" \/>/, () => '<meta name="description" content="' + esc(meta.description) + '" />');
+  out = out.replace(/<meta property="og:title" content="[^"]*" \/>/, () => '<meta property="og:title" content="' + esc(meta.title) + '" />');
+  out = out.replace(/<meta property="og:description" content="[^"]*" \/>/, () => '<meta property="og:description" content="' + esc(meta.description) + '" />');
+  out = out.replace(/<meta property="og:image" content="[^"]*" \/>/, () => '<meta property="og:image" content="' + esc(image) + '" />');
   // The size lets a preview be laid out before the image arrives; the alt is
   // what a reader who cannot see it is told it shows.
-  out = out.replace(/<meta property="og:image:width" content="[^"]*" \/>/, '<meta property="og:image:width" content="' + SHARE_W + '" />');
-  out = out.replace(/<meta property="og:image:height" content="[^"]*" \/>/, '<meta property="og:image:height" content="' + SHARE_H + '" />');
-  out = out.replace(/<meta property="og:image:alt" content="[^"]*" \/>/, '<meta property="og:image:alt" content="' + esc(share.alt) + '" />');
-  out = out.replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, '<meta name="twitter:image:alt" content="' + esc(share.alt) + '" />');
+  out = out.replace(/<meta property="og:image:width" content="[^"]*" \/>/, () => '<meta property="og:image:width" content="' + SHARE_W + '" />');
+  out = out.replace(/<meta property="og:image:height" content="[^"]*" \/>/, () => '<meta property="og:image:height" content="' + SHARE_H + '" />');
+  out = out.replace(/<meta property="og:image:alt" content="[^"]*" \/>/, () => '<meta property="og:image:alt" content="' + esc(share.alt) + '" />');
+  out = out.replace(/<meta name="twitter:image:alt" content="[^"]*" \/>/, () => '<meta name="twitter:image:alt" content="' + esc(share.alt) + '" />');
   out = out.replace('<meta property="og:type" content="website" />',
     '<meta property="og:type" content="' + (route.view === 'card' || route.view === 'lead' || route.view === 'check' ? 'article' : 'website') + '" />\n'
     + '    <meta property="og:url" content="' + esc(url) + '" />\n'

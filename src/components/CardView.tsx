@@ -67,10 +67,10 @@ const SourceBlock = ({ src, event, page }: { src: Source; event: Event; page: Sh
         <span style={{ ...micro(3), border: '1px solid rgba(243,240,234,0.22)', borderRadius: 2, padding: '3px 7px' }}>{kindLabel(src.kind)}</span>
         <span style={{ ...micro(5), letterSpacing: '0.12em' }}>{src.publisher}{src.date ? ' · ' + dayText(src.date) : ''}{src.at ? ' · at ' + src.at : ''}</span>
         {supports && <span style={{ ...micro(1), color: STRING_INK, letterSpacing: '0.14em' }}>supports the claim</span>}
-        {src.legacy && <span style={micro(5)}>cited, not yet quoted</span>}
+        {src.legacy && <span style={micro(5)}>Background source</span>}
       </div>
       <a href={src.url} target="_blank" rel="noopener" className="ix ix-ref" style={{ display: 'inline-block', marginTop: 8, font: '400 18.5px/1.3 ' + SERIF, color: INK, letterSpacing: '-0.015em', textDecoration: 'none' }}>
-        {src.title || src.publisher} ↗
+        {src.title || src.publisher} <ArrowUpRight size={16} aria-hidden />
       </a>
       {src.quote && <Quote tone={supports ? 'claim' : 'context'} top={9}>{src.quote}</Quote>}
       {/* No hand-picked quote, but the article says something about this entry:
@@ -218,7 +218,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
             </Link>}
             {machine && !embedded && <Link to={{ hash: 'machine' }}>Run the original <ArrowDown size={15} /></Link>}
             {onLeads.length > 0 && <Link to={{ view: 'lead', id: onLeads[0].lead.id, hash: 'rung-' + (onLeads[0].index + 1) }}>Case file <ArrowUpRight size={15} /></Link>}
-            {!!sources.length && !embedded && <Link to={{ hash: 'sources' }}>Sources ({sources.length}) <ArrowDown size={15} /></Link>}
+            {!event.future && !!sources.length && !embedded && <Link to={{ hash: 'sources' }}>Sources ({sources.length}) <ArrowDown size={15} /></Link>}
           </nav>
         </div>
       </div>
@@ -411,7 +411,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           )}
           {strength.state !== 'quoted' && sources.length > 0 && (
             <p style={{ margin: '16px 0 0', font: '400 13.5px/1.7 ' + MONO, color: ink(5), maxWidth: '70ch' }}>
-              This entry is cited but not yet quoted: no source on it carries a verbatim line supporting the claim. Until a source has been read and the line chosen, treat the citations as background.
+              These citations provide background. A supporting quotation is still needed.
             </p>
           )}
         </Section>
@@ -420,7 +420,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {event.future && (
         <Section id="scenario" title="About this scenario">
           <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '60ch' }}>
-            Everything past {NOW} is a scenario. It carries a confidence rather than a citation, and the year is a placeholder — read the confidence, not the date. Whether anything on the board argues for it is shown above.
+            This is one possible outcome after {NOW}. The year is illustrative. The confidence label reflects how strongly the available evidence supports this scenario.
           </p>
         </Section>
       )}
@@ -429,13 +429,16 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {!embedded && (
         <Section id="cite" title="Cite this event">
           <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(3), maxWidth: '72ch', overflowWrap: 'anywhere' }}>{citation(event, kept)}</p>
-          <pre tabIndex={0} aria-label="The citation as BibTeX" style={{ margin: '14px 0 0', padding: '12px 14px', font: '400 13.5px/1.6 ' + MONO, color: ink(3), background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 2, overflowX: 'auto', maxWidth: '100%' }}>{bibtex(event, kept)}</pre>
+          <details className="citation-code">
+            <summary>BibTeX</summary>
+            <pre tabIndex={0} aria-label="The citation as BibTeX" style={{ margin: '14px 0 0', padding: '12px 14px', font: '400 13.5px/1.6 ' + MONO, color: ink(3), background: 'rgba(243,240,234,0.035)', border: '1px solid rgba(243,240,234,0.12)', borderRadius: 2, overflowX: 'auto', maxWidth: '100%' }}>{bibtex(event, kept)}</pre>
+          </details>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
             <CopyText text={citation(event, kept)} label="Copy citation" />
             <CopyText text={bibtex(event, kept)} label="Copy BibTeX" />
           </div>
           <p style={{ margin: '14px 0 0', font: '400 13.5px/1.7 ' + MONO, color: ink(5), maxWidth: '72ch' }}>
-            The board's own words are <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener" className="ix-ref" style={{ color: ink(3) }}>CC BY-NC-ND 4.0</a>: share them with credit, and do not sell or alter them. Quoted sentences remain their publishers'.
+            Original writing is available under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener" className="ix-ref" style={{ color: ink(3) }}>CC BY-NC-ND 4.0</a>. Quotations belong to their publishers.
           </p>
         </Section>
       )}

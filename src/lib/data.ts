@@ -1,3 +1,4 @@
+import { citedTitle } from './citation';
 import rawEvents from '../../data/events.json?cards';
 import rawLinks from '../../data/links.json?heads';
 import meta from '../../data/threads.json';
@@ -440,7 +441,7 @@ export function sourcesOf(event: Dossier | null | undefined): Source[] {
   if (!event.url) return [];
   return [{
     kind: /wikipedia\.org/.test(event.url) ? 'encyclopedia' : 'article',
-    publisher: event.source || '', title: event.wikiTitle || event.source || '',
+    publisher: event.source || '', title: citedTitle(event.url) || event.source || '',
     url: event.url, date: '', at: '', quote: '', supports: 'context', legacy: true
   }];
 }

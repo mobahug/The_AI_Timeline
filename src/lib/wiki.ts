@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import photos from '../../data/photos.json?heads';
 import { thumbnailWidth } from './photoSize';
+import { citedTitle } from './citation';
 import { BASE } from './url';
 import type { Event, Media, Shot, WikiCache } from './types';
 
@@ -44,7 +45,7 @@ export function primeMedia(pages?: WikiCache | null): void {
 export function usedMedia(): WikiCache {
   const out: WikiCache = {};
   recording?.forEach(title => {
-    if (cache[title]) out[title] = { img: '', extract: cache[title].extract };
+    if (cache[title]) out[title] = { extract: cache[title].extract };
   });
   return out;
 }
@@ -54,23 +55,6 @@ function readExtracts(): Promise<void> {
     .then(res => { if (!res.ok) throw new Error('Article cache unavailable'); return res.json(); })
     .then(pages => { cache = pages; })
     .catch(() => { pending = null; });
-}
-
-/** The article a citation URL points at. Deliberately not the same as wikiTitle:
- *  wikiTitle chooses the illustration, the URL is the evidence. After the source
- *  audit repointed several citations the two differ on purpose, and text shown to
- *  a reader must come from the page we cite — never from the page we borrowed a
- *  photograph from. */
-export function citedTitle(url: string | null | undefined): string | null {
-  if (!url) return null;
-  try {
-    const u = new URL(url);
-    if (!/(^|\.)wikipedia\.org$/.test(u.hostname)) return null;
-    if (!u.pathname.startsWith('/wiki/')) return null;
-    return decodeURIComponent(u.pathname.slice('/wiki/'.length)).replace(/_/g, ' ');
-  } catch {
-    return null;
-  }
 }
 
 /**

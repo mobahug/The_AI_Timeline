@@ -161,7 +161,7 @@ export default function Landing({ graph }: { graph: Graph }) {
             <div className="connection-tip">{nameOf(graph, raised.from)} <span>→</span> {nameOf(graph, raised.to)}</div>}
           <div className="zoom-tools">
             <button onClick={() => wall.magnify(-15)} aria-label="Zoom out" disabled={wall.zoom <= .7}><Minus size={17} /></button>
-            <button onClick={wall.reset} className="zoom-label" aria-label="Reset zoom and layout">{Math.round(wall.zoom * 100)}%</button>
+            <button onClick={wall.reset} className="zoom-label" aria-label={Math.round(wall.zoom * 100) + '% · Reset zoom and layout'}>{Math.round(wall.zoom * 100)}%</button>
             <button onClick={() => wall.magnify(15)} aria-label="Zoom in" disabled={wall.zoom >= 2.2}><Plus size={17} /></button>
             <button onClick={wall.reset} aria-label="Reset board" title="Reset board" disabled={!wall.changed}>
               {wall.changed ? <RotateCcw size={17} /> : <Expand size={18} />}

@@ -74,7 +74,9 @@ describe('server rendering', () => {
     const shell = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
     expect(shell).not.toContain('fonts.googleapis.com');
     expect(shell).not.toContain('fonts.gstatic.com');
-    expect(shell).toContain('@font-face');
+    const css = readFileSync(join(__dirname, '..', 'src/styles/base.css'), 'utf8');
+    expect(css).toContain('@font-face');
+    expect(css).not.toContain('https://');
     // A font is fetched in CORS mode even from its own origin: without this the
     // preload misses and the file is downloaded a second time.
     const preloads = shell.match(/<link rel="preload"[^>]*>/g) || [];

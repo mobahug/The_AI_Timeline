@@ -4,6 +4,7 @@ import { THREADS, TICKS, FIRST, NOW, CATEGORIES, accent, buildChain, catHue, yea
 import { PAD, metrics, layout, stringPath, inTime, seek, firstInView } from '../lib/layout';
 import type { Aim, Move } from '../lib/layout';
 import { columnDates, columnMetrics, columns, rowCount } from '../lib/columns';
+import { ChevronDown, ChevronUp, X } from 'lucide-react';
 import { BoardTools } from './board/BoardTools';
 import { leadById } from '../lib/leads';
 import { leadChain, leadInFull } from '../lib/bodies/leads';
@@ -1315,26 +1316,23 @@ export default function BoardView({ items, graph, media, route, navigate, onYear
           >
            <div ref={panelInner}>
             {!railMode && (
-              // The handle: a strip the sheet is pulled by, that names what is
-              // selected so the peek state is never a blank bar.
-              <div
-                data-sheet-handle=""
-                className="grab sheet-handle"
-                role="button"
-                aria-label={sheet === 'peek' ? 'Expand the panel' : 'Collapse the panel'}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSheet((v) => (v === 'peek' ? 'half' : 'peek')); } }}
-                style={{
-                  position: 'sticky', top: 0, zIndex: 3, display: 'flex', alignItems: 'center', gap: 10, height: PEEK_H, boxSizing: 'border-box',
-                  padding: '14px 14px 8px', touchAction: 'none', userSelect: 'none', background: 'rgba(10,10,11,0.985)',
-                  borderBottom: sheet === 'peek' ? 'none' : '1px solid rgba(243,240,234,0.08)'
-                }}
-              >
-                <span aria-hidden="true" className="grabber" style={{ position: 'absolute', left: '50%', top: 6, width: 36, height: 4, marginLeft: -18, borderRadius: 2, background: 'rgba(243,240,234,0.32)' }} />
-                <span style={{ ...micro(current ? 3 : 4), color: current ? RED_LIT : undefined, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textTransform: 'none', letterSpacing: '0.08em', font: '400 11px/1.3 ' + MONO }}>{peekLabel}</span>
-                <span style={{ flex: 1 }} />
-                <span style={{ ...micro(5), flex: 'none' }}>{sheet === 'peek' ? 'pull up ▴' : sheet === 'full' ? 'pull down ▾' : '▴ ▾'}</span>
-                <Btn size="sm" tone="dim" onPointerDown={(e) => e.stopPropagation()} onClick={leave} aria-label="Close" style={{ flex: 'none' }}>✕</Btn>
+              <div className="sheet-heading" style={{ height: PEEK_H }}>
+                <button
+                  data-sheet-handle=""
+                  type="button"
+                  className="grab sheet-handle"
+                  aria-expanded={sheet !== 'peek'}
+                  aria-label={(sheet === 'peek' ? 'Expand ' : 'Collapse ') + peekLabel}
+                  // A pointer release is already handled by the drag gesture.
+                  onClick={e => { if (!e.detail) setSheet(v => v === 'peek' ? 'half' : 'peek'); }}
+                >
+                  <span aria-hidden="true" className="grabber" />
+                  <span className="sheet-subject">{peekLabel}</span>
+                  {sheet === 'peek' ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                </button>
+                <button type="button" className="icon-control" onPointerDown={e => e.stopPropagation()} onClick={leave} aria-label="Close">
+                  <X size={20} />
+                </button>
               </div>
             )}
             {/* At peek the content below the strip is out of reach of the tab

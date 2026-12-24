@@ -12,13 +12,15 @@
     "typecheck": "tsc --noEmit",
     "test": "tsc --noEmit && vitest run",
     "test:watch": "vitest",
-    "fetch:images": "tsx scripts/fetch-images.ts",
+    "cache:extracts": "tsx scripts/cache-extracts.ts",
     "check:links": "tsx scripts/check-links.ts",
     "check:quotes": "tsx --max-http-header-size=65536 scripts/check-quotes.ts",
     "gen:sitemap": "tsx scripts/gen-sitemap.ts",
     "gen:feed": "tsx scripts/gen-feed.ts",
     "news:check": "tsx scripts/sync-news.ts --dry-run",
-    "news:sync": "tsx scripts/sync-news.ts"
+    "news:sync": "tsx scripts/sync-news.ts",
+    "verify:dist": "tsx scripts/verify-dist.ts",
+    "test:browser": "tsx scripts/test-browser.ts"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -31,12 +33,14 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "entities": "^9.0.0",
+    "parse5": "^8.1.1",
+    "playwright-core": "^1.66.1",
     "satori": "^0.51.0",
     "saxes": "^6.0.0",
     "sharp": "^0.35.5",
     "tsx": "^4.23.13",
     "typescript": "~7.0",
-    "vite": "^8.3.4",
+    "vite": "^8.4.6",
     "vitest": "^5.0.4",
     "wawoff2": "^2.0.1"
   },

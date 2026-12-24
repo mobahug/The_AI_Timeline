@@ -18,7 +18,8 @@ import satori from 'satori';
 import type { Font } from 'satori';
 import sharp from 'sharp';
 import { decompress } from 'wawoff2';
-import { FIRST, LAST, THREADS, accent, buildGraph, catHue, catLabel, fade, stringsOf } from '../src/lib/data';
+import { firstCase, nameOf } from '../src/lib/chapters';
+import { THREADS, accent, buildGraph, catHue, catLabel, fade, stringsOf } from '../src/lib/data';
 import { LEADS, buildLead } from '../src/lib/leads';
 import { tiltOf } from '../src/lib/layout';
 import { BOARD_GROUND, CARD_PHOTO_FILTER, INK, MANILA, MONO, PAPER, SERIF, ink, paperInk } from '../src/lib/styles';
@@ -53,8 +54,8 @@ export interface ShareContext {
    names are the ones SERIF and MONO ask for first. */
 let faces: Promise<Font[]> | null = null;
 export function fonts(): Promise<Font[]> {
-  const face = async (name: string, file: string, weight: 400 | 500, style: 'normal' | 'italic'): Promise<Font[]> =>
-    Promise.all(['latin', 'latin-ext'].map(async (subset) => ({
+  const face = async (name: string, file: string, weight: 400 | 500 | 700, style: 'normal' | 'italic', subsets = ['latin', 'latin-ext']): Promise<Font[]> =>
+    Promise.all(subsets.map(async (subset) => ({
       name: subset === 'latin' ? name : name + ' (' + subset + ')', weight, style,
       data: Buffer.from(await decompress(await readFile(join(root, 'public', 'fonts', file + '-' + subset + '.woff2'))))
     })));
@@ -63,7 +64,9 @@ export function fonts(): Promise<Font[]> {
       face('Instrument Serif', 'instrument-serif-400', 400, 'normal'),
       face('Instrument Serif', 'instrument-serif-400-italic', 400, 'italic'),
       face('IBM Plex Mono', 'plex-mono-400', 400, 'normal'),
-      face('IBM Plex Mono', 'plex-mono-500', 500, 'normal')
+      face('IBM Plex Mono', 'plex-mono-500', 500, 'normal'),
+      face('Barlow Condensed', 'barlow-condensed-700', 700, 'normal', ['latin']),
+      face('Special Elite', 'special-elite-400', 400, 'normal', ['latin'])
     ]).then((sets) => sets.flat());
   }
   return faces;
@@ -149,38 +152,39 @@ export function filterMatrix(css: string): { matrix: number[][]; offset: number[
    token the board's CSS uses — worked by sharp on the photograph alone. Given
    to satori as a CSS filter it becomes an SVG filter over the whole image,
    which nearly doubled the time to rasterise a card. */
-const PRINT = filterMatrix(CARD_PHOTO_FILTER);
 type Row = [number, number, number, number];
-const PRINT_MATRIX: [Row, Row, Row, Row] = [
-  [PRINT.matrix[0][0], PRINT.matrix[0][1], PRINT.matrix[0][2], 0],
-  [PRINT.matrix[1][0], PRINT.matrix[1][1], PRINT.matrix[1][2], 0],
-  [PRINT.matrix[2][0], PRINT.matrix[2][1], PRINT.matrix[2][2], 0],
-  [0, 0, 0, 1]
-];
+function printStyle(filter: string) {
+  const { matrix, offset } = filterMatrix(filter);
+  const channel = (row: number[]): Row => [row[0], row[1], row[2], 0];
+  const rgba: [Row, Row, Row, Row] = [channel(matrix[0]), channel(matrix[1]), channel(matrix[2]), [0, 0, 0, 1]];
+  return { rgba, offset: [...offset, 0] };
+}
+const CARD_PRINT = printStyle(CARD_PHOTO_FILTER);
+const COVER_PRINT = printStyle('grayscale(1) contrast(1.12) sepia(0.19)');
 
 /** A picture cut to a frame, as a data URI satori can embed. A photograph fills
  *  the frame, cropped where sharp finds the most to look at — a face, usually. A
  *  drawing or a cut-out is shown whole and inset on the card's own paper, as a
  *  print of it would be: cropping a logo to fill a square cuts its name off. */
-async function framed(pic: Picture, w: number, h: number): Promise<string> {
+async function framed(pic: Picture, w: number, h: number, style = CARD_PRINT): Promise<string> {
   // Decoded first to 8-bit RGBA, whatever it came as — greyscale, a palette,
   // a GIF's first frame — so the print's matrix always has four bands to mix.
   const { data, info } = await sharp(pic.bytes).autoOrient().toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const raw = { raw: { width: info.width, height: info.height, channels: 4 as const } };
   const { isOpaque } = await sharp(data, raw).stats();
   const inset = Math.round(Math.min(w, h) * 0.08);
-  const img = sharp(data, raw).recomb(PRINT_MATRIX).linear([1, 1, 1, 1], [...PRINT.offset, 0]);
+  const img = sharp(data, raw).recomb(style.rgba).linear([1, 1, 1, 1], style.offset);
   const out = pic.drawing || !isOpaque
     ? img.resize(w - 2 * inset, h - 2 * inset, { fit: 'contain', background: CLEAR })
       .extend({ top: inset, bottom: inset, left: inset, right: inset, background: CLEAR })
-    : img.resize(w, h, { fit: 'cover', position: 'attention' });
+    : img.resize(w, h, { fit: 'cover', position: style === COVER_PRINT ? 'centre' : 'attention' });
   return 'data:image/png;base64,' + (await out.png({ compressionLevel: 1 }).toBuffer()).toString('base64');
 }
 
-async function photoFor(e: Event, ctx: ShareContext, w: number, h: number) {
+async function photoFor(e: Event, ctx: ShareContext, w: number, h: number, style = CARD_PRINT) {
   const pic = ctx.photoOf(e);
   if (!pic) return null;
-  const uri = await framed({ ...pic, bytes: await pic.read() }, w, h);
+  const uri = await framed({ ...pic, bytes: await pic.read() }, w, h, style);
   return { uri, subject: pic.subject, credit: pic.credit };
 }
 
@@ -469,7 +473,6 @@ export async function cardShare(e: Event, ctx: ShareContext): Promise<Drawn & { 
  *  credit in three lines at most, year, title — and the sizes its title may
  *  take, largest first, in two lines at most. */
 interface SmallSize { w: number; h: number; pad: number; photoH: number; credit: number; year: number; labels: number[] }
-const SITE_CARD: SmallSize = { w: 206, h: 258, pad: 11, photoH: 110, credit: 8.5, year: 14, labels: [23, 21, 19, 17] };
 const RUNG_CARD: SmallSize = { w: 172, h: 228, pad: 10, photoH: 88, credit: 8, year: 13, labels: [20, 18, 16] };
 /** A small card's edge, and its photograph's. */
 const SMALL_EDGE = 1.5;
@@ -571,49 +574,62 @@ export async function leadShare(lead: LeadHead, ctx: ShareContext): Promise<Draw
 
 /* ─── The site ──────────────────────────────────────────────────────────── */
 
-/** Three cards for the site's own image, and the two strings between them: the
- *  longest reach the board can show in two strings, from a card on the record
- *  through another to a scenario, both record cards with a picture. Read from
- *  the graph, so the image follows the board as it grows. */
+// Follow two real strings on the opening wall, in its reading order. An
+// editor changing the arrangement can never accidentally invent a connection.
 export function siteChain(ctx: ShareContext): Event[] | null {
-  const { edges, index } = ctx.graph;
-  let best: Event[] | null = null;
-  for (const ab of edges) {
-    const a = index[ab.from];
-    const b = index[ab.to];
-    if (a.future || b.future || !ctx.photoOf(a) || !ctx.photoOf(b)) continue;
-    for (const bc of edges) {
-      const c = index[bc.to];
-      if (bc.from === b.id && c.future && (!best || c.year - a.year > best[2].year - best[0].year)) best = [a, b, c];
+  const { index, edges } = ctx.graph;
+  const events = firstCase.cards.map(c => index[c.id]).filter(e => e && !e.future && ctx.photoOf(e));
+  const joins = (a: Event, b: Event) => edges.some(l => l.from === a.id && l.to === b.id);
+  for (const a of events) {
+    for (const b of events) {
+      if (!joins(a, b)) continue;
+      const c = events.find(e => joins(b, e));
+      if (c) return [a, b, c];
     }
   }
-  return best;
+  return null;
 }
 
-/** The site's own image, for every page that is not a card or a lead: the
- *  name, the span, three cards on string, and what the board holds — counted
- *  from the data, never typed. */
 export async function siteShare(ctx: ShareContext): Promise<Drawn> {
-  const chain = siteChain(ctx) || [];
-  const places = [{ x: 96, y: 268 }, { x: 497, y: 232 }, { x: 898, y: 284 }];
-  const smalls = await Promise.all(chain.map((e, i) => small(e, ctx, SITE_CARD, places[i], e.title, accent(e.category, fade(e.year)), catHue(e.category))));
-  const notes = ctx.graph.edges.filter((l) => l.noted).length;
-  const counts = ctx.graph.all.length + ' entries · ' + ctx.graph.edges.length + ' strings · ' + notes + ' case notes';
-  const png = await rasterise(ground(null),
+  const chain = siteChain(ctx);
+  if (!chain) throw new Error('The opening wall needs three connected photographs for the link preview.');
+  const pins = [{ x: 202, y: 242, tilt: -5 }, { x: 600, y: 190, tilt: 2 }, { x: 998, y: 241, tilt: 4 }];
+  const prints = await Promise.all(chain.map(async (event, i) => ({
+    event, ...pins[i], label: nameOf(ctx.graph, event.id), photo: (await photoFor(event, ctx, 264, 230, COVER_PRINT))!
+  })));
+  const strands = pins.slice(1).map((b, i) => ({
+    pts: between(pins[i].x, pins[i].y, b.x, b.y), tone: '#e92723', dashed: false
+  }));
+  const fingerprint = await sharp(join(root, 'public/favicon.svg'), { density: 288 }).resize(102).png().toBuffer();
+  const wall = sharp({
+    create: { width: SHARE_W, height: SHARE_H, channels: 4, background: '#1d1c1a' }
+  }).composite([
+    { input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><radialGradient id="light" cy="27%" r="66%"><stop stop-color="#474136"/><stop offset="1" stop-color="#111111"/></radialGradient><rect width="100%" height="100%" fill="url(#light)"/></svg>') },
+    { input: await sharp(join(root, 'public/slate.webp')).blur(1.7).png().toBuffer(), tile: true, blend: 'overlay' }
+  ]).raw().toBuffer();
+  const png = await rasterise(wall,
     <Layer>
-      <div style={{ position: 'absolute', left: 74, top: 46, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ fontFamily: SERIF, fontSize: 116, lineHeight: 1, letterSpacing: -116 * 0.03, color: INK }}>The AI Timeline</div>
-        <div style={{ ...microStyle(21, 4), letterSpacing: 21 * 0.14, marginTop: 18 }}>{FIRST + ' — ' + LAST + ' · An investigation board'}</div>
+      <div style={{ position: 'absolute', top: 34, width: SHARE_W, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 25 }}>
+        <img src={'data:image/png;base64,' + fingerprint.toString('base64')} width={90} height={99} />
+        <div style={{ fontFamily: 'Barlow Condensed', fontWeight: 700, fontSize: 106, lineHeight: 1, color: '#f5efe4' }}>THE AI TIMELINE</div>
       </div>
-      {smalls.map((s) => <SmallCard key={s.e.id} s={s} />)}
-      <Strings strands={strung(smalls, (from) => accent(from.e.category, 0))} width={2.6} />
-      {smalls.map((s) => <Pin key={s.e.id + '-pin'} x={pinOf(s).x} y={pinOf(s).y} size={16} hue={s.hue} tone={s.tone} />)}
-      <div style={{ ...microStyle(21, 4), letterSpacing: 21 * 0.12, position: 'absolute', left: 78, bottom: 46 }}>{counts}</div>
+      {prints.map(({ event, x, y, tilt, label, photo }) => (
+        <div key={event.id} style={{
+          position: 'absolute', left: x - 146, top: y - 11, width: 292, padding: 14, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', background: '#eee8d8', color: '#181713', fontFamily: 'Special Elite', lineHeight: 1,
+          transform: 'rotate(' + tilt + 'deg)', transformOrigin: '50% 11px', boxShadow: '0 12px 24px #000000a6'
+        }}>
+          <img width={264} height={230} src={photo.uri} />
+          <div style={{ marginTop: 16, fontSize: 24, color: '#a82b21' }}>{'— ' + event.year + ' —'}</div>
+          <div style={{ marginTop: 7, fontSize: label.length > 16 ? 23 : 26 }}>{label}</div>
+        </div>
+      ))}
+      <Strings strands={strands} width={4} />
+      {prints.map(({ event, x, y }) => <Pin key={event.id} x={x} y={y} size={26} hue={25} tone="#bf1512 40%, #800600 86%" />)}
     </Layer>
   );
-  const alt = 'The AI Timeline, an investigation board of artificial intelligence from ' + FIRST + ' to ' + LAST + '.'
-    + (chain.length ? ' Three cards are pinned to it and strung together: ' + chain.map((e) => e.year + ', ' + e.title + (e.future ? ' (a scenario)' : '')).join('; ') + '.' : '')
-    + ' ' + counts.replace(/ · /g, ', ') + '.';
+  const alt = 'The AI Timeline. Red thread connects three photographs on a dark evidence board. '
+    + prints.map(p => p.event.year + ' · ' + p.label + ' (' + p.photo.credit + ').').join(' ');
   return { png, alt };
 }
 

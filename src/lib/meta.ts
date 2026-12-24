@@ -9,7 +9,7 @@ import { PLEDGED, pledgeById } from './pledges';
 import { entityById } from './files';
 import { paperOf } from './papers';
 import { viewById } from './views';
-import { hrefFor, PUBLISHED } from './url';
+import { BASE, hrefFor, PUBLISHED } from './url';
 import type { Entity, Graph, PageMeta, Route } from './types';
 
 const SITE = 'The AI Timeline';
@@ -157,11 +157,37 @@ export function applyMeta(meta: PageMeta): void {
   // fragment, and for the board no open card — the same one the prerenderer
   // wrote, so a crawler never sees two canonicals for one document.
   const { view, id, finding, era } = meta.route;
+  if (meta.route.missing) {
+    set('meta[name="robots"]', 'content', 'noindex');
+    return;
+  }
+  document.head.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   const canonical = new URL(hrefFor({
     view, id: view === 'board' || view === 'landing' ? null : id, finding, era: view === 'landing' ? era : null
   }), PUBLISHED).toString();
   set('meta[property="og:url"]', 'content', canonical);
   let canon = document.head.querySelector('link[rel="canonical"]');
   if (!canon) { canon = document.createElement('link'); canon.setAttribute('rel', 'canonical'); document.head.appendChild(canon); }
-  if (canon.getAttribute('href') !== canonical) canon.setAttribute('href', canonical);
+  // Keep the full build-time structured data and descriptive photo credits
+  // during hydration and changes to search, filters or the open panel.
+  if (canon.getAttribute('href') === canonical) return;
+  canon.setAttribute('href', canonical);
+  const article = view === 'card' || view === 'lead' || view === 'check';
+  const own = (view === 'card' || view === 'lead') && id;
+  const path = own ? 'og/' + view + '/' + encodeURIComponent(own) + '.png' : 'og.png';
+  const image = new URL(BASE + path, PUBLISHED).toString();
+  const alt = own ? meta.title : 'The AI Timeline. Red thread connects three photographs on a dark evidence board.';
+  set('meta[property="og:type"]', 'content', article ? 'article' : 'website');
+  set('meta[property="og:image"]', 'content', image);
+  set('meta[property="og:image:alt"]', 'content', alt);
+  set('meta[name="twitter:image:alt"]', 'content', alt);
+  // An in-app navigation reuses the document. Discard the previous article
+  // and breadcrumbs when the new page takes its place.
+  const ld = document.head.querySelector('script[type="application/ld+json"]') || document.createElement('script');
+  ld.setAttribute('type', 'application/ld+json');
+  ld.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'WebPage', url: canonical,
+    name: meta.title, description: meta.description, image
+  });
+  if (!ld.isConnected) document.head.appendChild(ld);
 }

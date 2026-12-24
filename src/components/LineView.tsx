@@ -143,7 +143,7 @@ function LineView({ graph }: LineViewProps) {
                         <Link
                           to={{ view: 'board', clue: { from: c.from, to: c.to } }}
                           className="ix-row"
-                          style={{ minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 9px', paddingBottom: 4 }}
+                          style={{ minWidth: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 9px', padding: '7px 0', minHeight: 34 }}
                         >
                           <Ref event={from} size={13.5} />
                           <Claim tone={accent(from.category, 0)}>{c.claim}</Claim>

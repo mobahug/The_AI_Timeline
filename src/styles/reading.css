@@ -72,7 +72,7 @@
 img:is([data-photo="fei-fei-li"], [data-photo="john-hopfield"], [data-photo="claude-shannon"]) { object-position: center 8%; }
 img:is([data-photo="microsoft-copilot"], [data-photo="chatgpt"], [data-photo="lenet"], [data-photo="artificial-neuron"], [data-photo="stanford-university"]) { object-fit: contain; }
 .entry-pic > span {
-  display: grid; height: 100%; place-items: center; font: 400 21px/1.2 var(--typewriter); color: #655746;
+  display: grid; height: 100%; place-items: center; font: 400 21px/1.2 var(--typewriter); color: #544432;
   border: 1px dashed #50412cad; background-color: #dbcdb8;
 }
 .entry-copy { display: grid; gap: 6px; max-width: 78ch; }
@@ -217,7 +217,7 @@ img:is([data-photo="microsoft-copilot"], [data-photo="chatgpt"], [data-photo="le
 .guide-idea .crosslinks { margin-top: 15px; gap: 10px 24px; }
 
 .news-desk a {
-  display: grid; align-items: baseline; grid-template-columns: 136px 1fr auto;
+  text-decoration: none; color: var(--paper); display: grid; align-items: baseline; grid-template-columns: 136px 1fr auto;
   gap: 18px; border-top: var(--line); padding: 18px 0;
 }
 .news-desk time { color: #ff8479; font: 500 14px/1.5 var(--mono); white-space: nowrap; }

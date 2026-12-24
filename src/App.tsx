@@ -13,6 +13,7 @@ import { registerFor } from './lib/corrections';
 import { buildGraph } from './lib/data';
 import { matches } from './lib/files';
 import { loadSearch, papersFor, usePapers } from './lib/papers';
+import { citedTitle } from './lib/citation';
 import { useMedia } from './lib/wiki';
 import { useRoute } from './lib/url';
 import { useMode } from './lib/mode';
@@ -54,8 +55,11 @@ export default function App({ initialRoute }: AppProps) {
   }, [route.query, route.missing]);
   const Board = boardIfLoaded() || LazyBoardView;
   const graph = useMemo(() => buildGraph(), []);
-  const media = useMedia(route.view === 'card' || route.view === 'finding' || (route.view === 'board' && !!(route.id || route.clue || route.lead)),
-    route.view + '/' + (route.id || route.finding || ''));
+  const citedArticle = route.id && (route.view === 'card' || route.view === 'board')
+    ? citedTitle(graph.index[route.id]?.url) : null;
+  const needExtracts = !!citedArticle || route.view === 'finding' ||
+    (route.view === 'board' && !!(route.clue || route.lead));
+  const media = useMedia(needExtracts, route.view + '/' + (route.id || route.finding || ''));
   const [, , full] = useMode();
   // The 1px progress bar is painted straight into the DOM: a scroll must not
   // re-render the header and the whole page to move it.
@@ -239,7 +243,7 @@ export default function App({ initialRoute }: AppProps) {
           {view === 'finding' && <FindingView graph={graph} route={route} navigate={navigate} onOpen={openOnBoard} media={media} />}
           {view === 'card' && <CardView graph={graph} route={route} media={media} />}
           {view === 'leads' && <LeadsView graph={graph} />}
-          {view === 'lead' && <LeadView graph={graph} route={route} media={media} />}
+          {view === 'lead' && <LeadView graph={graph} route={route} />}
           {view === 'questions' && <QuestionsView />}
           {view === 'question' && <QuestionView graph={graph} route={route} />}
           {view === 'checks' && <ChecksView />}

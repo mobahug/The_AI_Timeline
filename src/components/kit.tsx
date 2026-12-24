@@ -109,7 +109,7 @@ export function Ref({ event, size = 15, to, onClick, mono, style }: RefProps) {
   // change of voice in the middle of a sentence.
   const inner = mono ? <>{event.year} {event.title}</> : <><span style={yearBit}>{event.year}</span>{event.title}</>;
   const s = { ...refStyle(size, mono), ...style };
-  if (to) return <Link to={to} className="ix-ref" style={s}>{inner}</Link>;
+  if (to) return <Link to={to} className={mono ? 'ix-ref inline-ref' : 'ix-ref'} style={s}>{inner}</Link>;
   if (onClick) {
     return (
       <button type="button" className="ix ix-ref" onClick={onClick} style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', ...s }}>

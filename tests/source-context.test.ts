@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { citedTitle, bearingOn, splitSentences } from '../src/lib/wiki';
+import { citedTitle } from '../src/lib/citation';
+import { bearingOn, splitSentences } from '../src/lib/wiki';
 import { buildGraph } from '../src/lib/data';
 import type { Event, WikiCache } from '../src/lib/types';
 
@@ -34,6 +35,15 @@ describe('the cited page is cached for every Wikipedia citation', () => {
       .filter((e) => e.url && citedTitle(e.url))
       .filter((e) => !cache[citedTitle(e.url) as string]);
     expect(missing.map((e) => e.title + ' -> ' + citedTitle(e.url))).toEqual([]);
+  });
+
+  it('only carries the cited extracts and no obsolete image URLs', () => {
+    const titles = new Set(record.map(e => citedTitle(e.url)).filter(t => t !== null));
+    expect(new Set(Object.keys(cache))).toEqual(titles);
+    for (const article of Object.values(cache)) {
+      expect(Object.keys(article)).toEqual(['extract']);
+      expect(article.extract.trim().length).toBeGreaterThan(0);
+    }
   });
 
   it('never shows text from a different page than the one cited', () => {

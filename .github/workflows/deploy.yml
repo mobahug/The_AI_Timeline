@@ -41,6 +41,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_news
         run: npm run news:sync
       - run: npm run build
+      - run: npm run verify:dist
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

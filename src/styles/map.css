@@ -53,3 +53,50 @@
   .map-control select { width: 100%; font-size: 13px; }
   .map-tools .map-query { position: absolute; top: 16px; left: 45%; font-size: 12px; max-width: 12vw; }
 }
+
+.map-file { padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.map-file-bar, .map-summary, .map-file .case-tools, .map-external, .map-external a, .map-lead {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.map-file-bar { min-height: 38px; gap: 3px; border-bottom: var(--line); padding-bottom: 6px; }
+.map-file-bar > span { margin-right: auto; color: #e7ddd0; }
+.map-file-bar button { width: 36px; height: 36px; }
+.map-summary { gap: 16px; flex-wrap: nowrap; overflow-wrap: anywhere; }
+.map-summary img {
+  flex: none; width: clamp(72px, 8vw, 90px); height: clamp(72px, 8vw, 90px);
+  border: 4px solid #e8dfd1; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) sepia(.17);
+}
+.map-summary small, .map-references small { font: 500 14px/1.4 var(--mono); color: #ff887d; }
+.map-summary h2 { font: 700 31px/1.08 var(--display); margin: 4px 0 0; text-wrap: balance; }
+.map-file > p { font: 400 16px/1.53 var(--sans); color: #dbd5cc; margin: 0; }
+.map-file .case-tools .ctl { flex: 1 1 auto; padding: 10px 13px; font-size: 14px; }
+.map-external { gap: 7px 15px; }
+.map-external a, .map-lead { font: 500 14px/1.45 var(--sans); color: #e9dac4 !important; gap: 4px; }
+.map-external a:hover, .map-lead:hover { text-decoration: underline; }
+.map-external button { margin-left: auto; }
+.map-references h3 { margin: 6px 0 10px; }
+.map-references button {
+  display: grid; width: 100%; gap: 12px; border-top: var(--line); padding: 12px 0;
+  grid-template-columns: minmax(40px,auto) 1fr 16px; text-align: left; align-items: center;
+  font: 500 15px/1.4 var(--sans);
+}
+.map-references button:hover { color: #ffa096; }
+.map-references button small { font-size: 12px; }
+
+.sheet-heading {
+  position: sticky; top: 0; z-index: 3; background: #101011; border-bottom: var(--line);
+  display: flex; padding: 0 8px; width: 100%; gap: 6px; align-items: center;
+}
+.sheet-heading .sheet-handle {
+  display: flex; align-items: center; gap: 10px; height: 100%; flex: 1;
+  padding: 9px 5px 3px; touch-action: none; user-select: none; min-width: 0;
+}
+.grabber { position: absolute; top: 6px; left: calc(50% - 18px); width: 36px; height: 4px; background: #ffffff52; border-radius: 2px; }
+.sheet-subject {
+  font: 400 14px/1.3 var(--sans); text-align: left; min-width: 0; margin-right: auto;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.map-file :is(h2,h3)[tabindex="-1"]:focus { outline: none; }
+.map-file .overline { margin-bottom: 0; }
+.map-file .map-references h3 { margin-bottom: 8px; }
+.map-external a { text-decoration: none; }

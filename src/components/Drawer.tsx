@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { ArrowLeft, Bookmark, X } from 'lucide-react';
 import { toggleSaved, useSaved } from '../lib/saved';
 import type { ReactNode } from 'react';
@@ -18,7 +18,7 @@ export function Drawer({ title, close, back, children, kind = '', page }: Drawer
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const outside = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
     return () => dialog.close();

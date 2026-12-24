@@ -1,5 +1,6 @@
 import React from 'react';
-import type { Graph, LeadKind, Media, Route } from '../lib/types';
+import { photoAttrs, photoOf } from '../lib/wiki';
+import type { Graph, LeadKind, Route } from '../lib/types';
 import { NOW, accent, catLabel } from '../lib/data';
 import { LEADS, buildLead } from '../lib/leads';
 import { leadInFull } from '../lib/bodies/leads';
@@ -14,9 +15,9 @@ import { ladders } from '../lib/stats';
 
 const KIND: Record<LeadKind, string> = { capability: 'Capability', failure: 'Failure', economy: 'Economy' };
 
-export interface LeadViewProps { graph: Graph; route: Route; media?: Media | null }
+export interface LeadViewProps { graph: Graph; route: Route }
 
-function LeadView({ graph, route, media }: LeadViewProps) {
+function LeadView({ graph, route }: LeadViewProps) {
   const lead = leadInFull(route.id as string);
   if (!lead) {
     return (
@@ -74,7 +75,7 @@ function LeadView({ graph, route, media }: LeadViewProps) {
         <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {b.rungs.map((r, i) => {
             const e = r.card;
-            const shot = media ? media(e) : { img: '' };
+            const photo = photoOf(e.id);
             const step = i > 0 ? b.steps[i - 1] : null;
             return (
               <li key={r.event} id={'rung-' + r.n} style={{ borderTop: i ? ROW_RULE : 'none', padding: '22px 0', scrollMarginTop: 96 }}>
@@ -98,13 +99,12 @@ function LeadView({ graph, route, media }: LeadViewProps) {
                     <Anchor id={'rung-' + r.n} label={r.label} style={{ font: '400 clamp(24px,3vw,34px)/1 ' + SERIF, color: tone, fontVariantNumeric: 'tabular-nums' }}>{String(r.n).padStart(2, '0')}</Anchor>
                   </div>
 
-                  {/* An <img>, not a background, so Wikimedia is asked without cookies. */}
                   <div aria-hidden="true" style={{
                     ...frame(e.future), flex: 'none', width: 96, height: 96, overflow: 'hidden',
-                    backgroundImage: shot.img ? undefined : PLACEHOLDER,
-                    filter: shot.img ? PHOTO_FILTER : undefined
+                    backgroundImage: photo ? undefined : PLACEHOLDER,
+                    filter: photo ? PHOTO_FILTER : undefined
                   }}>
-                    {shot.img && <img src={shot.img} alt="" crossOrigin="anonymous" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />}
+                    {photo && <img {...photoAttrs(photo)} alt="" loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />}
                   </div>
 
                   <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 9 }}>

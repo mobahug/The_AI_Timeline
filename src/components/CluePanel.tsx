@@ -1,16 +1,16 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, X } from 'lucide-react';
 import { SaveButton } from './Drawer';
 import { photoOf } from '../lib/wiki';
 import React from 'react';
 import type { CSSProperties } from 'react';
 import type { Adjacent, Event, Graph, Media, Step } from '../lib/types';
-import { stringsOf } from '../lib/data';
+import { catLabel, stringsOf, whenOf } from '../lib/data';
 import { leadById, leadsOf } from '../lib/leads';
 import { noteOf } from '../lib/bodies/links';
 import { entitiesOf } from '../lib/files';
 import { paperOf, usePapers } from '../lib/papers';
 import { INK, MONO, RED, RED_LIT, SANS, SERIF, FADE, PHOTO_FILTER, frame, ink, micro, sourceLink } from '../lib/styles';
-import { Btn, CardTriple, Chips, Claim, CopyLink, Eyebrow, Figures, First, Reading } from './kit';
+import { Btn, CardTriple, Chips, Claim, CopyLink, Eyebrow, Figures, Link, Reading } from './kit';
 import EvidenceStrip from './EvidenceStrip';
 
 /* These rows carry the actual argument, so they wrap. They used to be nowrap with
@@ -57,8 +57,7 @@ export interface CluePanelProps {
 }
 
 export default function CluePanel({ graph, chain: walked, step, current, focus, media, full, nested, onStep, onJump, onExit, onOpenChain, onOpenCard, onOpenClue, onOpenLead, onOpenFile }: CluePanelProps) {
-  // A card's reading, quote and figures are its papers; the board sends for
-  // them as it opens (boardChunk.ts), and the panel draws again when they land.
+  // Hover previews need only a summary. Pinned files can load their notes.
   usePapers();
   const chain = walked || [];
   /* Three lists inside this panel scroll on their own. In the rail that is
@@ -196,94 +195,70 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
   }
 
   if (focus) {
-    const shot = media(focus);
-    const { into, outOf } = stringsOf(graph, focus.id);
-    const figures = full ? paperOf(focus, 'figures') || [] : [];
+    const { id } = focus;
+    const photo = photoOf(id);
+    const { into, outOf } = stringsOf(graph, id);
+    const pinned = !!onOpenFile;
+    const figures = full && pinned ? paperOf(focus, 'figures') || [] : [];
+    const group = (label: string, rows: Adjacent[]) => rows.length > 0 && (
+      <section className="map-references">
+        <h3 className="overline">{label}</h3>
+        {rows.map(a => {
+          const other = graph.index[a.id];
+          const from = a.out ? focus : other;
+          const to = a.out ? other : focus;
+          return (
+            <button type="button" key={a.edge} onClick={() => onOpenClue(from.id, to.id)}>
+              <small>{other.future ? 'Scenario' : other.year}</small>
+              <span>{other.title}</span>
+              <ChevronRight size={16} />
+            </button>
+          );
+        })}
+      </section>
+    );
     return (
-      <div style={shell}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', width: '100%', animation: FADE }}>
-          {/* A photograph earns its space; a placeholder for a missing one is a
-              block of nothing, and the card on the board already says "no photo". */}
-          {/* A square, always the same size: a photograph that varies in shape from
-              card to card made the panel a different shape every time. */}
-          {shot.img && (
-            <div aria-hidden="true" style={{
-              flex: 'none', width: 105, height: 105, margin: '16px 0 0 16px', ...frame(focus.future), overflow: 'hidden',
-              filter: PHOTO_FILTER
-            }}>
-              <img src={shot.img} alt="" data-drawing={photoOf(focus.id)?.drawing} data-photo={photoOf(focus.id)?.id} decoding="async" style={{ display: 'block', width: '100%', height: '100%' }} />
-            </div>
-          )}
-          <div style={{ flex: '1 1 280px', minWidth: 0, padding: 'clamp(13px,3vw,18px) clamp(14px,3vw,22px)', display: 'flex', gap: 'clamp(14px,3vw,26px)', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <CardTriple event={focus} size="panel" titleStyle={{ font: '700 31px/1.05 var(--display)', letterSpacing: 0 }} />
-              {focus.firsts && <First>{focus.firsts}</First>}
-              <div style={{ font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '64ch', textWrap: 'pretty' }}>{focus.summary}</div>
-              <Reading event={focus} style={{ marginTop: 2 }} />
-              <EvidenceStrip event={focus} media={media} compact />
-              {figures.length > 0 && <Figures figures={figures} style={{ marginTop: 4 }} />}
-              {full && (() => { const n = entitiesOf(focus); return <Chips items={[...n.people, ...n.orgs, ...n.terms]} label="Names" />; })()}
-              {(() => {
-                const on = leadsOf(focus.id);
-                return on.length ? (
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                    <span style={micro(5)}>On a lead</span>
-                    {on.map(({ lead, index }) => (
-                      <button key={lead.id} type="button" className="ix ix-chip" onClick={() => onOpenLead && onOpenLead(lead.id, index + 1)} style={{ ...micro(3), color: 'oklch(0.82 0.13 ' + lead.hue + ')', background: 'transparent', border: '1px solid oklch(0.6 0.1 ' + lead.hue + ')', borderRadius: 2, padding: '5px 8px', cursor: 'pointer', textTransform: 'none', letterSpacing: '0.08em', font: '400 13px/1 ' + MONO }}>
-                        {lead.title} · rung {index + 1} →
-                      </button>
-                    ))}
-                  </div>
-                ) : null;
-              })()}
-              <div className="case-tools" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 2 }}>
-                {/* The file opens here, on the board; the dossier is also a page of its own. */}
-                {onOpenFile && <Btn tone="loud" onClick={onOpenFile}>Open file →</Btn>}
-                {(graph.adjacency[focus.id] || []).length > 0 &&
-                  <Btn onClick={() => onOpenChain(focus.id)}>Follow connections →</Btn>}
-                <Btn tone="dim" to={{ view: 'card', id: focus.id }}>Event page</Btn>
-                <SaveButton id={focus.id} compact />
-                {focus.url && <a href={focus.url} target="_blank" rel="noopener" className="ix ix-ref" style={sourceLink}>{focus.source || 'Source'} <ArrowUpRight size={14} aria-hidden /></a>}
-                <span style={{ flex: 1 }} />
-                {/* The card's own page, not the board's address: it is the one a link
-                    preview can describe, and it opens on the board in one click. */}
-                <CopyLink label="Copy link" tone="dim" to={{ view: 'card', id: focus.id }} />
-                <Btn tone="dim" onClick={onExit}>Close</Btn>
-              </div>
-            </div>
-            <div style={{ flex: '1 1 270px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6, ...wells(220) }}>
-              {(() => {
-                const group = (label: string, list: Adjacent[]) => list.length > 0 && (
-                  <React.Fragment key={label}>
-                    <Eyebrow tier="section" style={{ marginTop: 2 }}>{label}</Eyebrow>
-                    {list.map((a, i) => (
-                      <button
-                        key={label + i}
-                        type="button"
-                        className="ix ix-chip"
-                        onClick={() => {
-                          // a.out means focus caused a.id; otherwise a.id caused focus
-                          const from = a.out ? focus.id : a.id;
-                          const to = a.out ? a.id : focus.id;
-                          if (onOpenClue) onOpenClue(from, to);
-                          else if (onOpenCard) onOpenCard(a.id);
-                          else onOpenChain(a.id);
-                        }}
-                        style={chip(false)}
-                      >
-                        {/* The verb precedes the card it names, so it carries no arrow. */}
-                        <Claim wrap sep="none">{a.claim}</Claim>{'  '}
-                        {graph.index[a.id].year} {graph.index[a.id].title}
-                      </button>
-                    ))}
-                  </React.Fragment>
-                );
-                if (!into.length && !outOf.length) return <span style={micro(5)}>No strings attached to this card yet</span>;
-                return <>{group('What led to this', into)}{group('What this led to', outOf)}</>;
-              })()}
-            </div>
+      <div className="map-file" style={{ animation: FADE }}>
+        <div className="map-file-bar">
+          <span className="overline">{focus.future ? 'Scenario · ' + focus.confidence : catLabel(focus.category)}</span>
+          {pinned && <>
+            <SaveButton id={id} compact />
+            {nested && <button className="icon-control" type="button" onClick={onExit} aria-label="Close event"><X size={20} /></button>}
+          </>}
+        </div>
+        <div className="map-summary">
+          {photo && <img src={photo.thumb} data-drawing={photo.drawing} alt="" width="90" height="90" />}
+          <div>
+            <small>{focus.future ? focus.year : whenOf(focus)}</small>
+            <h2>{focus.title}</h2>
           </div>
         </div>
+        <p>{focus.summary}</p>
+        {!pinned ? <div className="overline">Select to explore</div> : <>
+          <div className="case-tools">
+            <button type="button" className="ctl pale" onClick={onOpenFile}>Open file</button>
+            {(into.length + outOf.length) > 0 && <button type="button" className="ctl" onClick={() => onOpenChain(id)}>Follow connections</button>}
+          </div>
+          <div className="map-external">
+            <Link to={{ view: 'card', id, query: '', category: 'all' }}>Event page <ArrowUpRight size={14} /></Link>
+            {focus.url && <a href={focus.url} target="_blank" rel="noopener noreferrer">{focus.source || 'Source'} <ArrowUpRight size={14} /></a>}
+            <CopyLink label="Copy link" tone="dim" to={{ view: 'card', id, query: '', category: 'all' }} />
+          </div>
+          {full && <>
+            <Reading event={focus} />
+            <EvidenceStrip event={focus} media={media} compact />
+            {figures.length > 0 && <Figures figures={figures} />}
+            <Chips items={Object.values(entitiesOf(focus)).flat()} label="Names" />
+          </>}
+          {leadsOf(id).map(({ lead, index }) => (
+            <button className="map-lead" key={lead.id} type="button" onClick={() => onOpenLead?.(lead.id, index + 1)}>
+              Case file · {lead.title} <ChevronRight size={15} />
+            </button>
+          ))}
+          {group('Earlier connections', into)}
+          {group('Later connections', outOf)}
+          {into.length + outOf.length === 0 && <p>No connections recorded yet.</p>}
+        </>}
       </div>
     );
   }
