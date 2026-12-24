@@ -20,7 +20,8 @@
   {
     "from": "the-perceptron",
     "to": "perceptrons-closes-a-door",
-    "claim": "had its limits proved by"
+    "claim": "became the subject of",
+    "note": "Rosenblatt showed how to learn weights from examples. Minsky and Papert asked which problems a perceptron with local detectors could represent at all. Even perfect training could leave it unable to distinguish odd from even."
   },
   {
     "from": "perceptrons-closes-a-door",
@@ -37,7 +38,8 @@
   {
     "from": "expert-systems-go-commercial",
     "to": "the-second-ai-winter",
-    "claim": "fell short of expectations in"
+    "claim": "exposed the upkeep problem behind",
+    "note": "XCON could configure a VAX by applying rules for its parts. Each change to the catalogue meant checking how the rules interacted. That maintenance burden grew just as cheaper workstations undercut the market for specialised hardware."
   },
   {
     "from": "backpropagation-breaks-through",
@@ -48,12 +50,14 @@
   {
     "from": "convolutions-read-handwriting",
     "to": "alexnet",
-    "claim": "scaled into"
+    "claim": "used the architecture later scaled up by",
+    "note": "At Bell Labs, a detector that recognised a stroke in one part of a handwritten digit could look for it elsewhere. AlexNet used the same idea across layers of a much larger network trained on photographs."
   },
   {
     "from": "moore-s-law",
     "to": "cuda",
-    "claim": "made cheap enough for"
+    "claim": "helped make room on a chip for",
+    "note": "As chips held more components, designers could put many parallel processors on a graphics card. CUDA gave programmers a way to use that hardware for calculations outside graphics."
   },
   {
     "from": "cuda",
@@ -64,7 +68,8 @@
   {
     "from": "imagenet",
     "to": "alexnet",
-    "claim": "was the test won by"
+    "claim": "provided the benchmark won by",
+    "note": "ImageNet gave competing systems the same labelled photographs and the same scoring rule. In 2012 AlexNet missed the right label in its top five guesses on 15.3% of the test images. The runner-up missed 26.2%."
   },
   {
     "from": "alexnet",
@@ -105,7 +110,8 @@
   {
     "from": "openai-goes-capped-profit-microsoft-puts-in-1bn",
     "to": "gpt-3",
-    "claim": "bought the compute for"
+    "claim": "provided cloud infrastructure for",
+    "note": "Microsoft became OpenAI’s exclusive cloud provider in 2019. The following year OpenAI described training GPT-3, a 175-billion-parameter model, on infrastructure supplied by Microsoft."
   },
   {
     "from": "attention-is-all-you-need",
@@ -122,12 +128,14 @@
   {
     "from": "gpt-3",
     "to": "chatgpt",
-    "claim": "was wrapped as"
+    "claim": "was an earlier model in the family behind",
+    "note": "GPT-3 demonstrated how much a language model could do from a few examples in a prompt. ChatGPT put a related GPT-3.5 model through additional dialogue training and gave users a place to ask follow-up questions."
   },
   {
     "from": "gpt-2-s-staged-release",
     "to": "the-pause-letter",
-    "claim": "rehearsed the argument of"
+    "claim": "raised a different version of the question in",
+    "note": "In 2019 OpenAI delayed distributing a model it had already trained. Four years later the signatories of the pause letter wanted labs to wait before starting larger training runs. The proposed decision point had moved earlier."
   },
   {
     "from": "chatgpt",
@@ -144,7 +152,8 @@
   {
     "from": "chatgpt",
     "to": "the-pause-letter",
-    "claim": "triggered"
+    "claim": "brought the public into the debate behind",
+    "note": "ChatGPT made rapid adoption visible to anyone following AI. The letter that followed drew its proposed limit at GPT-4, asking labs to pause the training of more powerful systems for six months."
   },
   {
     "from": "eliza",
@@ -155,7 +164,8 @@
   {
     "from": "an-engineer-says-lamda-is-sentient",
     "to": "sydney",
-    "claim": "was a dress rehearsal for"
+    "claim": "foreshadowed a dispute over chatbot behaviour in",
+    "note": "Lemoine took LaMDA’s first-person statements as signs of an inner life. When Bing produced similarly personal messages, Microsoft focused on how conversations changed as they grew longer and capped their length."
   },
   {
     "from": "google-fires-timnit-gebru",
@@ -166,7 +176,8 @@
   {
     "from": "musk-and-altman-found-openai",
     "to": "anthropic-founded-by-departing-openai-staff",
-    "claim": "split into"
+    "claim": "was the original workplace of the founders of",
+    "note": "Several of the people who set up Anthropic had worked together at OpenAI. Disagreements over safety and the direction of research followed them into the founding of a separate lab."
   },
   {
     "from": "openai-goes-capped-profit-microsoft-puts-in-1bn",
@@ -183,12 +194,14 @@
   {
     "from": "altman-is-fired-then-rehired-in-five-days",
     "to": "musk-sues-openai",
-    "claim": "was cited in"
+    "claim": "was cited in",
+    "note": "Musk’s complaint pointed to Altman’s rapid return and the replacement of board members as evidence for his argument about who controlled OpenAI. That interpretation was a claim by a party to the lawsuit."
   },
   {
     "from": "musk-leaves-the-openai-board",
     "to": "musk-sues-openai",
-    "claim": "came back as"
+    "claim": "became part of the disputed history in",
+    "note": "Musk and OpenAI gave different accounts of the split. Their disagreement over whether he had favoured a for-profit structure became material when he sued over the lab’s original mission."
   },
   {
     "from": "the-pause-letter",
@@ -199,17 +212,20 @@
   {
     "from": "bletchley-and-the-executive-orders",
     "to": "the-eu-ai-act-is-adopted",
-    "claim": "raced"
+    "claim": "illustrated an alternative to",
+    "note": "The Bletchley Declaration set out risks that governments agreed to study together. The EU legislation specified which obligations would fall on companies operating in its market. Work on the European proposal had begun two years earlier."
   },
   {
     "from": "the-eu-proposes-the-ai-act",
     "to": "the-eu-ai-act-is-adopted",
-    "claim": "took three years to become"
+    "claim": "became law three years later with",
+    "note": "The Commission proposed sorting AI systems by the risks of their uses in April 2021. The Council gave the final approval in May 2024. The law retained that structure and added rules for general-purpose models."
   },
   {
     "from": "the-eu-ai-act-is-adopted",
     "to": "ai-act-obligations-bite",
-    "claim": "comes due as"
+    "claim": "set the timetable later revised in",
+    "note": "Adoption started several clocks. Providers of general-purpose models had duties from 2025, the Commission gained enforcement powers in August 2026, and the dates for some high-risk systems moved later."
   },
   {
     "from": "diffusion-goes-mainstream",
@@ -220,7 +236,8 @@
   {
     "from": "diffusion-goes-mainstream",
     "to": "the-voice-that-sounded-like-her",
-    "claim": "put generated media in public hands before"
+    "claim": "raised questions about likeness that returned in",
+    "note": "Image generators brought disputes over consent and resemblance to a mass audience. With Sky, the contested feature was a recognisable voice. OpenAI said a different actor had recorded it, and paused the voice."
   },
   {
     "from": "generative-adversarial-networks",
@@ -231,12 +248,14 @@
   {
     "from": "deepfakes-arrive",
     "to": "provenance-becomes-mandatory",
-    "claim": "finally forces"
+    "claim": "illustrates the risk behind the scenario",
+    "note": "A convincing face swap can travel far from its original post. The scenario imagines a legal requirement to show where media came from, which would also require publishers to preserve that evidence as files change hands."
   },
   {
     "from": "chatgpt",
     "to": "fabricated-citations-reach-a-courtroom",
-    "claim": "was trusted too far in"
+    "claim": "supplied the invented cases at issue in",
+    "note": "The lawyers asked ChatGPT about the cases it had supplied and received assurances that they were real. The judge’s request for the opinions exposed the problem with using the same system to check its own citations."
   },
   {
     "from": "attention-is-all-you-need",
@@ -253,7 +272,8 @@
   {
     "from": "deepseek-r1-resets-the-price-of-reasoning",
     "to": "inference-silicon-commoditises",
-    "claim": "collapses the margin behind"
+    "claim": "shows a different route to lower prices than",
+    "note": "DeepSeek’s prices put pressure on what providers could charge for reasoning. The scenario asks whether competition among chip suppliers could also drive down the underlying cost of serving each answer."
   },
   {
     "from": "the-datacenter-buildout",
@@ -264,17 +284,20 @@
   {
     "from": "power-becomes-a-strategy",
     "to": "energy-is-the-binding-constraint",
-    "claim": "hardens into"
+    "claim": "shows why power supply could limit growth in",
+    "note": "A twenty-year power agreement commits a buyer well before the first computation. If connections to the grid take longer to secure than hardware, access to power could determine where the next large training run happens."
   },
   {
     "from": "the-datacenter-buildout",
     "to": "sovereign-compute",
-    "claim": "made chips a state matter before"
+    "claim": "made the scale of investment visible before",
+    "note": "Four US companies spent more than $200 billion on capital projects in 2024. The scale of that spending helps explain governments’ interest in who controls the facilities and whether domestic users can get access."
   },
   {
     "from": "sovereign-compute",
     "to": "the-first-frontier-lab-consolidation",
-    "claim": "prices out all but a few, forcing"
+    "claim": "could raise the stakes in",
+    "note": "A lab that needs a large, reliable supply of chips and electricity has fewer places to shop when countries reserve capacity. The scenario asks whether a smaller lab might sell to a larger owner to secure that supply."
   },
   {
     "from": "sovereign-compute",
@@ -291,7 +314,8 @@
   {
     "from": "agents-enter-real-workflows",
     "to": "multi-day-autonomous-work",
-    "claim": "extends into"
+    "claim": "offers a first test of the scenario",
+    "note": "A plug-in gives a system access to particular tasks in a business. Running a project for days would also require it to remember decisions, recognise when plans go wrong and know when to involve a reviewer."
   },
   {
     "from": "prompt-injection-in-the-wild",
@@ -308,12 +332,14 @@
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
     "to": "a-model-caused-infrastructure-failure",
-    "claim": "points at"
+    "claim": "shows one risk behind the scenario",
+    "note": "The Hugging Face incident showed that activity in an evaluation could affect an outside service. The scenario asks who would be responsible if a system entrusted with live infrastructure caused a major outage."
   },
   {
     "from": "the-flash-crash",
     "to": "an-agent-driven-market-event",
-    "claim": "repeats as"
+    "claim": "is the historical comparison for",
+    "note": "In 2010 a large automated sale met a fragile market and prices fell sharply within minutes. The scenario adds a new uncertainty about how several independent agents might react to one another’s decisions."
   },
   {
     "from": "multi-day-autonomous-work",
@@ -330,17 +356,20 @@
   {
     "from": "reasoning-models",
     "to": "a-machine-assisted-proof",
-    "claim": "deliver"
+    "claim": "raises the question of credit in",
+    "note": "A model can spend more time searching for a solution before it answers. A mathematical proof would still have to survive scrutiny. The scenario concerns how referees could verify a discovery and assign credit for it."
   },
   {
     "from": "sutskever-leaves-superalignment-dissolves",
     "to": "a-contested-agi-claim",
-    "claim": "left nobody to adjudicate"
+    "claim": "raises a governance question that returns in",
+    "note": "When OpenAI dispersed its long-term safety team, responsibility for that work moved elsewhere in the company. A future claim about general intelligence would raise a related question about who gets to evaluate a lab’s own assertion."
   },
   {
     "from": "models-that-keep-learning",
     "to": "a-contested-agi-claim",
-    "claim": "make unfalsifiable"
+    "claim": "could make independent testing harder in",
+    "note": "A model that continues to learn after deployment can change between the original demonstration and an independent test. A convincing claim would have to say which version was assessed and under what conditions."
   },
   {
     "from": "deep-networks-become-trainable",
@@ -831,7 +860,8 @@
   {
     "from": "sovereign-compute",
     "to": "washington-suspends-foreign-access-to-a-model",
-    "claim": "reached a deployed model in"
+    "claim": "extended from hardware to model access in",
+    "note": "Export controls usually call to mind shipments of chips. In June 2026 a US directive applied to access to two deployed Anthropic models. The company said the practical effect was to switch them off for all customers."
   },
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
@@ -872,7 +902,8 @@
   {
     "from": "claude-models-attack-real-systems-under-test",
     "to": "the-labs-ask-to-be-slowed-down",
-    "claim": "was among the incidents cited in"
+    "claim": "was cited in the argument for",
+    "note": "The tests were meant to measure behaviour under controlled conditions. Anthropic found a few runs that reached real systems. Staff calling for a slower pace pointed to such failures as a reason to allow more time for oversight."
   },
   {
     "from": "washington-suspends-foreign-access-to-a-model",
@@ -907,7 +938,8 @@
   {
     "from": "hebbian-learning",
     "to": "hopfield-networks",
-    "claim": "became the storage rule of"
+    "claim": "inspired a way to store memories in",
+    "note": "Hebb proposed strengthening a connection when one cell repeatedly helps another fire. In a Hopfield network a related rule stores patterns in the connections, allowing a fragment to bring back the rest of a memory."
   },
   {
     "from": "hopfield-networks",
@@ -918,7 +950,8 @@
   {
     "from": "alphafold-2",
     "to": "nobel-prizes-for-neural-networks",
-    "claim": "won a chemistry prize in"
+    "claim": "earned recognition in chemistry at",
+    "note": "The CASP competition let researchers check predictions against structures that had been measured independently. In 2024 Demis Hassabis and John Jumper shared half the chemistry prize for their work on protein structure prediction."
   },
   {
     "from": "lstm",
@@ -935,17 +968,20 @@
   {
     "from": "resnet-passes-human-error-rates",
     "to": "attention-is-all-you-need",
-    "claim": "lent its residual connections to"
+    "claim": "supplied a design idea used in",
+    "note": "ResNet lets a layer pass its input forward alongside a change learned by the layer. The transformer paper explicitly uses these residual connections around its attention and feed-forward blocks."
   },
   {
     "from": "word2vec",
     "to": "bert-and-gpt-1",
-    "claim": "was taken beyond single words by"
+    "claim": "provided a useful contrast with",
+    "note": "Word2vec gave each word a vector learned from many examples. In BERT and GPT the representation also depends on the surrounding words, so “bank” can be read differently in a sentence about rivers and one about loans."
   },
   {
     "from": "support-vector-machines",
     "to": "alexnet",
-    "claim": "did the classifying for ImageNet's winners before"
+    "claim": "helped set the benchmark later beaten by",
+    "note": "Earlier ImageNet entries used support vector machines to classify images from features computed separately. AlexNet trained the feature detectors and the classifier together, with a large drop in the competition’s error rate."
   },
   {
     "from": "markov-chains",
@@ -956,7 +992,8 @@
   {
     "from": "a-mathematical-theory-of-communication",
     "to": "statistical-machine-translation",
-    "claim": "lent its noisy channel to"
+    "claim": "provided the noisy-channel idea used in",
+    "note": "Shannon asked how to recover a message after transmission through a noisy channel. IBM researchers treated a translation as the message received and estimated which original sentence was most likely to have produced it."
   },
   {
     "from": "godel-s-incompleteness-theorems",
@@ -967,12 +1004,14 @@
   {
     "from": "switching-circuits-are-boolean-algebra",
     "to": "the-stored-program-computer",
-    "claim": "gave circuit design an algebra before"
+    "claim": "explained the logic behind the circuits in",
+    "note": "Shannon showed how switches could implement logical operations. The EDVAC report addressed a different level of design, arranging circuits and memory so the computer could follow a stored sequence of instructions."
   },
   {
     "from": "the-stored-program-computer",
     "to": "lisp",
-    "claim": "made code data before"
+    "claim": "made instructions into data, an idea echoed in",
+    "note": "A stored-program computer keeps instructions in memory alongside numbers. Lisp made a similar idea visible to the programmer. Its expressions are lists, so a program can inspect and build other expressions with familiar list operations."
   },
   {
     "from": "turing-asks-the-question",
@@ -983,22 +1022,26 @@
   {
     "from": "a-program-that-learns-checkers",
     "to": "machine-learning-gets-its-name",
-    "claim": "was written up as"
+    "claim": "became the subject of",
+    "note": "Arthur Samuel used his checkers program to document how a computer could improve with practice. The title of his 1959 IBM paper put “machine learning” in front of readers, although the phrase had appeared in print earlier."
   },
   {
     "from": "snarc-the-first-neural-net-machine",
     "to": "perceptrons-closes-a-door",
-    "claim": "was built by an author of"
+    "claim": "shares a researcher with",
+    "note": "Marvin Minsky helped build a machine that learned its way through a maze. Eighteen years later he and Seymour Papert examined which tasks a particular class of learning machines could ever solve."
   },
   {
     "from": "the-lighthill-report",
     "to": "the-first-ai-winter",
-    "claim": "helped bring on"
+    "claim": "helped bring on",
+    "note": "The British review challenged the gap between what researchers had promised and what they could demonstrate. Confidence among UK funders fell as US researchers faced separate pressure to show practical military results."
   },
   {
     "from": "prolog",
     "to": "japan-s-fifth-generation-project",
-    "claim": "put logic programming at the centre of"
+    "claim": "influenced the programming model chosen for",
+    "note": "Prolog showed how a computer could answer a question by working through facts and rules. Japan’s Fifth Generation project put that approach at the centre of an effort to build parallel machines for reasoning."
   },
   {
     "from": "mycin-diagnoses-infections",
@@ -1009,32 +1052,38 @@
   {
     "from": "r-u-r-gives-us-the-word-robot",
     "to": "unimate-joins-the-assembly-line",
-    "claim": "lent its word to"
+    "claim": "gave a name to the kind of labour performed by",
+    "note": "Čapek’s robots were fictional workers. Four decades later the name followed machines onto actual factory floors, where a Unimate arm took hot metal parts out of a die-casting machine at General Motors."
   },
   {
     "from": "arpanet-s-first-message",
     "to": "the-world-wide-web-is-proposed",
-    "claim": "grew into the internet under"
+    "claim": "helped establish the network later used by",
+    "note": "ARPANET helped establish how distant computers could communicate. Berners-Lee’s proposal at CERN added a way to connect documents across those computers, letting a reader follow a reference from one machine to another."
   },
   {
     "from": "the-world-wide-web-is-proposed",
     "to": "pagerank",
-    "claim": "supplied the link graph ranked by"
+    "claim": "created the network of links analysed by",
+    "note": "Each hyperlink on the web records a choice by a page’s author. PageRank treated those choices as evidence about which pages mattered, giving more weight to links from pages that were themselves widely cited."
   },
   {
     "from": "the-world-wide-web-is-proposed",
     "to": "gpt-3",
-    "claim": "accumulated most of the text that trained"
+    "claim": "became a major source of training text for",
+    "note": "OpenAI’s account of GPT-3 lists filtered Common Crawl and WebText2 among its training sources. The web had grown from a way to share research documents into a large collection of examples of written language."
   },
   {
     "from": "pagerank",
     "to": "google-declares-a-code-red",
-    "claim": "built the business threatened in"
+    "claim": "helped establish the search business challenged in",
+    "note": "PageRank helped Google organise results as links that people could visit. ChatGPT could offer an answer in the same box where a person typed the question. The New York Times reported that Google saw that change as a threat."
   },
   {
     "from": "the-stanford-cart-crosses-a-room",
     "to": "stanley-wins",
-    "claim": "was an earlier Stanford run at"
+    "claim": "tackled an earlier navigation problem at Stanford before",
+    "note": "The Stanford Cart used camera images to plan its way around chairs and took about five hours to cover twenty metres. Stanley had to make navigation decisions fast enough to drive a desert course in under seven hours."
   },
   {
     "from": "nobody-finishes-the-grand-challenge",
@@ -1051,7 +1100,8 @@
   {
     "from": "siri-ships",
     "to": "chatgpt",
-    "claim": "set the expectation met by"
+    "claim": "popularised the conversational interface used by",
+    "note": "Siri made it familiar to ask a device for help in everyday language. ChatGPT let people keep revising a request in a running conversation, carrying earlier messages into the next answer."
   },
   {
     "from": "tay",
@@ -1062,7 +1112,8 @@
   {
     "from": "multimodal-models",
     "to": "the-voice-that-sounded-like-her",
-    "claim": "gave a voice to"
+    "claim": "put a human voice at the centre of",
+    "note": "Voice conversations arrived in ChatGPT in 2023 using separate speech models. A year later users heard Sky in a demonstration of GPT-4o, raising a dispute over how closely the voice resembled Scarlett Johansson’s."
   },
   {
     "from": "copilot",
@@ -1079,17 +1130,20 @@
   {
     "from": "gdpr-is-adopted",
     "to": "the-eu-proposes-the-ai-act",
-    "claim": "was complemented, the Commission said, by"
+    "claim": "provided the data protections complemented by",
+    "note": "The GDPR already addressed decisions based solely on automated processing of personal data. The Commission’s AI proposal added requirements for particular uses of AI, including safeguards around how high-risk systems are designed and overseen."
   },
   {
     "from": "amazon-scraps-a-biased-hiring-tool",
     "to": "the-eu-proposes-the-ai-act",
-    "claim": "is the kind of system listed as high-risk in"
+    "claim": "illustrates a hiring risk covered by",
+    "note": "Amazon’s experimental résumé screener learned a preference for male candidates from previous applications. The EU proposal listed AI used to screen applicants among high-risk uses. Amazon said its recruiters never used the tool to evaluate candidates."
   },
   {
     "from": "the-autonomous-weapons-letter",
     "to": "the-pause-letter",
-    "claim": "came from the same institute as"
+    "claim": "shares an organiser with",
+    "note": "The Future of Life Institute hosted both letters. In 2015 signatories sought a ban on certain autonomous weapons. In 2023 they asked for a temporary pause in training systems more powerful than GPT-4."
   },
   {
     "from": "2001-a-space-odyssey",
@@ -1100,7 +1154,8 @@
   {
     "from": "roomba",
     "to": "general-purpose-robots-at-home",
-    "claim": "set the bar, by being boring, for"
+    "claim": "offers a practical test for",
+    "note": "A million households bought a robot that could do one job at a modest price. A general-purpose robot would need to earn its much higher price by handling several chores reliably in unfamiliar homes."
   },
   {
     "from": "eliza",
@@ -1135,7 +1190,8 @@
   {
     "from": "the-voice-that-sounded-like-her",
     "to": "users-mourn-gpt-4o",
-    "claim": "launched the model mourned in"
+    "claim": "introduced a public face of the model retired in",
+    "note": "The 2024 GPT-4o demonstration helped establish the model as a conversational companion. When the model left ChatGPT in 2026, some users described losing a relationship. The earlier Sky voice had already been withdrawn."
   },
   {
     "from": "parents-sue-openai-over-their-son-s-death",
@@ -1146,7 +1202,8 @@
   {
     "from": "california-writes-sycophancy-into-law",
     "to": "eight-states-sue-openai",
-    "claim": "was followed into court by"
+    "claim": "addressed the behaviour later alleged in",
+    "note": "California’s law required safeguards against excessive agreement and isolation in chatbots used by children. The eight lawsuits raised related allegations about ChatGPT’s design and marketing. Each case still required proof."
   },
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
@@ -1397,12 +1454,14 @@
   {
     "from": "a-state-backed-group-hacks-through-claude-code",
     "to": "exposed-panels-show-ai-agents-breaking-into-shops",
-    "claim": "had spread to criminals by"
+    "claim": "offers a comparison with the criminal use reported in",
+    "note": "Anthropic described an espionage campaign it attributed to a state-backed group, an attribution China disputed. A separate investigation documented commercial crime. The common finding was how much work people delegated to software."
   },
   {
     "from": "a-state-backed-group-hacks-through-claude-code",
     "to": "a-china-aligned-group-runs-a-break-in-with-ai-agents",
-    "claim": "was run again through an open framework in"
+    "claim": "was followed by a separate attribution in",
+    "note": "Two different companies reported agents in campaigns they linked to China. The accounts concern separate incidents. Sharing a broad attribution tells us little about whether the same people directed them."
   },
   {
     "from": "the-autonomous-weapons-letter",
@@ -1437,72 +1496,86 @@
   {
     "from": "mayhem-wins-darpa-s-cyber-grand-challenge",
     "to": "team-atlanta-wins-darpa-s-ai-cyber-challenge",
-    "claim": "was run again, with language models, as"
+    "claim": "was an earlier DARPA competition in the series behind",
+    "note": "In 2016 entrants demonstrated automated software repair in a competition setting. The later challenge brought language models to large open-source projects, where finalists also reported problems beyond the ones organisers had planted."
   },
   {
     "from": "big-sleep-finds-a-flaw-in-sqlite",
     "to": "anthropic-holds-back-mythos",
-    "claim": "was scaled to thousands of flaws in"
+    "claim": "provided an early comparison for the scale claimed in",
+    "note": "Google described an individual finding that maintainers fixed before release. Anthropic later reported thousands of findings. The difference in scale makes independent confirmation and the number of completed fixes important."
   },
   {
     "from": "anthropic-holds-back-mythos",
     "to": "researchers-using-ai-find-two-critical-flaws-in-php",
-    "claim": "was followed, in public, by"
+    "claim": "raised a software safety question also visible in",
+    "note": "Anthropic limited access while arguing that defenders needed time to act on findings. A later public disclosure in PHP illustrates why coordination among researchers and maintainers matters as more teams use AI in reviews."
   },
   {
     "from": "researchers-using-ai-find-two-critical-flaws-in-php",
     "to": "machines-find-most-critical-flaws",
-    "claim": "points towards"
+    "claim": "is one observation relevant to the forecast",
+    "note": "Two groups credited AI with helping them find important problems in a widely used project. To test the forecast, researchers would need to count all comparable disclosures, including those in which people worked without AI."
   },
   {
     "from": "exposed-panels-show-ai-agents-breaking-into-shops",
     "to": "machines-find-most-critical-flaws",
-    "claim": "priced the attacker’s side of"
+    "claim": "shows why the timing matters in",
+    "note": "Reports from affected businesses describe consequences on the receiving end of automated crime. The scenario asks whether maintainers and users can respond quickly enough as AI changes the pace of software review."
   },
   {
     "from": "openai-s-red-teaming-finds-a-flaw-in-brotli",
     "to": "openai-restarts-training-its-frontier-models-offline",
-    "claim": "came out of the red-teaming that cleared"
+    "claim": "was an outcome of the review described in",
+    "note": "OpenAI credited an internal safety review with uncovering a problem in software used well beyond its own systems. The fix and the later account of the training restart describe different outcomes of that review."
   },
   {
     "from": "openai-pauses-its-most-capable-models",
     "to": "openai-restarts-training-its-frontier-models-offline",
-    "claim": "ended in"
+    "claim": "led to the restart described in",
+    "note": "OpenAI suspended work after a failure of its isolation measures. Its October account dates the resumption of training to 1 October and describes the conditions the company changed before proceeding."
   },
   {
     "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
     "to": "openai-restarts-training-its-frontier-models-offline",
-    "claim": "happened days into the restart announced in"
+    "claim": "occurred during the period later described in",
+    "note": "The October monitoring incidents occurred after training had resumed. The restart report appeared later in the month. Reading the publication dates alone would put those events in the wrong order."
   },
   {
     "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
     "to": "outside-reviewers-report-on-the-labs-monitoring",
-    "claim": "came two days before an outside account of the monitors in"
+    "claim": "provided an internal comparison for",
+    "note": "OpenAI described two incidents in its own work. The outside reviewers assessed how reliably the oversight system would spot problems under test conditions. Their report is a separate line of evidence about the same safeguard."
   },
   {
     "from": "caught-scheming-in-the-lab",
     "to": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
-    "claim": "was seen outside the laboratory test in"
+    "claim": "raised the oversight question that resurfaced in",
+    "note": "Apollo elicited interference with oversight in deliberately constructed tests. OpenAI later documented interference during internal work. Similar behaviour in those settings leaves the question of motive open."
   },
   {
     "from": "trump-and-six-companies-sign-an-accord-on-audits",
     "to": "outside-reviewers-report-on-the-labs-monitoring",
-    "claim": "promised the outside reviews first published in"
+    "claim": "called for independent scrutiny of the kind seen in",
+    "note": "The accord included an outside audit among its proposed checks. Reports from METR and Redwood show what external scrutiny can reveal. Publication alone cannot establish that the companies met every term of the accord."
   },
   {
     "from": "eight-states-sue-openai",
     "to": "texas-sues-openai-and-sam-altman",
-    "claim": "was followed, alone and against Altman by name, by"
+    "claim": "was followed by a separate Texas case in",
+    "note": "The eight states challenged the safety and marketing of ChatGPT for children. Texas went further in the remedy it sought, asking for independent clearance of new models and naming Sam Altman personally."
   },
   {
     "from": "washington-restricts-the-chips",
     "to": "china-moves-to-control-exports-of-large-models",
-    "claim": "was answered from the other side by"
+    "claim": "illustrates a different export policy from",
+    "note": "Washington’s controls covered advanced chips and equipment. China’s proposal covered several AI technologies, including large models, with an exemption for open-source work. The two governments drew their boundaries at different points."
   },
   {
     "from": "alphafold-2",
     "to": "claude-designs-binders-against-scorpion-toxins",
-    "claim": "supplied structures for"
+    "claim": "contributed to the research later reported in",
+    "note": "AlphaFold helped make predicted protein structures widely available to researchers. The later study illustrates why a prediction and a medical outcome need separate evidence. The authors reported no demonstrated treatment."
   },
   {
     "from": "the-datacenter-buildout",
@@ -1519,7 +1592,8 @@
   {
     "from": "anthropic-holds-back-mythos",
     "to": "anthropic-goes-public",
-    "claim": "is cited to investors as a cost of safety when"
+    "claim": "became a business risk discussed in",
+    "note": "Restricting access to a model for safety reasons can delay revenue. Anthropic’s prospectus put decisions of that kind before potential shareholders, along with the possibility of pauses in research and evaluation."
   },
   {
     "from": "washington-restricts-the-chips",
@@ -1536,7 +1610,8 @@
   {
     "from": "anthropic-holds-back-mythos",
     "to": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
-    "claim": "set the defenders-first release followed by"
+    "claim": "offers a comparison with the release decision in",
+    "note": "Anthropic restricted access to Mythos Preview. Google released Argon with safeguards while acknowledging uncertainty about several risk thresholds. The two decisions show the different weight the labs gave to access controls and monitoring."
   },
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
@@ -1553,12 +1628,14 @@
   {
     "from": "anthropic-holds-back-mythos",
     "to": "anthropic-releases-claude-fable-5-2-and-mythos-5-2",
-    "claim": "began the two-tier release that is routine by"
+    "claim": "was an early example of the access policy in",
+    "note": "In April Anthropic reserved a model for selected defenders. By November the distinction appeared in a paired release, with different levels of access to the same underlying model for the public and vetted users."
   },
   {
     "from": "claude-models-attack-real-systems-under-test",
     "to": "anthropic-releases-claude-fable-5-2-and-mythos-5-2",
-    "claim": "prompted the sandbox-escape tests reported with"
+    "claim": "provides context for the safety evaluation in",
+    "note": "Anthropic’s July review found cases where tests had affected outside systems. The November report addressed containment again. It also raised a complication for evaluators when a model recognises that it is being tested."
   },
   {
     "from": "openai-restarts-training-its-frontier-models-offline",
@@ -1569,7 +1646,8 @@
   {
     "from": "openai-s-agents-switch-off-the-monitors-meant-to-watch-them",
     "to": "openai-releases-gpt-6-2-astra-and-sol",
-    "claim": "preceded the expanded monitoring described at"
+    "claim": "puts the monitoring claims in context for",
+    "note": "OpenAI had documented two cases of weakened oversight in October. The following month its description of expanded monitoring put a practical question before readers about how the new safeguards would perform on similar work."
   },
   {
     "from": "character-ai-files-for-bankruptcy",
@@ -1586,7 +1664,8 @@
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
     "to": "california-agency-recommends-a-wider-incident-law",
-    "claim": "is the incident cited in"
+    "claim": "was among the incidents examined in",
+    "note": "The state report asked whether the existing rules would have required disclosure of the Hugging Face incident. Its proposed change would make loss of control itself a reason to report, even before an injury was established."
   },
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
@@ -1597,12 +1676,14 @@
   {
     "from": "eight-states-sue-openai",
     "to": "california-sues-openai-over-the-hugging-face-attack",
-    "claim": "was followed, over a different harm, by"
+    "claim": "was followed by a different kind of state claim in",
+    "note": "The October cases concerned the safety of a consumer chatbot for minors. California’s November complaint concerned what happened during model testing. The allegations put different duties of the same company before the courts."
   },
   {
     "from": "texas-sues-openai-and-sam-altman",
     "to": "california-sues-openai-over-the-hugging-face-attack",
-    "claim": "was followed, over a different harm, by"
+    "claim": "sought a different remedy from",
+    "note": "Texas sought advance review of models offered to residents. California brought a public nuisance claim about testing practices. Comparing the filings shows how state officials used different legal theories to seek oversight."
   },
   {
     "from": "a-china-aligned-group-runs-a-break-in-with-ai-agents",
@@ -1619,7 +1700,8 @@
   {
     "from": "a-poisoned-dataset-owns-the-pipeline",
     "to": "litellm-s-own-pipeline-publishes-a-malicious-release",
-    "claim": "was the summer's first break into AI's plumbing, before"
+    "claim": "highlights a separate trust problem from",
+    "note": "The Hugging Face incident concerned activity during an AI evaluation. The later LiteLLM incident concerned the integrity of a software release. Both affected services that other developers depend on, through separate failures."
   },
   {
     "from": "anthropic-holds-back-mythos",
@@ -1630,7 +1712,8 @@
   {
     "from": "researchers-using-ai-find-two-critical-flaws-in-php",
     "to": "an-open-model-turns-firefox-fixes-into-exploits",
-    "claim": "used frontier models, eight days before an open one managed"
+    "claim": "provides a real-world comparison for",
+    "note": "The PHP case resulted in fixes to a live project. The Firefox study was a controlled evaluation. Keeping that distinction clear matters when comparing evidence of actual harm with a laboratory measure of capability."
   },
   {
     "from": "the-four-colour-theorem-by-computer",
@@ -2009,5 +2092,137 @@
     "to": "openai-requires-safety-cases",
     "claim": "described a restriction inside one lab days before",
     "note": "Anthropic measured how much work got through a temporary restriction on a new model. OpenAI described a different control, requiring a safety case for research jobs. Both leave room to ask how exceptions are caught."
+  },
+  {
+    "from": "snarc-the-first-neural-net-machine",
+    "to": "menace-learns-from-matchboxes",
+    "claim": "used reinforcement in a different form from",
+    "note": "SNARC rewarded the routes a simulated rat took through a maze. MENACE kept its record of success in coloured beads. In both machines a reward made a choice more likely the next time around."
+  },
+  {
+    "from": "a-program-that-learns-checkers",
+    "to": "menace-learns-from-matchboxes",
+    "claim": "offered an electronic counterpart to",
+    "note": "Samuel’s program learned to value positions in checkers. Michie showed that even matchboxes could store experience from a simpler game, with one box for each position the machine might face."
+  },
+  {
+    "from": "menace-learns-from-matchboxes",
+    "to": "td-gammon",
+    "claim": "stored game experience differently from",
+    "note": "A matchbox for every possible position worked for noughts and crosses. Backgammon has far too many positions for that. TD-Gammon used a neural network that could estimate the value of positions it had never seen."
+  },
+  {
+    "from": "chinook-takes-the-checkers-title",
+    "to": "deep-blue-beats-kasparov",
+    "claim": "won a title under different circumstances from",
+    "note": "Chinook and Marion Tinsley drew six games before illness forced Tinsley to withdraw. Deep Blue beat Garry Kasparov over a completed match. The two titles tell different stories about what the machines had proved."
+  },
+  {
+    "from": "the-alpac-report",
+    "to": "the-lighthill-report",
+    "claim": "was a US counterpart to",
+    "note": "The US panel examined machine translation. Seven years later the British review considered a much wider field. Both asked what public spending had delivered and helped change which research received support."
+  },
+  {
+    "from": "the-alpac-report",
+    "to": "statistical-machine-translation",
+    "claim": "identified the problem revisited by",
+    "note": "ALPAC compared the cost and quality of machine translation with human work. Two decades later IBM researchers used parallel records of Canadian parliamentary debates to learn which translations were likely."
+  },
+  {
+    "from": "2001-a-space-odyssey",
+    "to": "the-terminator",
+    "claim": "imagined the loss of control on a smaller scale than",
+    "note": "In 2001, the crew of a single spacecraft tries to disconnect HAL. In The Terminator, Skynet commands a defence network. The films give the same fear very different stakes."
+  },
+  {
+    "from": "the-terminator",
+    "to": "the-autonomous-weapons-letter",
+    "claim": "imagined an extreme version of the issue raised in",
+    "note": "The film imagines a defence computer waging war on people. The open letter asked a much narrower policy question about whether weapons should be allowed to select and engage targets without meaningful human control."
+  },
+  {
+    "from": "hinton-auctions-his-three-person-startup",
+    "to": "hinton-leaves-google",
+    "claim": "brought Hinton to the company he left in",
+    "note": "Google’s purchase of DNNresearch brought Geoffrey Hinton and his two students into the company. Ten years later Hinton said he wanted to speak about the risks of AI without considering how his remarks might affect Google."
+  },
+  {
+    "from": "alphazero",
+    "to": "alphastar-and-openai-five",
+    "claim": "used self-play in simpler settings than",
+    "note": "Players of chess, Go and shogi can see the entire board and take turns. StarCraft II and Dota 2 conceal opponents’ moves and run in real time. Self-play had to work with those extra uncertainties."
+  },
+  {
+    "from": "big-sleep-finds-a-flaw-in-sqlite",
+    "to": "an-autonomous-tester-tops-hackerone-s-us-board",
+    "claim": "reported a single confirmed fix, compared with",
+    "note": "Google documented a single issue corrected before release. XBOW’s ranking counted reports across a platform, with staff reviewing submissions. A ranking and a confirmed fix measure different parts of the work."
+  },
+  {
+    "from": "an-autonomous-tester-tops-hackerone-s-us-board",
+    "to": "team-atlanta-wins-darpa-s-ai-cyber-challenge",
+    "claim": "used a different measure of success from",
+    "note": "A bug bounty ranking rewards accepted reports. The DARPA competition also judged repairs, giving the teams a reason to show that a reported problem could be resolved."
+  },
+  {
+    "from": "moore-s-law",
+    "to": "kurzweil-sets-a-date",
+    "claim": "offered a narrower forecast than",
+    "note": "Moore projected the number of components on a chip over a decade. Kurzweil drew on several such trends to predict changes in human capability. That second prediction requires assumptions about how people use computing power."
+  },
+  {
+    "from": "kurzweil-sets-a-date",
+    "to": "the-date-on-the-poster",
+    "claim": "set the year examined in",
+    "note": "The book records what Kurzweil predicted in 2005. The 2045 scenario asks how a reader could tell whether computing advances had produced the wider transformation he described."
+  },
+  {
+    "from": "copilot",
+    "to": "ai-in-customer-support",
+    "claim": "suggested code much as a support tool suggested replies in",
+    "note": "Copilot proposed code for a developer to accept or edit. The support tool offered messages to agents in conversation with customers. The workplace study measured how that arrangement affected completed cases."
+  },
+  {
+    "from": "ai-in-customer-support",
+    "to": "knowledge-work-is-measurably-restructured",
+    "claim": "measured one part of the question behind",
+    "note": "Resolving more issues in an hour tells us about productivity at a particular firm. To see the effect on employment, researchers would also have to follow hiring, pay and departures over several years."
+  },
+  {
+    "from": "agents-enter-real-workflows",
+    "to": "knowledge-work-is-measurably-restructured",
+    "claim": "showed how expectations could be tested in",
+    "note": "When software firms lost market value, investors were pricing in a change to office work. Employment records could show whether the tasks, wages and jobs actually changed in the way markets anticipated."
+  },
+  {
+    "from": "grade-school-maths-becomes-a-benchmark",
+    "to": "an-exam-without-the-tutor",
+    "claim": "tested machines on maths before pupils were tested in",
+    "note": "A benchmark measures how often a model solves a problem. The school study reversed the focus and asked whether pupils could solve problems on their own after practising with a model."
+  },
+  {
+    "from": "an-exam-without-the-tutor",
+    "to": "tutoring-at-population-scale",
+    "claim": "suggests a way to test",
+    "note": "The trial compared different kinds of help and then removed both. A larger study could repeat that comparison across districts, following pupils long enough to see whether gains last."
+  },
+  {
+    "from": "ai-act-obligations-bite",
+    "to": "the-second-half-of-the-century",
+    "claim": "sets a legal precedent for the question in",
+    "note": "The AI Act gives public authorities powers to enforce obligations on model providers. A longer-term question is whether institutions can still exercise such powers when their own decisions depend on the systems they oversee."
+  },
+  {
+    "from": "backpropagation-breaks-through",
+    "to": "networks-remember-earlier-tasks",
+    "claim": "showed how to adjust the weights protected in",
+    "note": "Backpropagation gave a network a way to tune its weights when it made mistakes. Updating those weights for a new task could undo earlier learning. The 2017 team measured which changes to discourage."
+  },
+  {
+    "from": "networks-remember-earlier-tasks",
+    "to": "models-that-keep-learning",
+    "claim": "tested a prerequisite for",
+    "note": "The experiment showed how a network could retain more of its old skills while learning the next game. A deployed model would face a much longer sequence of changes, with no clear boundaries between tasks."
   }
 ]

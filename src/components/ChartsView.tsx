@@ -321,7 +321,7 @@ function ChartsView({ graph }: ChartsViewProps) {
     { id: 'pace', title: 'How fast it moved' },
     { id: 'eras', title: 'What each era was about' },
     { id: 'harm', title: 'Harm, and the response to it' },
-    { id: 'strings', title: 'How long a cause takes' },
+    { id: 'strings', title: 'How far connections reach' },
     { id: 'ladders', title: 'How far up each ladder' },
     { id: 'names', title: 'The names that recur' }
   ];
@@ -340,7 +340,7 @@ function ChartsView({ graph }: ChartsViewProps) {
         {([
           [record, 'events on the record', FIRST + '–' + NOW],
           [graph.all.length - record, 'scenarios', 'after ' + NOW + ', each with a confidence'],
-          [graph.edges.length, 'strings', graph.edges.filter((x) => x.noted).length + ' with a case note'],
+          [graph.edges.length, 'connections', 'each with an explanation'],
           [l.total, 'rungs on ' + say(LEADS.length) + ' leads', 'the first in ' + l.first]
         ] as [number, string, string][]).map(([n, label, sub]) => (
           <div key={label} style={{ borderTop: ROW_RULE, paddingTop: 10 }}>
@@ -385,9 +385,9 @@ function ChartsView({ graph }: ChartsViewProps) {
       </ChartSection>
 
       <ChartSection
-        id="strings" n={4} eyebrow={'Years between a string’s two ends · ' + s.measured + ' strings'} title="How long a cause takes"
+        id="strings" n={4} eyebrow={s.measured + ' historical connections'} title="How far connections reach"
         finding={<>Half the strings close within {plural(s.median, 'year')}. {lon ? <>The longest runs {lon.gap} years, from {lon.from.title} in {lon.from.year} to {lon.to.title} in {lon.to.year}.</> : null}</>}
-        how={<>A string says one event made another possible. These are the {s.measured} of the board’s {s.total} strings with both ends on the record; the {s.total - s.measured} that run into a scenario are left out, since a scenario’s year is a placeholder. Gold marks the middle of the count.</>}
+        how={<>This chart measures the years between connected events, including direct influences and comparisons. It excludes the {s.total - s.measured} threads that lead to scenarios, whose dates are illustrative. Gold marks the median.</>}
         table={<Table caption="Strings by the years between their ends" head={['Years between', 'Strings']} numeric={[1]} rows={s.bins.map((b) => [b.label, b.edges.length])} />}
         after={
           <div style={{ marginTop: 24 }}>

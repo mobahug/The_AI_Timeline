@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { LEADS as HEADS, LEAD_CARD_IDS, buildLead, leadsOf } from '../src/lib/leads';
 import { leadChain, leadInFull } from '../src/lib/bodies/leads';
 import { buildGraph, NOW } from '../src/lib/data';
+import { chapters } from '../src/lib/chapters';
 import type { Lead } from '../src/lib/types';
 
 const graph = buildGraph(null as unknown as undefined);
@@ -88,10 +89,10 @@ describe('landmarks', () => {
     expect(graph.landmarks).toBeGreaterThan(featured);
     expect(graph.landmarks).toBeLessThan(graph.all.length);
   });
-  it('include both ends of every case-noted string', () => {
-    graph.edges.filter((l) => l.noted).forEach((l) => {
-      expect(graph.index[l.from].landmark, l.from).toBe(true);
-      expect(graph.index[l.to].landmark, l.to).toBe(true);
-    });
+  it('include every featured card, era pin and case file entry', () => {
+    const featured = graph.all.filter(e => e.featured).map(e => e.id);
+    const pins = chapters.flatMap(c => c.cards.map(card => card.id));
+    const expected = new Set([...featured, ...pins, ...LEAD_CARD_IDS]);
+    expect(new Set(graph.all.filter(e => e.landmark).map(e => e.id))).toEqual(expected);
   });
 });

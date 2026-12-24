@@ -27,7 +27,7 @@ import { INK, MONO, SANS, SERIF, STRING_INK, RULE, ROW_RULE, ink, micro, shell }
 import { Brief, Btn, Chips, Claim, CopyLink, CopyText, Credit, Disclosure, Eyebrow, Figures, First, Full, FullOnly, Gap, Link, NavRow, Quote, Reading, Ref, Section } from './kit';
 import type { NavItem } from './kit';
 import { MachineSection } from './MachineSection';
-import type { Event, Graph, Media, Route, Shot, Source } from '../lib/types';
+import type { Adjacent, Event, Graph, Media, Route, Shot, Source } from '../lib/types';
 
 /*
    The dossier. One card, in full: what happened, the author's reading, the file
@@ -93,6 +93,44 @@ const SourceBlock = ({ src, event, page }: { src: Source; event: Event; page: Sh
   );
 };
 
+/** Native disclosures keep the short reading scannable and work without JS. */
+function ConnectionGroup({ graph, event, title, links, expanded }: {
+  graph: Graph;
+  event: Event;
+  title: string;
+  links: Adjacent[];
+  expanded: boolean;
+}) {
+  if (!links.length) return null;
+  return (
+    <div>
+      <Eyebrow tier="section" dim style={{ marginBottom: 10 }}>{title}</Eyebrow>
+      {links.map(link => {
+        const other = graph.index[link.id];
+        const [from, to] = link.out ? [event, other] : [other, event];
+        const tone = accent(from.category);
+        const note = noteOf(from.id, to.id);
+        const reference = <Ref event={other} size={17} to={{ view: 'card', id: other.id }} />;
+        return (
+          <div className="file-thread" key={link.edge} style={{ borderColor: tone }}>
+            {!link.out && reference}
+            <Link to={{ view: 'board', clue: { from: from.id, to: to.id } }}>
+              <Claim tone={tone} style={{ fontSize: 11, letterSpacing: '0.08em' }}>{link.claim}</Claim>
+            </Link>
+            {link.out && reference}
+            {note && (
+              <details open={expanded}>
+                <summary aria-label={'Why this connects to ' + other.title}>Why they’re linked</summary>
+                <p>{note}</p>
+              </details>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export interface CardViewProps {
   graph: Graph;
   /** The board's file drawer hands over only the id; a page hands over its whole route. */
@@ -136,7 +174,6 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   const { roads, truncated } = roadsTo(graph, event.id);
   const origins = otherOrigins(roads);
   const finding = findingFor(event.year);
-  const tone = accent(event.category, 0);
   const detail = paperOf(event, 'detail') || [];
   const figures = paperOf(event, 'figures') || [];
   const names = entitiesOf(event);
@@ -333,32 +370,10 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       )}
 
       {strings > 0 && (
-        <Section id="strings" title="Connections" count={strings + (strings === 1 ? ' string' : ' strings')}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(16px,3vw,32px)' }}>
-            <div>
-              <Eyebrow tier="section" dim style={{ marginBottom: 10 }}>Came from</Eyebrow>
-              {into.length ? into.map((a, k) => (
-                <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '8px 0 10px', borderLeft: '2px solid ' + accent(graph.index[a.id].category, 0), paddingLeft: 12, marginBottom: 6 }}>
-                  <Ref event={graph.index[a.id]} to={{ view: 'card', id: a.id }} />
-                  <Link to={{ view: 'board', clue: { from: a.id, to: event.id } }}>
-                    <Claim tone={accent(graph.index[a.id].category, 0)}>{a.claim}</Claim>
-                  </Link>
-                  {a.noted && <p style={{ margin: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(a.id, event.id)}</p>}
-                </div>
-              )) : <div style={micro(5)}>Nothing on the board is argued to have caused this.</div>}
-            </div>
-            <div>
-              <Eyebrow tier="section" dim style={{ marginBottom: 10 }}>Led to</Eyebrow>
-              {outOf.length ? outOf.map((a, k) => (
-                <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '8px 0 10px', borderLeft: '2px solid ' + tone, paddingLeft: 12, marginBottom: 6 }}>
-                  <Link to={{ view: 'board', clue: { from: event.id, to: a.id } }}>
-                    <Claim tone={tone}>{a.claim}</Claim>
-                  </Link>
-                  <Ref event={graph.index[a.id]} to={{ view: 'card', id: a.id }} />
-                  {a.noted && <p style={{ margin: 0, font: '400 15px/1.5 ' + SANS, color: ink(4), maxWidth: '46ch' }}>{noteOf(event.id, a.id)}</p>}
-                </div>
-              )) : <div style={micro(5)}>Nothing on the board is argued to follow from this.</div>}
-            </div>
+        <Section id="strings" title="Connections" count={String(strings)}>
+          <div className="file-threads">
+            <ConnectionGroup graph={graph} event={event} title="Earlier" links={into} expanded={mode === 'full'} />
+            <ConnectionGroup graph={graph} event={event} title="Later" links={outOf} expanded={mode === 'full'} />
           </div>
         </Section>
       )}

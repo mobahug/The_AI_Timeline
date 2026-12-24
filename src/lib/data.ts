@@ -3,6 +3,7 @@ import rawEvents from '../../data/events.json?cards';
 import rawLinks from '../../data/links.json?heads';
 import meta from '../../data/threads.json';
 import { LEAD_CARD_IDS } from './leads';
+import { chapters } from './chapters';
 import { paperOf } from './papers';
 import type {
   Accent, Adjacent, Category, Chain, Dossier, Edge, Era, Event, EventHead, EventRaw, ForwardLedger, Graph, Horizon, HorizonLedger,
@@ -22,6 +23,7 @@ export const AS_OF: string = meta.span.asOf;
 export const THREADS: Thread[] = meta.threads;
 export const ERAS: Era[] = meta.eras;
 export const CATEGORIES: Category[] = meta.categories;
+const WALL_CARD_IDS = new Set(chapters.flatMap(c => c.cards.map(card => card.id)));
 
 const catById: Record<string, Category> = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
@@ -135,17 +137,14 @@ export function buildGraph(extra?: GraphExtra): Graph {
     (adjacency[l.to] = adjacency[l.to] || []).push({ id: l.from, claim: l.claim, noted: l.noted, out: false, edge: l.id });
   });
 
-  // A landmark is what the board shows in brief: a featured card, a rung on a
-  // lead, or either end of a string that carries a case note. Derived, never
-  // tagged, so a new lead or a new note promotes its cards by itself.
-  const noted = new Set<string>();
-  edges.forEach((l) => { if (l.noted) { noted.add(l.from); noted.add(l.to); } });
-  all.forEach((e) => { e.landmark = !!(e.featured || LEAD_CARD_IDS.has(e.id) || noted.has(e.id)); });
+  // Every connection has a note. Keep the overview focused on curated
+  // highlights, including every card on the era boards and in the case files.
+  all.forEach((e) => { e.landmark = !!(e.featured || LEAD_CARD_IDS.has(e.id) || WALL_CARD_IDS.has(e.id)); });
 
   return { all, index, edges, adjacency, landmarks: all.filter((e) => e.landmark).length };
 }
 
-/** Walk backwards then forwards from an event to assemble one causal chain.
+/** Walk backwards then forwards from an event to assemble one chain of connections.
  *  `via` names a preferred first parent. Without it the walk takes whichever
  *  string was authored first, so a shared ?clue=a>b link naming any other
  *  parent of `id` would build a chain that does not contain the requested

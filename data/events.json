@@ -4056,6 +4056,57 @@
     ]
   },
   {
+    "id": "kurzweil-sets-a-date",
+    "year": 2005,
+    "date": "2005-09-22",
+    "category": "culture",
+    "title": "Ray Kurzweil sets a date for the singularity",
+    "summary": "In The Singularity Is Near, Kurzweil puts a year on his forecast. By 2045, he argues, machine intelligence will have transformed what humans can do.",
+    "source": "Ray Kurzweil",
+    "url": "https://www.singularity.com/qanda.html",
+    "why": "A date made it easy for readers to remember the prediction. Deciding what would count as its fulfilment is harder. A cheaper computer, a higher test score and a change in human capability are different things to measure.",
+    "figures": [
+      {
+        "label": "Publication",
+        "value": "22 September 2005"
+      },
+      {
+        "label": "Forecast year",
+        "value": "2045"
+      }
+    ],
+    "detail": [
+      "Kurzweil drew on historical trends in the price and performance of computing. He expected faster progress as people used the resulting machines to design the next generation.",
+      "The book’s publication belongs in the historical record. The question of what happens in 2045 stays open on the scenarios page."
+    ],
+    "people": [
+      "ray-kurzweil"
+    ],
+    "terms": [
+      "agi"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Ray Kurzweil",
+        "title": "The Singularity Is Near — Questions and Answers",
+        "url": "https://www.singularity.com/qanda.html",
+        "date": "2005-09-22",
+        "quote": "I set the date for the Singularity—representing a profound and disruptive transformation in human capability—as 2045.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "Penguin Random House",
+        "title": "The Singularity Is Near by Ray Kurzweil",
+        "url": "https://www.penguinrandomhouse.com/books/291221/the-singularity-is-near-by-ray-kurzweil/9781101218884/",
+        "date": "2005-09-22",
+        "quote": "Published on Sep 22, 2005",
+        "supports": "context"
+      }
+    ]
+  },
+  {
     "id": "stanley-wins",
     "year": 2005,
     "date": "2005-10-08",
@@ -6356,6 +6407,48 @@
         "url": "https://en.wikipedia.org/wiki/Pluribus_(poker_bot)",
         "date": "2026-09-06",
         "quote": "Playing No-Limit Hold'em against five professional poker players, Pluribus won an average of $5 per hand",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "networks-remember-earlier-tasks",
+    "year": 2017,
+    "date": "2017-03-14",
+    "category": "research",
+    "title": "A neural network holds on to earlier skills",
+    "summary": "A DeepMind team shows how to reduce catastrophic forgetting. An agent learning a sequence of Atari games retains more of its earlier skills when training slows down on certain connections.",
+    "source": "Kirkpatrick and colleagues",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380101/",
+    "why": "A network that masters the next game can lose the ability to play the previous one. To keep learning over time, it must preserve useful skills while making room for new ones.",
+    "detail": [
+      "James Kirkpatrick and colleagues estimated which weights mattered most for each task. Their method, called elastic weight consolidation, made it harder to change those weights while the network learned the next task.",
+      "The team tested the method on handwritten digits and Atari games. These were controlled experiments in learning one task after another. Whether the same approach would preserve skills through years of real-world use remained open."
+    ],
+    "orgs": [
+      "google-deepmind"
+    ],
+    "terms": [
+      "neural-network",
+      "reinforcement-learning"
+    ],
+    "sources": [
+      {
+        "kind": "paper",
+        "publisher": "Proceedings of the National Academy of Sciences",
+        "title": "Overcoming catastrophic forgetting in neural networks",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380101/",
+        "date": "2017-03-14",
+        "quote": "Our approach remembers old tasks by selectively slowing down learning on the weights important for those tasks.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "DeepMind",
+        "title": "Enabling Continual Learning in Neural Networks",
+        "url": "https://deepmind.google/blog/enabling-continual-learning-in-neural-networks/",
+        "date": "2017-03-13",
+        "quote": "To test our algorithm, we exposed an agent to Atari games sequentially.",
         "supports": "context"
       }
     ]
@@ -9410,99 +9503,6 @@
     ]
   },
   {
-    "id": "musk-sues-openai",
-    "year": 2024,
-    "date": "2024-02-29",
-    "category": "power",
-    "title": "Musk sues OpenAI",
-    "summary": "The co-founder sues over the abandonment of the nonprofit mission; OpenAI publishes his old emails in reply.",
-    "source": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/OpenAI",
-    "why": "The founding contradiction — open mission, closed capital — finally goes to court.",
-    "wikiTitle": "OpenAI",
-    "people": [
-      "elon-musk",
-      "sam-altman"
-    ],
-    "orgs": [
-      "openai"
-    ],
-    "sources": [
-      {
-        "kind": "primary",
-        "publisher": "Superior Court of California, County of San Francisco (copy, Courthouse News Service)",
-        "title": "Musk v. Altman, Complaint (CGC-24-612746)",
-        "url": "https://www.courthousenews.com/wp-content/uploads/2024/02/musk-v-altman-openai-complaint-sf.pdf",
-        "date": "2024-02-29",
-        "quote": "In 2023, Defendants Mr. Altman, Mr. Brockman, and OpenAI set the Founding Agreement aflame.",
-        "supports": "claim"
-      },
-      {
-        "kind": "primary",
-        "publisher": "OpenAI (Wayback Machine capture)",
-        "title": "OpenAI and Elon Musk",
-        "url": "https://web.archive.org/web/20240307001103/https://openai.com/blog/openai-elon-musk",
-        "date": "2024-03-05",
-        "quote": "We're sad that it's come to this with someone whom we’ve deeply admired—someone who inspired us to aim higher, then told us we would fail, started a competitor, and then sued us when we started making meaningful progress towards OpenAI’s mission without him.",
-        "supports": "claim"
-      },
-      {
-        "kind": "primary",
-        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
-        "title": "Musk v. Altman, Complaint (Dkt. 1)",
-        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0.pdf",
-        "date": "2024-08-05",
-        "quote": "Elon Musk’s case against Sam Altman and OpenAI is a textbook tale of altruism versus greed.",
-        "supports": "context"
-      },
-      {
-        "kind": "primary",
-        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
-        "title": "Musk v. Altman, Order Denying Motion for a Preliminary Injunction (Dkt. 121)",
-        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf",
-        "date": "2025-03-04",
-        "quote": "The request for an injunction barring any steps towards OpenAI’s conversion to a for-profit entity is DENIED.",
-        "supports": "context"
-      },
-      {
-        "kind": "primary",
-        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
-        "title": "Musk v. Altman, Post-Trial Order re: Advisory Verdict (Dkt. 580)",
-        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf",
-        "date": "2026-05-20",
-        "quote": "The Court reaffirms that it empaneled an advisory jury in this matter and that the advisory jury found that plaintiff’s trial claims are barred by the statute of limitations.",
-        "supports": "context"
-      },
-      {
-        "kind": "article",
-        "publisher": "CNBC (Hayden Field)",
-        "title": "Elon Musk drops suit against OpenAI and Sam Altman",
-        "url": "https://www.cnbc.com/2024/06/11/elon-musk-drops-suit-against-openai-and-sam-altman.html",
-        "date": "2024-06-11",
-        "quote": "Elon Musk on Tuesday withdrew his lawsuit against OpenAI and two of the company's co-founders, Sam Altman and Greg Brockman, in California state court.",
-        "supports": "context"
-      },
-      {
-        "kind": "article",
-        "publisher": "NPR",
-        "title": "Jury dismisses all claims in Elon Musk's lawsuit against OpenAI CEO Sam Altman",
-        "url": "https://www.npr.org/2026/05/18/nx-s1-5822366/musk-altman-openai-jury-verdict-claims-dismissed",
-        "date": "2026-05-18",
-        "quote": "In determining that the suit was filed too late, the jury sidestepped questions at the heart of Musk's case accusing Altman and co-founder Greg Brockman of committing a \"breach of charitable trust\" by allegedly jettisoning OpenAI's founding mission",
-        "supports": "context"
-      },
-      {
-        "kind": "encyclopedia",
-        "publisher": "Wikipedia",
-        "title": "OpenAI",
-        "url": "https://en.wikipedia.org/wiki/OpenAI",
-        "date": "2026-10-19",
-        "quote": "On February 29, 2024, Elon Musk filed a lawsuit against OpenAI and CEO Sam Altman, accusing them of shifting focus from public benefit to profit maximization",
-        "supports": "context"
-      }
-    ]
-  },
-  {
     "id": "nobel-prizes-for-neural-networks",
     "year": 2024,
     "category": "research",
@@ -9696,6 +9696,99 @@
         "url": "https://en.wikipedia.org/wiki/GPT-4o",
         "date": "2026-10-19",
         "quote": "On May 20, 2024, OpenAI disabled the Sky voice.",
+        "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "musk-sues-openai",
+    "year": 2024,
+    "date": "2024-02-29",
+    "category": "power",
+    "title": "Musk sues OpenAI",
+    "summary": "The co-founder sues over the abandonment of the nonprofit mission; OpenAI publishes his old emails in reply.",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/OpenAI",
+    "why": "The founding contradiction — open mission, closed capital — finally goes to court.",
+    "wikiTitle": "OpenAI",
+    "people": [
+      "elon-musk",
+      "sam-altman"
+    ],
+    "orgs": [
+      "openai"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Superior Court of California, County of San Francisco (copy, Courthouse News Service)",
+        "title": "Musk v. Altman, Complaint (CGC-24-612746)",
+        "url": "https://www.courthousenews.com/wp-content/uploads/2024/02/musk-v-altman-openai-complaint-sf.pdf",
+        "date": "2024-02-29",
+        "quote": "In 2023, Defendants Mr. Altman, Mr. Brockman, and OpenAI set the Founding Agreement aflame.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "OpenAI (Wayback Machine capture)",
+        "title": "OpenAI and Elon Musk",
+        "url": "https://web.archive.org/web/20240307001103/https://openai.com/blog/openai-elon-musk",
+        "date": "2024-03-05",
+        "quote": "We're sad that it's come to this with someone whom we’ve deeply admired—someone who inspired us to aim higher, then told us we would fail, started a competitor, and then sued us when we started making meaningful progress towards OpenAI’s mission without him.",
+        "supports": "claim"
+      },
+      {
+        "kind": "primary",
+        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
+        "title": "Musk v. Altman, Complaint (Dkt. 1)",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.1.0.pdf",
+        "date": "2024-08-05",
+        "quote": "Elon Musk’s case against Sam Altman and OpenAI is a textbook tale of altruism versus greed.",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
+        "title": "Musk v. Altman, Order Denying Motion for a Preliminary Injunction (Dkt. 121)",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.121.0_1.pdf",
+        "date": "2025-03-04",
+        "quote": "The request for an injunction barring any steps towards OpenAI’s conversion to a for-profit entity is DENIED.",
+        "supports": "context"
+      },
+      {
+        "kind": "primary",
+        "publisher": "US District Court for the Northern District of California (RECAP copy, CourtListener)",
+        "title": "Musk v. Altman, Post-Trial Order re: Advisory Verdict (Dkt. 580)",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.433688/gov.uscourts.cand.433688.580.0_1.pdf",
+        "date": "2026-05-20",
+        "quote": "The Court reaffirms that it empaneled an advisory jury in this matter and that the advisory jury found that plaintiff’s trial claims are barred by the statute of limitations.",
+        "supports": "context"
+      },
+      {
+        "kind": "article",
+        "publisher": "CNBC (Hayden Field)",
+        "title": "Elon Musk drops suit against OpenAI and Sam Altman",
+        "url": "https://www.cnbc.com/2024/06/11/elon-musk-drops-suit-against-openai-and-sam-altman.html",
+        "date": "2024-06-11",
+        "quote": "Elon Musk on Tuesday withdrew his lawsuit against OpenAI and two of the company's co-founders, Sam Altman and Greg Brockman, in California state court.",
+        "supports": "context"
+      },
+      {
+        "kind": "article",
+        "publisher": "NPR",
+        "title": "Jury dismisses all claims in Elon Musk's lawsuit against OpenAI CEO Sam Altman",
+        "url": "https://www.npr.org/2026/05/18/nx-s1-5822366/musk-altman-openai-jury-verdict-claims-dismissed",
+        "date": "2026-05-18",
+        "quote": "In determining that the suit was filed too late, the jury sidestepped questions at the heart of Musk's case accusing Altman and co-founder Greg Brockman of committing a \"breach of charitable trust\" by allegedly jettisoning OpenAI's founding mission",
+        "supports": "context"
+      },
+      {
+        "kind": "encyclopedia",
+        "publisher": "Wikipedia",
+        "title": "OpenAI",
+        "url": "https://en.wikipedia.org/wiki/OpenAI",
+        "date": "2026-10-19",
+        "quote": "On February 29, 2024, Elon Musk filed a lawsuit against OpenAI and CEO Sam Altman, accusing them of shifting focus from public benefit to profit maximization",
         "supports": "context"
       }
     ]
@@ -10575,6 +10668,46 @@
         "url": "https://projectzero.google/2024/10/from-naptime-to-big-sleep.html",
         "date": "2024-11-01",
         "quote": "We believe this is the first public example of an AI agent finding a previously unknown exploitable memory-safety issue in widely used real-world software.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "ai-in-customer-support",
+    "year": 2024,
+    "date": "2024-11-06",
+    "category": "research",
+    "title": "Support agents resolve 15% more cases per hour with AI",
+    "summary": "A study of 5,172 customer support agents at one firm finds the biggest gains among newer and less skilled workers. Experienced agents see little improvement in speed.",
+    "source": "Brynjolfsson, Li and Raymond",
+    "url": "https://arxiv.org/html/2304.11771v2",
+    "why": "The team could compare agents who received the tool at different times. That made it possible to measure a change in work as people did it. Job security and future pay remained open questions.",
+    "figures": [
+      {
+        "label": "Study population",
+        "value": "5,172 customer support agents at one firm"
+      },
+      {
+        "label": "Average change",
+        "value": "15% more issues resolved per hour"
+      }
+    ],
+    "detail": [
+      "The software suggested replies as agents chatted with customers. Agents could use, edit or ignore the suggestions. Erik Brynjolfsson, Danielle Li and Lindsey Raymond studied the staggered rollout.",
+      "The most experienced workers saw small gains in speed and a small decline in the quality of their work. The headline average hides that difference.",
+      "The authors first circulated the paper in April 2023. The figure here comes from the revised version of 6 November 2024."
+    ],
+    "terms": [
+      "large-language-model"
+    ],
+    "sources": [
+      {
+        "kind": "paper",
+        "publisher": "arXiv",
+        "title": "Generative AI at Work, version 2",
+        "url": "https://arxiv.org/html/2304.11771v2",
+        "date": "2024-11-06",
+        "quote": "Access to AI assistance increases worker productivity, as measured by issues resolved per hour, by 15% on average",
         "supports": "claim"
       }
     ]
@@ -11519,6 +11652,49 @@
         "url": "https://xbow.com/blog/top-1-how-xbow-did-it",
         "date": "2025-06-24",
         "quote": "For the first time in bug bounty history, an autonomous penetration tester has reached the top spot on the US leaderboard.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "an-exam-without-the-tutor",
+    "year": 2025,
+    "date": "2025-06-25",
+    "category": "research",
+    "title": "An exam without the AI tutor changes the result",
+    "summary": "In a school trial in Turkey, pupils who practised maths with unrestricted GPT-4 help did better on exercises but scored 17% lower than the control group on a later exam without AI.",
+    "source": "Bastani and colleagues",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+    "why": "A better answer on a worksheet can hide a gap in understanding. The researchers could see the gap because they tested pupils again when nobody had a chatbot.",
+    "figures": [
+      {
+        "label": "GPT Base, practice",
+        "value": "48% higher grades than the control group"
+      },
+      {
+        "label": "GPT Base, unaided exam",
+        "value": "17% lower grades than the control group"
+      },
+      {
+        "label": "GPT Tutor, unaided exam",
+        "value": "No statistically significant difference from the control group"
+      }
+    ],
+    "detail": [
+      "Hamsa Bastani and colleagues ran a randomised study with nearly a thousand high school pupils. One group worked without a chatbot. The others got either GPT Base, a standard chat interface, or GPT Tutor, configured with teachers’ input to offer hints.",
+      "Both groups with chatbots did better during practice. Only the group with unrestricted help showed a statistically significant drop relative to controls on the unaided exam. The trial covered one school and a particular set of maths lessons."
+    ],
+    "terms": [
+      "large-language-model"
+    ],
+    "sources": [
+      {
+        "kind": "paper",
+        "publisher": "Proceedings of the National Academy of Sciences",
+        "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
+        "date": "2025-06-25",
+        "quote": "GPT Base diminished the average control student’s performance on the unassisted exam by 17%.",
         "supports": "claim"
       }
     ]
@@ -18574,9 +18750,9 @@
     "id": "knowledge-work-is-measurably-restructured",
     "year": 2030,
     "category": "culture",
-    "title": "Knowledge work is measurably restructured",
-    "summary": "The first credible longitudinal data on task displacement lands, and it is messier than either camp predicted.",
-    "why": "Every claim about displacement so far has been a survey or an anecdote. The board keeps a card for the first study with a control group and several years behind it — the evidence both camps have been arguing without — and files it Uncertain because a measurement arriving is not the same as it settling anything.",
+    "title": "How does AI change employment over time?",
+    "summary": "Multi-year studies across occupations compare the tasks, wages and employment of workers who use AI with those of similar workers who do not.",
+    "why": "Faster work at one firm could translate into lower prices, more output or fewer jobs. Following the same people over time, including those who leave their employer, would help distinguish those outcomes.",
     "confidence": "Uncertain",
     "terms": [
       "agents"
@@ -18633,8 +18809,8 @@
     "year": 2035,
     "category": "research",
     "title": "Models that keep learning",
-    "summary": "Continual learning ends the era of frozen weights; systems update from their own deployment.",
-    "why": "It also ends the era of the reproducible evaluation, a governance problem nobody has solved.",
+    "summary": "Some deployed models keep changing as they encounter new tasks. Two copies of the same release can develop different skills and make different mistakes.",
+    "why": "A team could save and test a model at launch. If it keeps learning in use, reproducing a later decision might also require the exact sequence of updates. The ability to preserve old skills while acquiring new ones is only one part of that problem.",
     "confidence": "Speculative"
   },
   {
@@ -18642,8 +18818,8 @@
     "year": 2038,
     "category": "culture",
     "title": "Tutoring at population scale",
-    "summary": "Persistent personalised instruction is measured against attainment gaps, and the results are contested for a decade.",
-    "why": "Bloom’s two-sigma result is from 1984 and has never been delivered at scale, because the constraint was always the number of tutors. The board keeps a card for the first time that constraint is removed, and files it Speculative because the same promise has been made for every teaching technology since television.",
+    "summary": "School systems roll out AI tutoring across entire districts and test whether pupils retain what they learn and whether attainment gaps narrow.",
+    "why": "A hint and a worked answer can have very different effects on later performance. A long-term evaluation would need to follow pupils across schools, check who actually used the tools and give everyone the same unaided tests.",
     "confidence": "Speculative"
   },
   {
@@ -18661,15 +18837,12 @@
   {
     "id": "the-date-on-the-poster",
     "year": 2045,
-    "category": "product",
-    "title": "The date on the poster",
-    "summary": "Kurzweil's singularity year arrives; whatever happens will look less like an event than a slow, uneven decade.",
-    "source": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Technological_singularity",
-    "why": "A date is the least useful part of a forecast, and the most quoted. The board keeps this one so there is somewhere to file the argument, on manila, with a confidence.",
+    "category": "culture",
+    "title": "Does Kurzweil’s 2045 forecast hold up?",
+    "summary": "The year Kurzweil singled out in 2005 arrives. Researchers look for evidence of the promised change in human capability across daily life, science and work.",
+    "why": "The forecast assumes that cheaper computing translates into more capable machines and that people share the gains. Each step could move at a different speed. Even a dramatic advance in one field might leave everyday life elsewhere largely unchanged.",
     "confidence": "Speculative",
     "featured": true,
-    "wikiTitle": "Technological singularity",
     "people": [
       "ray-kurzweil"
     ],
@@ -18681,9 +18854,9 @@
     "id": "the-second-half-of-the-century",
     "year": 2050,
     "category": "culture",
-    "title": "The second half of the century",
-    "summary": "By now the question is not what machines can do, but which institutions survived the transition.",
-    "why": "The board’s last card is not a prediction. It is where the argument runs out: every string on this wall is finally a claim about an institution — a laboratory’s charter, a court, a ministry — and what this card holds open is which of them is still deciding anything once the capability questions have stopped being the interesting ones.",
+    "title": "Who still has the last word?",
+    "summary": "Courts, regulators and public agencies face decisions that automated systems have already made in practice. People affected by those decisions test whether appeals can still change them.",
+    "why": "A legal right to challenge a decision means little if nobody can explain how it happened or reverse it in time. The question for 2050 is which institutions still have the power and the expertise to do both.",
     "confidence": "Speculative"
   }
 ]

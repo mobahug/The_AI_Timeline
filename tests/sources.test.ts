@@ -95,10 +95,9 @@ describe('sourcesOf gives one shape for migrated and unmigrated entries alike', 
     expect(sourcesOf(null)).toEqual([]);
   });
 
-  it('covers every record entry with either a legacy citation or an array', () => {
-    const bare = record.filter((e) => sourcesOf(e).length === 0);
-    // one known entry has no source; the test exists to stop that number growing
-    expect(bare.length).toBeLessThanOrEqual(1);
+  it('gives every historical entry a supporting quotation', () => {
+    const bare = record.filter(e => !sourcesOf(e).some(s => s.supports === 'claim' && s.quote));
+    expect(bare.map(e => e.id)).toEqual([]);
   });
 });
 

@@ -45,6 +45,7 @@ describe('events.json', () => {
     const future = events.filter((e) => e.year > NOW);
     const unlabelled = future.filter((e) => !['Likely', 'Uncertain', 'Speculative'].includes(e.confidence as string));
     expect(unlabelled.map((e) => e.title)).toEqual([]);
+    expect(future.filter(e => e.url || e.source || e.sources?.length).map(e => e.id)).toEqual([]);
   });
 
   it('never labels a recorded event with a confidence', () => {
@@ -123,9 +124,20 @@ describe('links.json', () => {
     expect(links.filter((l) => l.from === l.to)).toEqual([]);
   });
 
-  it('keeps case notes substantial when present', () => {
-    const thin = links.filter((l) => l.note && l.note.length < 60);
+  it('explains every connection', () => {
+    const thin = links.filter((l) => !l.note || l.note.trim().length < 60);
     expect(thin.map((l) => l.from)).toEqual([]);
+  });
+
+  it('can reach every card by following threads in either direction', () => {
+    const neighbours = new Map(events.map(e => [e.id, new Set<string>()]));
+    for (const { from, to } of links) {
+      neighbours.get(from)?.add(to);
+      neighbours.get(to)?.add(from);
+    }
+    const visited = new Set([events[0].id]);
+    for (const id of visited) neighbours.get(id)?.forEach(next => visited.add(next));
+    expect(events.filter(e => !visited.has(e.id)).map(e => e.id)).toEqual([]);
   });
 });
 

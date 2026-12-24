@@ -44,7 +44,17 @@ describe('roadsTo — the road here, in the author\'s own verbs', () => {
   });
 
   it('returns nothing for a projection with no string on the wall', () => {
-    expect(roadsTo(graph, 'the-second-half-of-the-century').roads).toEqual([]);
+    const isolated = buildGraph({ nodes: [{
+      id: 'unlinked', year: NOW + 1, category: 'culture', title: 'Unlinked scenario',
+      summary: 'A new scenario before its first connection.', confidence: 'Speculative'
+    }] });
+    expect(roadsTo(isolated, 'unlinked').roads).toEqual([]);
+  });
+
+  it('can trace each published scenario to a historical event', () => {
+    for (const e of graph.all.filter(e => e.future)) {
+      expect(roadsTo(graph, e.id).roads.some(road => !road[0].from.future), e.id).toBe(true);
+    }
   });
 
   it('never reports a road it silently truncated', () => {

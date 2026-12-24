@@ -42,7 +42,7 @@ The [news collector](news.md) writes an array of up to ten entries, newest first
 | `figures` | `{label, value}[]` | no | the numbers a reader should be able to quote |
 | `firsts` | string | no | a threshold crossed for the first time, shown as a `First ·` badge |
 | `people` / `orgs` / `terms` | string[] | no | ids from the files; a name in the card's own text also counts, so tag only what the text does not say |
-| `sources` | array | no | see below; the first `supports: "claim"` source is shown as "Based on" |
+| `sources` | array | on the record | Include a supporting quote for every historical event. Leave out for scenarios. |
 | `confidence` | string | no | `Likely` / `Uncertain` / `Speculative`; required when `year > now` |
 | `early` | string[] | no | on a scenario only: record cards that brought part of it early, each strung to it; listed in Said in advance (`/predictions/#the-board`) |
 | `featured` | boolean | no | draws a larger card; a landmark in brief |
@@ -75,13 +75,17 @@ hyphen reads as one word too, so a quote does not cross one.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `from` | string | yes | event id, the earlier cause |
-| `to` | string | yes | event id, the later effect |
-| `claim` | string | yes | short verb phrase; *A claim B* reads as a sentence |
-| `note` | string | no | the case note read out in the walkthrough |
+| `from` | string | yes | earlier event ID |
+| `to` | string | yes | later event ID |
+| `claim` | string | yes | verb phrase of up to 60 characters joining the two titles |
+| `note` | string | yes | explanation of at least 60 characters |
 
-Links are directional and point forward in time. Either end of a noted string is a
-landmark in brief.
+Links point forward in time. Explain which evidence supports a direct influence
+or what two events have in common. Make speculation explicit where the later
+entry is a scenario. Connect every new entry to the existing network.
+
+The map highlights featured cards, era pins and case file entries. Selecting an
+event brings its immediate neighbours into view. Full mode includes all entries.
 
 ## `data/leads.json`
 

@@ -88,11 +88,12 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   const rows = rowCount(box.h);
   const m = useMemo(() => grouped ? metrics(box.h, box.w) : columnMetrics(box.h, box.w), [box.h, box.w, grouped]);
   // In brief the wall shows its landmarks and whatever the reader has open: the
-  // pinned card, the card or clue the address names, and every card on a walked
+  // pinned card and its neighbours, the addressed clue and every card on a walked
   // chain — all of it, from the first step, so stepping never re-lays the board.
   // Keyed on the ids as a string, not on the route object: a step rewrites
   // route.clue, and the wall must not be laid out again for the same set.
   const keepKey = [pinned, route.id, route.clue && route.clue.from, route.clue && route.clue.to,
+    ...(pinned ? (graph.adjacency[pinned] || []).map(a => a.id) : []),
     ...(chain ? chain.flatMap((s) => [s.from, s.to]) : [])].filter(Boolean).sort().join('|');
   const visible = useMemo(() => {
     if (full) return items;
@@ -772,7 +773,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     ? (lead ? 'Following a lead · ' + lead.title : 'Walking a chain') + keys
     : openId
       ? 'Card selected · ' + ((graph.adjacency[openId] || []).length) + ' strings attached'
-      : graph.edges.length + ' strings · click a card for what led to it and what followed';
+      : graph.edges.length + ' connections · select a card to follow its threads';
 
 
   const panelOpen = !!(current || openId);
@@ -1248,7 +1249,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
             {items.length ? (
               <div role="status" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center' }}>
                 <span style={{ ...micro(5), letterSpacing: '0.14em' }}>
-                  {items.length} {items.length === 1 ? 'card matches' : 'cards match'}, none of them a landmark — they are in the full file.
+                  {items.length} {items.length === 1 ? 'match' : 'matches'} outside the highlights.
                 </span>
                 <div style={{ display: 'flex', gap: 10, pointerEvents: 'auto' }}>
                   <Btn tone="loud" onClick={() => setMode('full')}>Switch to full</Btn>

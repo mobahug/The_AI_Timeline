@@ -22,7 +22,7 @@ function About() {
       <section>
         <h2>Reading the evidence</h2>
         <p>Explore {events.length - projections.length} events in the history of artificial intelligence. Open a card for its sources or follow a red thread to see how two events relate.</p>
-        <p>The connections are editorial interpretations. Some trace a direct influence, others compare two approaches to the same problem. Of the {links.length} connections, {links.filter(l => l.noted).length} have a longer explanation.</p>
+        <p>Each of the {links.length} connections has an editorial explanation. Some trace a direct influence. Others compare two approaches to the same problem or explain the reasoning behind a future scenario.</p>
         <p>Start with the <Link to={{ view: 'landing' }}>evidence board</Link> for highlights, browse the <Link to={{ view: 'archive' }}>timeline</Link> for the full record or <Link to={{ view: 'leads' }}>follow one investigation</Link> across eras.</p>
       </section>
       <section>

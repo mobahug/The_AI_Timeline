@@ -6,6 +6,7 @@ import { chromium } from 'playwright-core';
 import type { Page } from 'playwright-core';
 import { preview } from 'vite';
 import { chapters, eraPath } from '../src/lib/chapters';
+import connections from '../data/links.json' with { type: 'json' };
 import { BASE } from './site';
 
 const executablePath = [process.env.CHROME_PATH, '/usr/bin/chromium', '/usr/bin/google-chrome', chromium.executablePath()]
@@ -109,6 +110,16 @@ async function exercise(mobile: boolean) {
   const cardMetadata = JSON.parse(await el('head script[type="application/ld+json"]').innerText());
   assert(cardMetadata.url.endsWith('/card/chatgpt/'));
   await checkPage(page);
+  const neighbours = connections.filter(l => l.from === 'chatgpt' || l.to === 'chatgpt');
+  const reasons = el('.file-thread details');
+  assert.equal(await reasons.count(), neighbours.length);
+  assert.equal(await el('.file-thread details[open]').count(), 0);
+  await reasons.first().locator('summary').click();
+  await reasons.first().locator('p').waitFor();
+  await button('Full').click();
+  assert.equal(await el('.file-thread details[open]').count(), neighbours.length);
+  await button('Brief').click();
+  await checkPage(page);
   await page.getByLabel('The AI Timeline home').click();
   await button('Next era').click();
   await page.waitForURL('**/era/1974/');
@@ -138,6 +149,8 @@ async function exercise(mobile: boolean) {
   assert.equal(await page.evaluate(cachedExcerpts), false, 'A map summary must not download the article cache');
   const cards = el('#board-canvas button[data-card]');
   assert((await cards.count()) > 100);
+  const shown = new Set(await cards.evaluateAll(els => els.map(el => el.getAttribute('data-card'))));
+  assert(neighbours.every(l => shown.has(l.from) && shown.has(l.to)), 'The selected card should reveal all its neighbours');
   assert((await el('#board-canvas .map-print').count()) < (await cards.count()) / 2);
   if (mobile) {
     const print = await el('#card-chatgpt .map-print').boundingBox();

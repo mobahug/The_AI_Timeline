@@ -1,11 +1,9 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import type { Mode } from './types';
 
-/* Brief or full. The board opens in outline — the landmark cards, the strings
-   that carry a case note, one quote per card — and a reader who wants the whole
-   file switches to full: every card, every string, the figures, the people, the
-   terms and every source. The choice is remembered in this browser; a link can
-   carry ?mode=full to open the whole file for someone else. */
+/* Brief shows highlights and one source per card. Full includes every event,
+   figure, name, term and citation. The preference stays in this browser.
+   A link can carry ?mode=full to open the whole file for someone else. */
 
 const KEY = 'aiTimeline.mode.v1';
 export const MODES: Mode[] = ['brief', 'full'];
