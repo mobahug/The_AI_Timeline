@@ -35,7 +35,8 @@ const isBrowser = typeof window !== 'undefined';
  *  and a page of the corrections register its entries (lib/corrections.ts). */
 const waitFor = (next: Route, prev: Route | null): Promise<void> | null => {
   const chunk = chunkOf(next.view);
-  const all = [chunk && !chunk.now() ? chunk.load() : null, papersFor(next, prev), registerFor(next)].filter((p) => p !== null);
+  const board = next.view === 'board' && !boardIfLoaded() ? loadBoard() : null;
+  const all = [board, chunk && !chunk.now() ? chunk.load() : null, papersFor(next, prev), registerFor(next)].filter((p) => p !== null);
   return all.length ? Promise.all(all).then(() => undefined) : null;
 };
 
@@ -53,7 +54,10 @@ export default function App({ initialRoute }: AppProps) {
   useEffect(() => {
     if (route.query.trim() || route.missing) void loadSearch().catch(() => {});
   }, [route.query, route.missing]);
-  const Board = boardIfLoaded() || LazyBoardView;
+  // Keep the same component until the reader leaves the map. A history
+  // navigation can enter through React.lazy while its chunk is in flight.
+  // Changing the component when citations arrive would reset the open file.
+  const Board = useMemo(() => boardIfLoaded() || LazyBoardView, [route.view]);
   const graph = useMemo(() => buildGraph(), []);
   const cited = route.view === 'finding' ? findingByNumber(route.finding || 1)?.lead
     : route.view === 'card' ? route.id : null;

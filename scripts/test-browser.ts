@@ -161,16 +161,32 @@ async function exercise(mobile: boolean) {
     const handle = el('[data-sheet-handle]');
     await handle.tap();
     await el('[data-sheet-handle][aria-expanded="false"]').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('id'), 'chatgpt', 'Collapsing the sheet must not click a card behind it');
+    await handle.tap();
+    await el('[data-sheet-handle][aria-expanded="true"]').waitFor();
+    assert.equal(await el('.sheet-subject').textContent(), '2022 · ChatGPT');
+    await handle.press('Space');
+    await el('[data-sheet-handle][aria-expanded="false"]').waitFor();
     await handle.press('Enter');
     await el('[data-sheet-handle][aria-expanded="true"]').waitFor();
     assert.equal(await handle.locator('button').count(), 0);
   }
   await button('Open file').click();
+  assert.equal(await el('.dossier.embedded .dossier-name h2').textContent(), 'ChatGPT');
   await el('.dossier.embedded #sources blockquote').first().waitFor({ state: 'attached' });
   await page.waitForFunction(cachedExcerpts);
   await button('Back to the card').click();
   await button('Follow connections').click();
   await button('Next clue →').waitFor();
+  await checkPage(page);
+
+  // Old shared addresses start with the home HTML. Loading the first batch
+  // of citations must preserve the open file when the map chunk is lazy.
+  await open('?view=board&id=chatgpt');
+  await page.waitForURL('**/board/?id=chatgpt');
+  await button('Open file').click();
+  await el('.dossier.embedded #sources blockquote').first().waitFor({ state: 'attached' });
+  assert.equal(await el('.dossier.embedded .dossier-name h2').textContent(), 'ChatGPT');
   await checkPage(page);
 
   // A card far beyond the visible columns must remain a reachable focus

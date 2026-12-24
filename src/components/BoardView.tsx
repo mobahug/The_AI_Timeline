@@ -944,6 +944,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   // The pointer is only captured once the pull is a pull: capturing on the
   // press would take the click away from the button under the finger.
   const sheetDrag = useRef<SheetDrag | null>(null);
+  const pulledSheet = useRef(false);
   const sheetAtTop = useRef<boolean>(false);
   sheetAtTop.current = sheet === 'full';
   const claim = (d: SheetDrag, dx: number, dy: number): Claim => {
@@ -974,10 +975,11 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     if (railMode || e.button !== 0) return;
     const el = panelRef.current;
     if (!el) return;
-    const onHandle = !!((e.target as HTMLElement).closest && (e.target as HTMLElement).closest('[data-sheet-handle]'));
+    const onHandle = !!(e.target as HTMLElement).closest('[data-sheet-handle]');
+    pulledSheet.current = false;
     sheetDrag.current = {
       x0: e.clientX, y0: e.clientY, h0: shown, h: shown, moved: false, t: performance.now(), y: e.clientY, v: 0, raf: null,
-      onHandle, claimed: onHandle ? 'sheet' : null, scrollTop: el.scrollTop, mouse: e.pointerType === 'mouse', captured: false
+      claimed: onHandle ? 'sheet' : null, scrollTop: el.scrollTop, mouse: e.pointerType === 'mouse'
     };
     if (onHandle) el.style.transition = 'none';
   };
@@ -992,10 +994,12 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     d.v = 0.6 * d.v + 0.4 * ((d.y - e.clientY) / dt);
     d.t = now; d.y = e.clientY;
     const dy = d.y0 - e.clientY;
-    if (Math.abs(dy) > 6 && !d.moved) {
+    if (!d.moved) {
+      if (Math.abs(dy) <= 6) return;
       d.moved = true;
+      pulledSheet.current = true;
       // Now that it is a pull, the panel keeps the pointer past its own edges.
-      try { el.setPointerCapture(e.pointerId); d.captured = true; } catch { /* a pointer already gone: the up still arrives */ }
+      try { el.setPointerCapture(e.pointerId); } catch { /* the pointer has already gone */ }
     }
     const raw = d.h0 + dy;
     d.h = raw > CAP.full ? CAP.full + rubberBand(raw - CAP.full, 20) : raw < PEEK_H ? PEEK_H - rubberBand(PEEK_H - raw, 20) : raw;
@@ -1013,17 +1017,15 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     if (!d || !el) return;
     if (d.raf !== null) cancelAnimationFrame(d.raf);
     if (d.mouse) el.style.userSelect = '';
-    // The content's touch: the sheet was never its. A press off the strip that
-    // never became a pull: the sheet did not move, and only gets its transition
-    // back, so the next stop it is given is still animated.
     if (d.claimed !== 'sheet') return;
-    if (!d.moved && !d.onHandle) { el.style.transition = SHEET_TRANSITION; return; }
+    // Let the button handle all taps and keyboard activation. Moving the sheet
+    // on pointerup would send the subsequent touch click to the card behind it.
+    if (!d.moved) { el.style.transition = SHEET_TRANSITION; return; }
     // A finger that stopped before lifting was not a flick.
     if (performance.now() - d.t > 80) d.v = 0;
     const stops = (['peek', 'half', 'full'] as Stop[]).map((k): [Stop, number] => [k, stopH(k)]);
     let next: Stop | null | undefined;
-    if (!d.moved) next = sheet === 'peek' ? 'half' : 'peek';
-    else if (Math.abs(d.v) > 0.45) {
+    if (Math.abs(d.v) > 0.45) {
       // A flick goes one stop in its direction; a slow pull lands at the nearest.
       const hit = d.v > 0 ? stops.find((st) => st[1] > d.h + 4) : stops.slice().reverse().find((st) => st[1] < d.h - 4);
       next = hit ? hit[0] : null;
@@ -1341,8 +1343,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
                   className="grab sheet-handle"
                   aria-expanded={sheet !== 'peek'}
                   aria-label={(sheet === 'peek' ? 'Expand ' : 'Collapse ') + peekLabel}
-                  // A pointer release is already handled by the drag gesture.
-                  onClick={e => { if (!e.detail) setSheet(v => v === 'peek' ? 'half' : 'peek'); }}
+                  onClick={e => { if (!e.detail || !pulledSheet.current) setSheet(v => v === 'peek' ? 'half' : 'peek'); }}
                 >
                   <span aria-hidden="true" className="grabber" />
                   <span className="sheet-subject">{peekLabel}</span>

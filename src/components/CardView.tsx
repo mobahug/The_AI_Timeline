@@ -120,7 +120,7 @@ function ConnectionGroup({ graph, event, title, links, expanded }: {
             {link.out && reference}
             {note && (
               <details open={expanded}>
-                <summary aria-label={'Why this connects to ' + other.title}>Why they’re linked</summary>
+                <summary aria-label={'Why they’re linked — ' + other.title}>Why they’re linked</summary>
                 <p>{note}</p>
               </details>
             )}

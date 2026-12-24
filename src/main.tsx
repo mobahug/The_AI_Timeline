@@ -51,8 +51,8 @@ if (prerendered) {
   // the listing stays up until it is here, and the page is drawn once. A page
   // drawn afresh that reads papers the document did not bring — a search, a
   // card opened on the board, an old address — waits for those the same way.
-  const board = root.querySelector('[data-board-listing]') ? loadBoard() : null;
   const here = parse(window.location.pathname, window.location.search, window.location.hash);
+  const board = here.view === 'board' ? loadBoard() : null;
   const papers = papersFor(here, null);
   const own = chunkOf(here.view);
   const chunk = own ? own.load() : null;
@@ -65,6 +65,7 @@ if (prerendered) {
 // Touch and keyboard intent is immediate. Respect reduced-data preferences.
 function warm(a: HTMLAnchorElement) {
   const to = parse(a.pathname, a.search, a.hash);
+  if (to.view === 'board') void loadBoard().catch(() => {});
   void papersFor(to, null);
   const own = chunkOf(to.view);
   if (own && !own.now()) void own.load().catch(() => {});

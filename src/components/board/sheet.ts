@@ -27,5 +27,5 @@ export type Stop = 'peek' | 'half' | 'full';
 /** A pull of the sheet, from the press to the release. */
 export interface SheetDrag {
   x0: number; y0: number; h0: number; h: number; moved: boolean; t: number; y: number; v: number; raf: number | null;
-  onHandle: boolean; claimed: Claim; scrollTop: number; mouse: boolean; captured: boolean;
+  claimed: Claim; scrollTop: number; mouse: boolean;
 }
