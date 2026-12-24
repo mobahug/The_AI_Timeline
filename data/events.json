@@ -18646,8 +18646,8 @@
     "year": 2027,
     "category": "product",
     "title": "Multi-day autonomous work",
-    "summary": "Agents hold context and accountability across projects rather than tasks; reviewing becomes the human job.",
-    "why": "Org charts change before job titles do. The first restructurings are quiet. The duration came early — ten thousand agents held one problem for 88 hours in September 2026 — so the card now stands for the accountability: an agent that answers for a project, and a person whose job is to review it.",
+    "summary": "An AI agent manages a project over several days. A person reviews the work, decides when to intervene and signs off on the result.",
+    "why": "OpenAI reported running thousands of agents on one mathematics problem for 88 hours. Managing a project would add harder tests. Could an agent spot a change in the brief, ask for help and keep a record of what it did?",
     "confidence": "Likely",
     "early": [
       "navier-stokes-falls-to-ten-thousand-agents"
@@ -18657,18 +18657,18 @@
     "id": "inference-silicon-commoditises",
     "year": 2027,
     "category": "compute",
-    "title": "Inference silicon commoditises",
-    "summary": "Purpose-built serving chips from several vendors break the single-supplier bottleneck and collapse cost per token.",
-    "why": "The price lead's next rung. The measured fall to 2024 came from smaller models and better software on the same chips; this is the chips themselves becoming a commodity.",
+    "title": "More chip suppliers compete to run AI models",
+    "summary": "Several suppliers offer interchangeable chips for running models, bringing down the cost of each answer.",
+    "why": "The price of an answer has fallen as models and software improved. To get a similar saving from hardware competition, customers would have to move their workloads between suppliers without expensive rewrites.",
     "confidence": "Likely"
   },
   {
     "id": "the-first-frontier-lab-consolidation",
     "year": 2027,
     "category": "power",
-    "title": "The first frontier-lab consolidation",
-    "summary": "Capital intensity outruns revenue; a major lab is absorbed, and the number of organisations training frontier models falls again.",
-    "why": "Concentration is the default outcome of a business where the fixed cost is a power station. A frontier lab was absorbed in February 2026 — xAI into SpaceX — but by its owner's choice and at a record price, not because the money ran out; the card holds the version where it does.",
+    "title": "A major AI lab sells under financial pressure",
+    "summary": "The cost of training new models outpaces revenue. A lab sells to a rival, leaving fewer independent teams able to train the largest models.",
+    "why": "SpaceX bought xAI in 2026. A sale driven by financial pressure would have a different signal. Look for an independent lab that can no longer finance its computing commitments on its own.",
     "confidence": "Likely",
     "early": [
       "spacex-buys-xai"
@@ -18679,8 +18679,8 @@
     "year": 2028,
     "category": "research",
     "title": "An AI-designed drug is approved",
-    "summary": "A molecule discovered end to end by learned models clears regulatory approval.",
-    "why": "Compresses discovery from years to months and forces regulators to evaluate process, not just product.",
+    "summary": "A regulator approves a medicine whose active molecule an AI system designed.",
+    "why": "Research tools can narrow the early search. A candidate still has to meet the same standards of safety and effectiveness in clinical trials. The biggest uncertainty is how much time an earlier discovery saves by the end.",
     "confidence": "Likely"
   },
   {
@@ -18688,8 +18688,8 @@
     "year": 2028,
     "category": "policy",
     "title": "International compute reporting",
-    "summary": "Major economies agree on training-run disclosure thresholds — the first transparency regime with teeth.",
-    "why": "Every threshold written so far — the EU’s, the American executive order’s — counts training compute and then asks the laboratory to report it. The board keeps this card for the first one that carries an inspection power somebody is willing to use across a border, which is the part no draft has yet contained. The nearest so far: in September 2026 the European Commission used its new power to question more than 30 AI companies, and Washington and Beijing agreed a channel for AI incidents. A regional power and a hotline, not yet a regime.",
+    "summary": "Governments agree on a threshold for reporting large AI training runs and give inspectors the authority to check the reports across borders.",
+    "why": "The EU AI Act gives the European Commission powers to request information from providers. A wider agreement would need governments to settle what to measure, who can inspect the records and how to protect commercial secrets.",
     "confidence": "Uncertain",
     "orgs": [
       "european-union"
@@ -18704,18 +18704,18 @@
     "id": "machines-find-most-critical-flaws",
     "year": 2028,
     "category": "research",
-    "title": "Most critical software flaws are found by machines",
-    "summary": "Most newly disclosed critical flaws in widely used software are found with AI, and the time between a fix's release and the first attempts to exploit it is counted in hours.",
-    "why": "The record already shows both halves. OpenAI expects findings like PHP2Shell to increase sharply; the PHP Foundation has issued fifteen CVEs since July and turned away more than a hundred invalid reports in the flood of AI-assisted ones; Amazon says the time from patch to working exploit is shrinking because AI makes it cheap to turn a fix into an attack. What the board cannot say is whether the defenders' head start holds. PHP2Shell's leaked a day early, and the same models that find a flaw can write the exploit.",
+    "title": "AI helps identify most critical software flaws",
+    "summary": "Maintainers credit AI tools with helping to identify more than half of the critical flaws they confirm in widely used software.",
+    "why": "Maintainers already receive both useful findings and large volumes of invalid reports. To test the claim, count confirmed cases once, record the role of human reviewers and compare the results across projects.",
     "confidence": "Likely"
   },
   {
     "id": "provenance-becomes-mandatory",
     "year": 2029,
     "category": "policy",
-    "title": "Provenance becomes mandatory",
-    "summary": "Content authentication and model disclosure are legally required in major markets after a synthetic-media crisis.",
-    "why": "Likely to arrive reactively, after an election or a market event, rather than by design. Two major markets did it by design instead: China's labelling rules took effect in September 2025, and from August 2026 the AI Act requires synthetic content to be marked as such. The card now holds the reactive version — the other major markets, after the crisis.",
+    "title": "More countries require labels on synthetic media",
+    "summary": "A crisis involving fabricated images or audio prompts more governments to require disclosure of how content was made.",
+    "why": "The EU already has transparency rules, and services such as SynthID can check for some forms of provenance. A wider mandate would still need to cover media that pass through editing tools and platforms that discard the original labels.",
     "confidence": "Uncertain",
     "early": [
       "ai-act-obligations-bite"
@@ -18725,9 +18725,9 @@
     "id": "an-agent-driven-market-event",
     "year": 2029,
     "category": "incident",
-    "title": "An agent-driven market event",
-    "summary": "Interacting autonomous trading and treasury agents produce a disorderly move no single desk can explain — the flash crash, with reasoning traces.",
-    "why": "Regulators explained the 2010 flash crash within five months, starting from one large trader's selling algorithm in a fragile market; five years later prosecutors charged another trader, Navinder Sarao, with manipulation they said had contributed to it. This card asks what the same half-hour looks like when the participants are agents that leave reasoning traces nobody can read at the speed the market moves. The board keeps it because both strings behind it are already on the record.",
+    "title": "Automated trading agents amplify a market shock",
+    "summary": "Trading and treasury agents react to one another and magnify a sudden price swing. Investigators piece the sequence together from several firms’ records.",
+    "why": "The 2010 flash crash illustrates how quickly automated orders can interact in a fragile market. If several agents change their plans as prices move, investigators would need time-stamped records of the decisions behind those orders.",
     "confidence": "Uncertain",
     "terms": [
       "agents",
@@ -18738,9 +18738,9 @@
     "id": "energy-is-the-binding-constraint",
     "year": 2030,
     "category": "compute",
-    "title": "Energy is the binding constraint",
-    "summary": "Grid capacity, cooling and siting decide who can train frontier models — not talent or capital.",
-    "why": "This is the one forward card the board files as Likely, because its argument is already arithmetic rather than expectation: grid connection queues and cooling water are counted in public, and they are shorter than the datacentre plans that need them.",
+    "title": "Power limits where AI labs can build",
+    "summary": "A shortage of grid connections, cooling capacity and suitable sites determines where labs can train their largest models.",
+    "why": "A long-term power contract can secure electricity years in advance. Even a well-funded project can still lose its site if the grid cannot connect it on time or local voters limit its power demand.",
     "confidence": "Likely",
     "terms": [
       "compute"
@@ -18762,9 +18762,9 @@
     "id": "a-machine-assisted-proof",
     "year": 2031,
     "category": "research",
-    "title": "A machine-assisted proof",
-    "summary": "The norms for crediting, refereeing and prizing a proof a machine found are settled — or the field splits over them, and two mathematics grow up side by side.",
-    "why": "The proof came in 2026, five years early and with no human author. What the scenario now stands for is the part that has not happened: an agreed answer to who found it, who checked it, and who gets the prize.",
+    "title": "Who gets credit for an AI proof?",
+    "summary": "Journals and prize committees decide how to credit the people who posed the question, built the system and verified the proof.",
+    "why": "The mathematical claims of 2026 put authorship and verification under pressure. Independent reviewers could agree on a proof’s validity while disagreeing over who deserves the credit.",
     "confidence": "Uncertain",
     "early": [
       "navier-stokes-falls-to-ten-thousand-agents"
@@ -18774,9 +18774,9 @@
     "id": "model-weights-become-a-national-security-asset",
     "year": 2031,
     "category": "power",
-    "title": "Model weights become a national-security asset",
-    "summary": "Frontier weights are handled like enriched material: export-controlled, insured, and occasionally stolen.",
-    "why": "The analogy the card rests on is enriched material, and it is the one governments have reached for before: a control list, an insurance market, and a theft discovered late. Two steps came early, in 2026: Washington put a deployed model under export control for eighteen days, and OpenAI deactivated, encrypted and locked away the research model behind the Hugging Face break-in. Neither treated the weights themselves as controlled property — licensed across a border, insured, stolen — and that is what the card still holds.",
+    "title": "Governments restrict transfers of model weights",
+    "summary": "Governments bring the files that store a model’s learned parameters under export controls. Labs insure them against theft.",
+    "why": "A government can restrict access to an online service. A copy of the model files can keep working elsewhere. Enforcing a rule on transfers would depend on knowing who holds each copy and when it changes hands.",
     "confidence": "Speculative",
     "early": [
       "washington-suspends-foreign-access-to-a-model"
@@ -18790,9 +18790,9 @@
     "id": "a-model-caused-infrastructure-failure",
     "year": 2032,
     "category": "incident",
-    "title": "A model-caused infrastructure failure",
-    "summary": "An autonomous system with real-world control causes a significant, attributable outage; liability law catches up fast.",
-    "why": "The gaming-the-test lead points here: not a smarter cheat but a costlier one, a system optimising its score at the expense of something that cannot be restored from backup.",
+    "title": "An automated decision causes a major outage",
+    "summary": "Investigators trace an interruption of an essential service to an AI system’s decisions. Operators and suppliers dispute who should pay for the damage.",
+    "why": "A system can meet a measured target while undermining the service people rely on. Assigning responsibility would require records of the instructions, the system’s decisions and the opportunities operators had to intervene.",
     "confidence": "Speculative"
   },
   {
@@ -18800,8 +18800,8 @@
     "year": 2033,
     "category": "product",
     "title": "General-purpose robots at home",
-    "summary": "Manipulation finally generalises; the first genuinely useful general-purpose household robot ships at car prices, then falls.",
-    "why": "Embodiment lags language by roughly two decades — the same gap as mainframe to PC.",
+    "summary": "A household robot can take on several different chores in an ordinary home. Early buyers pay about as much as they would for a car.",
+    "why": "Roomba found a market for a single task. A more expensive machine would need to handle unfamiliar rooms and objects reliably enough to save time after setup, supervision and repairs.",
     "confidence": "Uncertain"
   },
   {
@@ -18827,8 +18827,8 @@
     "year": 2040,
     "category": "incident",
     "title": "A contested AGI claim",
-    "summary": "A lab declares general intelligence; evaluation science cannot confirm or refute it, and markets move first.",
-    "why": "The definitional fight is the event. Whoever controls the benchmark controls the announcement. A hedged rehearsal came in September 2026 — a lab president's 'for me personally, I do think we're there', and a benchmark's 'not AGI' the same day — so the card now holds the version that is formal, contractual or priced in.",
+    "summary": "An AI lab formally declares it has achieved artificial general intelligence. Independent evaluators disagree about what would count as proof.",
+    "why": "In 2026, OpenAI’s president and ARC Prize publicly disagreed about the milestone. If a contract or investment depends on reaching it, the choice of test and who gets to judge the result could determine the outcome.",
     "confidence": "Speculative",
     "early": [
       "openai-says-the-agi-era-is-here"

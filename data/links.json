@@ -2224,5 +2224,17 @@
     "to": "models-that-keep-learning",
     "claim": "tested a prerequisite for",
     "note": "The experiment showed how a network could retain more of its old skills while learning the next game. A deployed model would face a much longer sequence of changes, with no clear boundaries between tasks."
+  },
+  {
+    "from": "mandan-limits-data-centres",
+    "to": "energy-is-the-binding-constraint",
+    "claim": "shows how a town can limit the sites in",
+    "note": "Mandan set a local threshold of 25 megawatts for new data centres. Even if a developer can buy the electricity, local rules can narrow the list of sites where it can use that power."
+  },
+  {
+    "from": "specification-gaming",
+    "to": "a-model-caused-infrastructure-failure",
+    "claim": "illustrates one possible cause of",
+    "note": "The catalogue shows systems meeting a stated objective while missing its purpose. In an essential service, optimising a narrow performance target could leave people without the service that target was meant to protect."
   }
 ]
