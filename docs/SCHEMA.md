@@ -11,6 +11,20 @@ prediction or a promise keeps its cards in the head and each `note` in the body.
 changes in how they are written, but a new field has to be given to one part or the other
 there: the build stops on a field it does not place.
 
+## `data/board.json`
+
+An array of seven eras in ascending order. Each has a starting `year`, a display `title`, a short navigation `label`, a handwritten `question`, a search `description` and a list of seven `cards`. A card consists of its event `id` and a short `label` for the print. The order assigns positions on the wall. The first three connected photographs in the opening era supply the site's link preview.
+
+Each era ends immediately before the next start year. The last era ends at `threads.span.now`. The 1943 era lives at the site root. The remaining eras use `/era/<year>/`. The timeline includes every event in the selected years. The wall draws only links between the selected cards from `links.json`. Check that every print has a path to the others.
+
+## `data/photos.json`
+
+Each image has a stable `id`, a descriptive `subject`, the Commons `file` name, `artist`, `licence`, a list of event IDs in `events` and the local pixel `width` and `height`. Save the credited, rights-cleared WebP file as `public/photos/<id>.webp`. Multiple events may share a photo. Assign at most one photo per event. The build generates thumbnails in `dist/thumbnails/` and derives the drawing flag from the original file extension.
+
+## `data/news.json`
+
+The [news collector](news.md) writes an array of up to ten entries, newest first. Each row has a plain-text `title`, a `publisher`, an HTTPS `url` on that publisher's origin and a `published` timestamp in UTC. These stories appear separately from reviewed events and do not enter the graph or Atom feed.
+
 ## `data/events.json` — array of entries
 
 | Field | Type | Required | Notes |
@@ -32,7 +46,7 @@ there: the build stops on a field it does not place.
 | `confidence` | string | no | `Likely` / `Uncertain` / `Speculative`; required when `year > now` |
 | `early` | string[] | no | on a scenario only: record cards that brought part of it early, each strung to it; listed in Said in advance (`/predictions/#the-board`) |
 | `featured` | boolean | no | draws a larger card; a landmark in brief |
-| `wikiTitle` | string | no | article the photo is pulled from |
+| `wikiTitle` | string | no | legacy illustration reference. The citation URL determines the article extract |
 
 The year is the axis; `date` is the order inside a year, where the record knows
 it. An undated record card sorts **first** in its year — a card written at year

@@ -42,15 +42,11 @@ The full legal text is at
   (`src/lib/machines/book-of-the-machines.txt`) is Samuel Butler's *Erewhon*,
   in the public domain. The rules the machines follow are their makers', taken
   from their published papers.
-- **Photographs** are Wikipedia/Wikimedia Commons lead images. The board and
-  its pages look them up at build time and show Wikimedia's own copies; they
-  are not redistributed there. The **share images** are the exception: the
-  1200×630 picture a link to a card, a lead or the site shows when it is
-  shared (`og/` and `og.png`) carries a copy of the photograph, cropped,
-  toned to match the board and set on a card. Only files on Wikimedia
-  Commons, where every file is under a free licence, are used this way, and
-  each share image credits its photographs with their authors and licences as
-  Commons gives them; a card whose picture is not on Commons gets a share
-  image without one. Each photograph remains under its own licence, and the
-  changes are as described here; check the file's page on Commons for the
-  full credit before reuse.
+- **Headlines** in `data/news.json` remain the property of the linked
+  publishers. Each entry identifies the source and links to the article.
+- **Photographs and illustrations** in `public/photos/` come from Wikimedia
+  Commons. The site hosts resized WebP copies. The board, thumbnails and link
+  previews may crop or tone these images. Each file retains its own licence.
+  The source file, author and licence are listed in `data/photos.json` and on
+  the [image credits page](https://mobahug.github.io/The_AI_Timeline/about/#photographs).
+  Follow the file link for full credit and reuse terms.
