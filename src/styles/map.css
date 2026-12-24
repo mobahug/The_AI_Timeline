@@ -106,6 +106,7 @@
 [data-board-listing] { max-width: 1200px; margin: auto; padding: 18px var(--side); }
 [data-board-listing] h1 { margin: 0; font: 700 28px/1 var(--display); text-transform: uppercase; }
 [data-board-listing] h2 { font: 700 24px/1.2 var(--display); margin: 28px 0 12px; }
+[data-board-listing] section { content-visibility: auto; contain-intrinsic-block-size: auto 1200px; }
 [data-board-listing] ol { margin: 0; padding: 0; list-style: none; }
 [data-board-listing] a {
   display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.8fr);

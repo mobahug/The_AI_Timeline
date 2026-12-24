@@ -147,6 +147,9 @@ async function exercise(mobile: boolean) {
   const cachedExcerpts = () => performance.getEntriesByType('resource')
     .some(entry => entry.name.endsWith('/wiki-cache.json'));
   assert.equal(await page.evaluate(cachedExcerpts), false, 'A map summary must not download the article cache');
+  const fileAssets = await page.evaluate(() => performance.getEntriesByType('resource')
+    .map(entry => entry.name).filter(name => /\/assets\/(CardView|links)-[^/]+\.js$/.test(name)));
+  assert.deepEqual(fileAssets, [], 'Wait for an open file or clue before loading the full explanations');
   const cards = el('#board-canvas button[data-card]');
   assert((await cards.count()) > 100);
   const shown = new Set(await cards.evaluateAll(els => els.map(el => el.getAttribute('data-card'))));
@@ -210,6 +213,10 @@ async function exercise(mobile: boolean) {
   await button('Follow connections').click();
   await el('.map-print.subject').waitFor();
   assert.equal(await topic.inputValue(), 'all', 'Following a thread should show both ends across topics');
+  const clueId = new URL(page.url()).searchParams.get('clue');
+  const expected = connections.find(l => l.from + '>' + l.to === clueId);
+  assert(expected);
+  await page.waitForFunction(text => document.querySelector('.thread-explanation')?.textContent === text, expected.note);
 
   // A card far beyond the visible columns must remain a reachable focus
   // target. Check the paint after a keyboard jump in each arrangement.

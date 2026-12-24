@@ -10,7 +10,10 @@ import type { RefObject } from 'react';
 const shellOf = (): number => {
   const header = document.querySelector<HTMLElement>('[data-chrome="header"]');
   const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-  return Math.max(300, Math.floor(vh - (header ? header.offsetHeight : 0)));
+  // The initial client render can replace the static page and measure before
+  // its new header has mounted. Use the same responsive CSS height in that gap.
+  const bar = header?.offsetHeight ?? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0);
+  return Math.max(300, Math.floor(vh - bar));
 };
 
 /** The shell's height, measured on the first render, not after it: the canvas is
@@ -39,7 +42,7 @@ export function useShellHeight(): number {
 /** The frame's box. `h` is the canvas's inner height, which the lanes are
  *  solved for; `frameH` the frame's, which the rail stands in. */
 export function useFrameBox(frameRef: RefObject<HTMLDivElement | null>, scroller: RefObject<HTMLDivElement | null>): { w: number; h: number; frameH: number } {
-  const [box, setBox] = useState({ w: 1280, h: 560, frameH: 560 });
+  const [box, setBox] = useState({ w: 0, h: 0, frameH: 0 });
   // The frame measures itself, so anything else in the column simply takes room
   // from the lanes instead of overflowing. The width is the frame's — the
   // rail is laid out against it. The height is the canvas's own inner height,
@@ -49,15 +52,21 @@ export function useFrameBox(frameRef: RefObject<HTMLDivElement | null>, scroller
   // paint, so the lanes are drawn once, where they stay.
   useLayoutEffect(() => {
     const el = frameRef.current;
-    if (!el || !window.ResizeObserver) return;
+    if (!el) return;
     const read = () => {
       const canvas = scroller.current;
+      const w = el.clientWidth || window.innerWidth;
       const frameH = el.clientHeight || 560;
-      setBox({ w: el.clientWidth || 1280, h: (canvas ? canvas.clientHeight : el.clientHeight) || 560, frameH });
+      const h = canvas?.clientHeight || frameH;
+      setBox(prev => prev.w === w && prev.h === h && prev.frameH === frameH ? prev : { w, h, frameH });
     };
+    read();
+    if (!window.ResizeObserver) {
+      window.addEventListener('resize', read);
+      return () => window.removeEventListener('resize', read);
+    }
     const ro = new ResizeObserver(read);
     ro.observe(el);
-    read();
     return () => ro.disconnect();
   }, []);
   return box;

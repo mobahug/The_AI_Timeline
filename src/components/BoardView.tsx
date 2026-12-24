@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent, TransitionEvent as ReactTransitionEvent } from 'react';
 import { THREADS, TICKS, FIRST, NOW, CATEGORIES, accent, buildChain, catHue, yearAtFraction } from '../lib/data';
 import { PAD, metrics, layout, stringPath, inTime, seek, firstInView } from '../lib/layout';
@@ -17,7 +17,7 @@ import type { Claim } from '../lib/motion';
 import type { Event, Graph, Node, Route, Step } from '../lib/types';
 import type { Navigate } from '../lib/url';
 import CluePanel from './CluePanel';
-import CardView from './CardView';
+import { CHUNKS } from './viewChunks';
 import { Card, isCard } from './board/BoardCard';
 import { StringPath } from './board/StringPath';
 import { keyOf, patchOf, saidOf } from './board/walk';
@@ -26,6 +26,7 @@ import { useFrameBox, useShellHeight } from './board/frame';
 import type { SheetDrag, Stop } from './board/sheet';
 
 const BLOCK_WIDTH = 320;
+const EmbeddedFile = CHUNKS.card.Lazy;
 
 /** The keys that walk the wall, and where each one goes (layout.ts). */
 const MOVES: Partial<Record<string, Move>> = {
@@ -104,18 +105,25 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   // of the frame from the board; on a narrow one it is a sheet and takes none.
   const railMode = box.w >= 900;
   const RAIL_W = railMode ? (fileOpen ? Math.min(760, Math.round(box.w * 0.58)) : Math.min(440, Math.round(box.w * 0.36))) : 0;
-  const board3 = useMemo(() => grouped ? layout(visible, m) : columns(visible, m, rows), [visible, m, rows, grouped]);
+  // Wait for the synchronous frame measurement before placing any prints.
+  // This avoids drawing a desktop-sized wall and removing it on a phone.
+  const board3 = useMemo(() => {
+    const cards = box.w ? visible : [];
+    return grouped ? layout(cards, m) : columns(cards, m, rows);
+  }, [box.w, visible, m, rows, grouped]);
+  const positions = useMemo(() => Object.fromEntries(board3.nodes.map((n) => [n.event.id, n])), [board3]);
   // The graph and keyboard order always cover the entire record. Expensive
   // prints, date labels and SVG curves only need to cover the viewport plus
   // a margin for fast pans. Advance by a block, never by individual pixels.
-  const [block, setBlock] = useState(0);
+  const [scrollBlock, setBlock] = useState<number | null>(null);
+  const initialX = positions[route.id || route.clue?.to || '']?.x || 0;
+  const block = scrollBlock ?? Math.floor(Math.max(0, initialX - box.w / 2) / BLOCK_WIDTH);
   const drawLeft = (block - 2) * BLOCK_WIDTH;
   const drawRight = (block + 3) * BLOCK_WIDTH + box.w;
   const drawAt = (x: number) => x >= drawLeft && x <= drawRight;
   const dates = useMemo(() => grouped ? [] : columnDates(board3.nodes, rows), [grouped, board3, rows]);
   const bands = useMemo(() => grouped ? THREADS : Array.from({ length: rows }, (_, i) =>
     ({ id: String(i), label: 'Row ' + (i + 1) })), [grouped, rows]);
-  const positions = useMemo(() => Object.fromEntries(board3.nodes.map((n) => [n.event.id, n])), [board3]);
   // The wall in order of time, for the keyboard; and lane by lane, for the
   // groups a screen reader names.
   const order = useMemo(() => inTime(board3.nodes), [board3.nodes]);
@@ -472,7 +480,8 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   // second. The placement is therefore repeated whenever the geometry changes —
   // until the reader pans by hand, after which the view is theirs.
   const placedAt = useRef<string>('');
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!box.w) return;
     const key = route.lead ? 'lead:' + route.lead + ':' + (route.rung || 1) : route.clue ? route.clue.from + '>' + route.clue.to : route.id || '';
     // Filters and browser history can change the address without going
     // through the panel's own Close button.
@@ -528,7 +537,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
       setPinned(route.id);
       placeCard(route.id);
     }
-  }, [route.id, route.clue, route.lead, route.rung, route.category, route.query, graph, positions, board3.nodes.length, geometry, showChain, placeCard, navigate, current, pinned, chain, clearSelection, centre]);
+  }, [box.w, route.id, route.clue, route.lead, route.rung, route.category, route.query, graph, positions, board3.nodes.length, geometry, showChain, placeCard, navigate, current, pinned, chain, clearSelection, centre]);
 
   // Brief and full lay the axis out differently — a hundred cards more or fewer
   // warp it by thousands of pixels — so a switch puts back what the reader was
@@ -698,7 +707,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     trimRoom();
   }, [board3.width, board3.nodes, m.cardW, onYear, order, trimRoom]);
 
-  useEffect(() => { onScroll(); }, [onScroll]);
+  useEffect(() => { if (box.w) onScroll(); }, [onScroll, box.w]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -813,7 +822,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
       : graph.edges.length + ' connections · select a card to follow its threads';
 
 
-  const panelOpen = !!(current || openId);
+  const panelOpen = !!box.w && !!(current || openId);
   // The room past the wall's end is kept while anything is open, and given
   // back once nothing is.
   endHeld.current = panelOpen;
@@ -825,7 +834,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
     const el = panelRef.current;
     if (!el) return;
     el.scrollTop = 0;
-    const h = el.querySelector<HTMLElement>('h1, h2, h3');
+    const h = el.querySelector<HTMLElement>('h1, h2, h3') || el.querySelector<HTMLElement>('[data-file-title]');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }, []);
   // Whenever what the panel holds is replaced — a card pinned, a walk begun from
@@ -836,8 +845,8 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   // what is in hand. Escape still hands focus back to the card. A step along a
   // chain replaces none of these, and a hover preview is never given focus.
   useEffect(() => {
-    if (chain || pinned) toHeading();
-  }, [chain, pinned, fileOpen, toHeading]);
+    if (panelOpen) toHeading();
+  }, [panelOpen, chain, pinned, fileOpen, toHeading]);
   // After a step (noted by jump, above) the reader hears one thing, never two.
   // A step that took away the control which held focus starts the panel at its
   // heading, and a screen reader reads the heading, as when a walk begins; the
@@ -1401,7 +1410,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
                     one tap away. */}
                 <div ref={fileBar} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderBottom: '1px solid rgba(243,240,234,0.12)', position: 'sticky', top: railMode ? 0 : PEEK_H, background: 'rgba(10,10,11,0.985)', zIndex: 2 }}>
                   <span style={{ ...micro(3), color: RED_LIT }}>The file</span>
-                  <span style={{ ...micro(5), minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{graph.index[pinned].year} · {graph.index[pinned].title}</span>
+                  <span data-file-title="" style={{ ...micro(5), minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{graph.index[pinned].year} · {graph.index[pinned].title}</span>
                   <span style={{ flex: 1 }} />
                   <Btn size="sm" onClick={() => setFileOpen(false)}>Back to the card</Btn>
                   <Btn size="sm" tone="dim" onClick={leave}>Close</Btn>
@@ -1416,7 +1425,9 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
                   if (patch.view === 'board' && patch.id) { focusCard(patch.id); return; }
                   navigate(patch, replace);
                 } }}>
-                  <CardView graph={graph} route={{ view: 'card', id: pinned }} media={media} embedded />
+                  <Suspense fallback={<p role="status" style={{ padding: 14 }}>Loading event file…</p>}>
+                    <EmbeddedFile graph={graph} route={{ view: 'card', id: pinned }} media={media} embedded />
+                  </Suspense>
                 </RouteProvider>
               </div>
             ) : (

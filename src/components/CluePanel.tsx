@@ -6,12 +6,18 @@ import type { CSSProperties } from 'react';
 import type { Adjacent, Event, Graph, Media, Step } from '../lib/types';
 import { catLabel, stringsOf, whenOf } from '../lib/data';
 import { leadById, leadsOf } from '../lib/leads';
-import { noteOf } from '../lib/bodies/links';
 import { entitiesOf } from '../lib/files';
 import { paperOf, usePapers } from '../lib/papers';
 import { INK, MONO, RED, RED_LIT, SANS, SERIF, FADE, PHOTO_FILTER, frame, ink, micro, sourceLink } from '../lib/styles';
 import { Btn, CardTriple, Chips, Claim, CopyLink, Eyebrow, Figures, Link, Reading } from './kit';
 import EvidenceStrip from './EvidenceStrip';
+
+// Keep the full set of explanations off the map until a thread is opened.
+const Explanation = React.lazy(async () => {
+  const { noteOf } = await import('../lib/bodies/links');
+  return { default: ({ from, to }: { from: Event; to: Event }) =>
+    noteOf(from.id, to.id) || from.summary + ' ' + to.summary };
+});
 
 /* These rows carry the actual argument, so they wrap. They used to be nowrap with
    an ellipsis, which cut every claim off mid-sentence. */
@@ -146,9 +152,6 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
   if (current) {
     const from = graph.index[current.from];
     const to = graph.index[current.to];
-    // A string without a case note is argued by its two cards' summaries, read
-    // in order — a substitution, not a note; the panel does not say which it is.
-    const note = noteOf(current.from, current.to) || [from.summary, to.summary].filter(Boolean).join(' ');
     const first = step === 0;
     const last = step === chain.length - 1;
     return (
@@ -179,7 +182,9 @@ export default function CluePanel({ graph, chain: walked, step, current, focus, 
           </div>
 
           <div style={{ display: 'flex', gap: 22, flexWrap: 'wrap' }}>
-            <p style={{ margin: 0, flex: '1 1 300px', minWidth: 0, maxWidth: '78ch', font: '400 16px/1.62 ' + SANS, color: ink(3), textWrap: 'pretty' }}>{note}</p>
+            <p className="thread-explanation" style={{ margin: 0, flex: '1 1 300px', minWidth: 0, maxWidth: '78ch', font: '400 16px/1.62 ' + SANS, color: ink(3), textWrap: 'pretty' }}>
+              <React.Suspense fallback="Loading connection…"><Explanation from={from} to={to} /></React.Suspense>
+            </p>
             <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5, ...wells(190) }}>
               <Eyebrow tier="section">The whole chain</Eyebrow>
               {chain.map((s, i) => (
