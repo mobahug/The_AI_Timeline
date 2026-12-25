@@ -3,74 +3,118 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # UTC, away from the busiest part of the hour.
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       refresh_news:
-        description: Refresh the news desk from publisher feeds before publishing
+        description: Check publisher feeds and publish changes (uncheck to restore the committed edition)
         required: false
         type: boolean
         default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # A news check must never interrupt an in-flight site release.
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.news.outputs.publish }}
+      edition: ${{ steps.verify.outputs.edition }}
     steps:
       # The whole history: scripts/feed.ts dates the feed's entries from it,
       # and refuses a shallow clone.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
-      # A manual publication can refresh the separate list of headlines.
-      # Push builds reproduce the checked-in snapshot, with no external feeds.
-      - name: Refresh publisher headlines
-        if: github.event_name == 'workflow_dispatch' && inputs.refresh_news
-        run: npm run news:sync
-      - run: npm run build
-      - run: npm run verify:dist
+      - name: Prepare the news desk
+        id: news
+        env:
+          REFRESH_NEWS: ${{ github.event_name == 'schedule' || inputs.refresh_news }}
+        run: npm run news:pages
+      - name: Test, build and verify the site
+        id: verify
+        if: steps.news.outputs.publish == 'true'
+        run: |
+          npm test
+          npm run build
+          npm run verify:dist
+          npm run test:browser
+          echo "edition=$(sha256sum dist/latest/news.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v6
+        if: steps.news.outputs.publish == 'true'
       - uses: actions/upload-pages-artifact@v5
+        if: steps.news.outputs.publish == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Verify the published revision and news desk
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EDITION: ${{ needs.build.outputs.edition }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 "${PAGE_URL%/}/latest/news.json?run=$GITHUB_RUN_ID&try=$attempt" -o live.json &&
+              echo "$EDITION  live.json" | sha256sum --check --status &&
+              jq -e --arg sha "$GITHUB_SHA" '.revision == $sha and (.headlines | length > 0)' live.json >/dev/null; then
+              echo "GitHub Pages is serving $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Failed to verify the new Pages release"
+          exit 1
 
   # Tells the search engines that take IndexNow which addresses this push
   # changed, once the pages are live (scripts/indexnow.ts). A failure here is
   # reported and leaves the deploy standing.
   indexnow:
     needs: deploy
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx tsx scripts/indexnow.ts --since=${{ github.event.before }}
+      - run: npx tsx scripts/indexnow.ts --since="$BEFORE"
+        env:
+          BEFORE: ${{ github.event.before }}

@@ -1,6 +1,6 @@
 # The AI Timeline
 
-[Explore the board](https://mobahug.github.io/The_AI_Timeline/) · [Latest events](https://mobahug.github.io/The_AI_Timeline/latest/) · [Atom feed](https://mobahug.github.io/The_AI_Timeline/feed.xml)
+[Explore the board](https://mobahug.github.io/The_AI_Timeline/) · [Latest events](https://mobahug.github.io/The_AI_Timeline/latest/) · [Atom feed](https://mobahug.github.io/The_AI_Timeline/feed.xml) · [Deployment status](https://github.com/mobahug/The_AI_Timeline/actions/workflows/deploy.yml)
 
 Trace a question through the history of artificial intelligence. Open a pinned photo to read the event, select a red thread to see why two events belong together, then follow the sources to check the claim. Each of seven eras has its own wall. The opening era, 1943–1973, follows the people and machines that gave AI its name.
 
@@ -48,7 +48,7 @@ npm run preview
 - `npm run test:browser` starts a temporary local server. It exercises desktop and touch controls in Chromium and checks all seven eras with JavaScript disabled. Use `CHROME_PATH` to point to a local Chrome or Chromium executable if needed.
 - `npm run test:routes` loads every sitemap URL in Chromium at 320 pixels with full detail and at 1366 pixels in brief mode. It catches layout overflow, missing images, unexpected requests and errors during hydration.
 
-[GitHub Pages](.github/workflows/deploy.yml) runs the tests, build and static audit on pushes to `main`. It publishes `dist/` and then submits changed URLs to IndexNow. See [search engines](docs/search-engines.md) for indexing details.
+[GitHub Actions](.github/workflows/deploy.yml) tests the site, builds it, checks the static output and exercises it in Chrome before publishing `dist/` to GitHub Pages. Each deployment checks that Pages serves the expected commit and exact headline edition. Pushes to `main` also submit changed URLs to IndexNow. See [search engines](docs/search-engines.md) for indexing details.
 
 ## Update the record
 
@@ -59,7 +59,9 @@ npm run preview
 
 ### News desk
 
-`npm run news:check` previews recent stories from eight RSS feeds. `npm run news:sync` updates only `data/news.json`. Neither command requires an API key. The manual Pages workflow can refresh headlines for a single deployment. Editorial review keeps quotations, event dates and the reasons for each connection accurate. See [the news guide](docs/news.md) for selection rules, failure handling and the options for daily refreshes.
+GitHub Actions checks eight RSS feeds daily at **06:17 UTC** and publishes changes to the [news desk](https://mobahug.github.io/The_AI_Timeline/latest/#news). The workflow has read-only access to the code. Historical events, quotations and connections stay under editorial review.
+
+`npm run news:check` previews stories locally. `npm run news:sync` updates the local copy in `data/news.json`. Neither requires an API key. See [the news guide](docs/news.md) for selection rules, manual runs and recovery.
 
 ## Code map
 

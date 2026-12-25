@@ -8,6 +8,7 @@
 // sitemap lists is a real document. dist/404.html is the bare shell: an address
 // nothing was written for still boots the app, which lands on the front page.
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chapterOf, eraPath, firstCase } from '../src/lib/chapters';
@@ -281,6 +282,12 @@ for (const path of routes) {
   await writeFile(join(dir, 'index.html'), out);
   n++;
 }
+
+// The next Pages run can compare against the headlines readers actually saw.
+// The commit identifies code updates even when the headlines have not changed.
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const headlines = JSON.parse(await readFile(join(root, 'data/news.json'), 'utf8'));
+await writeFile(join(dist, 'latest/news.json'), JSON.stringify({ revision, headlines }) + '\n');
 
 // The shell for addresses nothing was written for: the app boots and lands on
 // the front page. GitHub Pages serves this file, with a 404 status, for them.

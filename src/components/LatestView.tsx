@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Rss } from 'lucide-react';
 import { AS_OF, HORIZONS, dayText } from '../lib/data';
 import { dateOf, lately, watchList } from '../lib/latest';
-import news from '../../data/news.json';
+import { NewsDesk } from './NewsDesk';
 import { changes } from '../lib/changes';
 import { BASE } from '../lib/url';
 import { absolute } from '../lib/dom';
@@ -12,7 +12,7 @@ import type { Graph, Watch } from '../lib/types';
 import '../styles/reading.css';
 
 const sections = [
-  ['record', 'Events'], ['news', 'News desk'], ['watch', 'Watch list'], ['next', 'Scenarios'],
+  ['news', 'News desk'], ['record', 'Events'], ['watch', 'Watch list'], ['next', 'Scenarios'],
   ['changes', 'Change log'], ['follow', 'Follow updates']
 ];
 
@@ -64,11 +64,12 @@ function LatestView({ graph }: LatestViewProps) {
     <div className="reading-page latest">
       <div className="section-lead">
         <h1>Latest events</h1>
-        <span className="overline">Updated {dayText(AS_OF)}</span>
+        <span className="overline">Record reviewed {dayText(AS_OF)}</span>
       </div>
       <nav className="latest-sections" aria-label="Latest sections">
         {sections.map(([key, title]) => <Link key={key} to={{ hash: key }}>{title}</Link>)}
       </nav>
+      <NewsDesk />
       <section id="record">
         {stretches.map((s, i) => {
           const label = <><span>{s.label}</span><small>{s.items.length} {s.items.length === 1 ? 'event' : 'events'}</small></>;
@@ -83,22 +84,6 @@ function LatestView({ graph }: LatestViewProps) {
             </details>;
         })}
         <Link className="ctl more-link" to={{ view: 'archive', newest: true }}>Full timeline <ArrowRight size={16} /></Link>
-      </section>
-
-      <section id="news" className="latest-section">
-        <h2>News desk</h2>
-        <p className="section-note">Headlines from publisher feeds. These leads still need review before they enter the timeline.</p>
-        <ol className="news-desk">
-          {news.map(article => (
-            <li key={article.url}>
-              <a href={article.url} target="_blank" rel="noopener noreferrer">
-                <time dateTime={article.published}>{dayText(article.published.slice(0, 10))}</time>
-                <span className="news-title">{article.title}</span>
-                <span className="news-source">{article.publisher}<ArrowUpRight size={16} aria-hidden /></span>
-              </a>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section id="watch" className="latest-section">

@@ -19,6 +19,7 @@
     "gen:feed": "tsx scripts/gen-feed.ts",
     "news:check": "tsx scripts/sync-news.ts --dry-run",
     "news:sync": "tsx scripts/sync-news.ts",
+    "news:pages": "tsx scripts/sync-news.ts --pages",
     "verify:dist": "tsx scripts/verify-dist.ts",
     "test:browser": "tsx scripts/test-browser.ts",
     "test:routes": "tsx scripts/test-browser.ts --all-pages"

@@ -1,19 +1,41 @@
 # Updating the news desk
 
-The [news desk](https://mobahug.github.io/The_AI_Timeline/latest/#news) lists ten recent headlines with direct publisher links. Readers make no requests to publishers until they follow a link. The collector runs on Node 24, needs no keys, and uses no paid services or database.
+The [news desk](https://mobahug.github.io/The_AI_Timeline/latest/#news) and [newest-first timeline](https://mobahug.github.io/The_AI_Timeline/archive/?order=newest) show up to ten dated publisher headlines. Opening an article is the only time a reader contacts its publisher. The public repository uses standard GitHub-hosted Linux runners and GitHub Pages. No AI service, database, personal token or paid API is needed.
 
-## Refreshing the list
+## Publishing on GitHub Pages
+
+[Deploy to GitHub Pages](https://github.com/mobahug/The_AI_Timeline/actions/workflows/deploy.yml) runs on the default branch. The build job has read-only repository access. Only the deployment job has permission to publish to Pages.
+
+| Trigger | What happens |
+| --- | --- |
+| Daily at **06:17 UTC** | Read the eight RSS feeds. Skip the build and deployment if the edition and source commit are already live. |
+| Push to `main` | Always build the new code. Carry recent headlines forward from the last published edition and the checked-in copy. This path makes no requests to publishers. |
+| **Run workflow** with the checkbox selected | Perform the same check as the daily run. |
+| **Run workflow** with the checkbox cleared | Republish the checked-in edition without reading publishers or the previous site. |
+
+Each publication runs tests, validates the built pages and exercises the interface in Chrome. The [published edition](https://mobahug.github.io/The_AI_Timeline/latest/news.json) records the source commit and headlines. The workflow compares its exact contents with the deployed file. This lets the next run carry headlines forward without writing daily commits to `main`. The repository copy remains a fallback and supports offline builds.
+
+## Inspecting a run
+
+1. Open the [workflow history](https://github.com/mobahug/The_AI_Timeline/actions/workflows/deploy.yml). The run summary reports the selected headline count and whether publication was needed. Look in **Prepare the news desk** for publisher warnings.
+2. A complete feed outage or empty selection stops the refresh. Readers keep the last successful deployment. Retry with **Run workflow** on `main` after the problem clears.
+3. For an incorrect headline, check the publisher and update the selection rules if needed. The unchecked manual option restores the committed copy immediately. The next daily check will apply the current selection rules.
+
+GitHub can delay [scheduled workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) and can disable them after 60 days without repository activity in public repositories. Re-enable the workflow in Actions if necessary. Check [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) if the repository becomes private or uses larger runners.
+
+## Local review
 
 Run these commands from a full clone after `npm ci`.
 
 ```sh
-npm run news:check   # print a live preview and leave the working tree unchanged
+npm run news:check   # preview candidates without writing files
 npm run news:sync    # update only data/news.json
 npm test
 npm run build
+npm run verify:dist
 ```
 
-Check the changes in `git diff -- data/news.json`. Commit the snapshot to keep it across deployments. A push to main publishes the checked-in snapshot. For a one-off live refresh, use **Actions → Deploy to GitHub Pages → Run workflow** on main with **Refresh the news desk** enabled. This refreshes the build artifact only. A later push will use the latest committed snapshot.
+Review `git diff -- data/news.json public/sitemap.xml` before committing a new fallback edition. The `news:pages` command is reserved for the workflow runner.
 
 ## How candidates are selected
 
@@ -27,9 +49,3 @@ Check the changes in `git diff -- data/news.json`. Commit the snapshot to keep i
 1. Open the source and find the underlying paper, filing, public record or announcement. Separate what the author claims from what the evidence demonstrates.
 2. Check for an existing event. Revise it if this is a correction. For a new event, follow the schema in [the project guide](../README.md), quote a short supporting passage, and connect the event to related records with the reason for each link.
 3. Refresh the news snapshot. The new citation removes the matching headline. Update outstanding items in `data/watch.json`, record the review date in `data/threads.json`, and run the checks above.
-
-## Daily operation later
-
-No timer is enabled. A future daily job could use GitHub’s standard Linux runner for this public repository, run the sync, test the result and publish only when the file changes. Keep repository write access limited to storing the snapshot if that is needed. A push made with a workflow’s built-in token usually does not trigger a second workflow, so use the same Pages build for the refresh or call a reusable build. Keep the existing deployment concurrency group. Verify [GitHub’s Actions billing rules](https://docs.github.com/en/billing/concepts/product-billing/github-actions) if the repository becomes private or uses larger runners.
-
-The historical record, editorial links, quotations, review dates and Atom feed stay under human review. A new headline alone establishes none of them.

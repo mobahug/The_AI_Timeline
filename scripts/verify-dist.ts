@@ -1,6 +1,9 @@
 /** Check what a crawler or a reader with scripting disabled actually receives.
  * Run after the production build. No development server or network required. */
 import { readdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { deepStrictEqual } from 'node:assert/strict';
+import headlines from '../data/news.json' with { type: 'json' };
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
@@ -9,6 +12,9 @@ import { HOST, ORIGIN } from './site';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file: string) => readFileSync(join(dist, file), 'utf8');
+const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+deepStrictEqual(JSON.parse(read('latest/news.json')), { revision, headlines }, 'News edition differs from the release');
+const publishedLinks: string[] = [];
 const files = new Set(readdirSync(dist, { recursive: true, encoding: 'utf8', withFileTypes: true })
   .filter(e => e.isFile()).map(e => join(e.parentPath, e.name).slice(dist.length).replaceAll('\\', '/')));
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replaceAll('&amp;', '&'));
@@ -56,6 +62,7 @@ for (const page of urls) {
         ids.add(a.id);
       }
       if (tag === 'a' || tag === 'link') {
+        if (tag === 'a' && local === 'latest/' && a['data-headline'] !== undefined) publishedLinks.push(a.href);
         if (a.href) checkLink(a.href);
         if (a.rel === 'canonical') {
           canonical++;
@@ -94,6 +101,7 @@ for (const page of urls) {
   if (!image?.startsWith(ORIGIN) || !meta.get('og:image:alt')) fail('Missing share image or description');
   if (image) checkLink(image);
 }
+deepStrictEqual(publishedLinks, headlines.map(h => h.url), 'The rendered news links must match the published edition');
 for (const [url, from] of anchors) {
   const [to, id] = url.split('#');
   if (!targets.get(to)?.has(decodeURIComponent(id))) problems.add(from + ' — Missing anchor ' + url);

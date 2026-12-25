@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowDownWideNarrow, ArrowUpWideNarrow, ChevronDown, Imag
 import { CATEGORIES, LAST, NOW } from '../lib/data';
 import { chapters } from '../lib/chapters';
 import { EventList } from './EventList';
+import { NewsDesk } from './NewsDesk';
 import { Link } from './kit';
 import type { Event, Route, ViewId } from '../lib/types';
 import type { Navigate } from '../lib/url';
@@ -79,6 +80,7 @@ function ArchiveView({ mode, items, route, navigate }: ArchiveViewProps) {
         <span role="status">{count}</span>
         {filtered && <button onClick={() => navigate(defaults)}><X size={14} />Clear filters</button>}
       </div>
+      {mode === 'archive' && route.newest && !filtered && <NewsDesk compact />}
       {groups.length === 0 && <div className="drawer-empty">
         <h2>No matching events</h2><p>Try a different search or clear the filters.</p>
         <button className="ctl" onClick={() => navigate(defaults)}>Show all events</button>

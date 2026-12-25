@@ -16,11 +16,11 @@ export const feeds = [
 ];
 export type Feed = typeof feeds[number];
 export interface Headline { publisher: string; published: string; title: string; url: string }
-type Source = Pick<EventRaw, 'url' | 'sources' | 'title'>;
+export type Source = Pick<EventRaw, 'url' | 'sources' | 'title'>;
 const MAX_BYTES = 3_000_000;
 const TWO_WEEKS = 14 * 86400_000;
 const PER_PUBLISHER = 2;
-const LIMIT = 10;
+export const MAX_HEADLINES = 10;
 
 export function articleUrl(raw: string, feed?: Feed): string | null {
   if (!raw || raw.length > 1500 || /[\u0000-\u0020\\]/.test(raw)) return null;
@@ -89,13 +89,14 @@ export function parseFeed(feed: Feed, xml: string): Headline[] {
   return items;
 }
 
-/** One bounded request per configured publisher. Never follow URLs in the XML. */
-export async function fetchFeed(feed: Feed, request: typeof fetch = fetch): Promise<Headline[]> {
-  const result = await request(feed.url, {
+/** Both the feeds and the previous Pages edition come from fixed origins.
+ * Cap the decoded response, including responses without Content-Length. */
+export async function readText(url: string, accept: string, maxBytes: number, request: typeof fetch) {
+  const result = await request(url, {
     redirect: 'error', signal: AbortSignal.timeout(15_000),
     headers: {
       'User-Agent': 'The-AI-Timeline/1.0 (+https://github.com/mobahug/The_AI_Timeline)',
-      Accept: 'application/rss+xml, application/xml, text/xml;q=0.9'
+      Accept: accept
     }
   });
   if (!result.ok || !result.body) throw new Error('HTTP ' + result.status);
@@ -103,10 +104,16 @@ export async function fetchFeed(feed: Feed, request: typeof fetch = fetch): Prom
   let length = 0;
   for await (const chunk of result.body) {
     length += chunk.byteLength;
-    if (length > MAX_BYTES) throw new Error('Feed is too large');
+    if (length > maxBytes) throw new Error('Response is too large');
     bytes.push(chunk);
   }
-  const parsed = parseFeed(feed, new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(bytes)));
+  return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(bytes));
+}
+
+/** Never follow URLs in the XML. */
+export async function fetchFeed(feed: Feed, request: typeof fetch = fetch): Promise<Headline[]> {
+  const xml = await readText(feed.url, 'application/rss+xml, application/xml, text/xml;q=0.9', MAX_BYTES, request);
+  const parsed = parseFeed(feed, xml);
   if (!parsed.length) throw new Error('No readable items');
   return parsed;
 }
@@ -148,7 +155,7 @@ export function selectNews(items: Headline[], events: Source[], now: number): He
     urls.add(key);
     titles.add(name);
     picks.push({ publisher: item.publisher, published: new Date(time).toISOString(), title, url });
-    if (picks.length >= LIMIT) break;
+    if (picks.length >= MAX_HEADLINES) break;
   }
   return picks;
 }

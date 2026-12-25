@@ -7,6 +7,7 @@ import type { Page } from 'playwright-core';
 import { preview } from 'vite';
 import { chapters, eraPath } from '../src/lib/chapters';
 import connections from '../data/links.json' with { type: 'json' };
+import headlines from '../data/news.json' with { type: 'json' };
 import { BASE } from './site';
 
 const executablePath = [process.env.CHROME_PATH, '/usr/bin/chromium', '/usr/bin/google-chrome', chromium.executablePath()]
@@ -294,7 +295,20 @@ async function exercise(mobile: boolean) {
   await button('Next rung →').click();
   await page.waitForURL('**/*rung=2');
   await open('latest/#news');
-  assert((await el('#news time').count()) > 0);
+  const expectedUrls = headlines.map(h => h.url);
+  const publishedUrls = () => el('a[data-headline]').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
+  assert.deepEqual(await publishedUrls(), expectedUrls);
+  if (headlines.length > 3) {
+    await el('#news summary').click();
+    assert(await el('#news time').last().isVisible());
+    await checkPage(page);
+  }
+  await open('archive/?order=newest');
+  await el('.news-panel summary').click();
+  assert.deepEqual(await publishedUrls(), expectedUrls);
+  await checkPage(page);
+  await page.getByLabel('Era', { exact: true }).selectOption('1943');
+  await el('.news-panel').waitFor({ state: 'detached' });
   await open('horizon/');
   const scenario = el('.scenario').first();
   const date = scenario.locator('time');

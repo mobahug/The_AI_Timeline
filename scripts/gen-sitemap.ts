@@ -4,9 +4,8 @@
 //
 // A card, a lead, a plain question or a headline check carries the day its
 // record last changed, from the same history the feed and the dossiers are
-// dated by (scripts/feed.ts), so a crawler can tell what moved. The front page
-// and the latest page carry the newest of those days. Pages the history does
-// not date carry none rather than a guess.
+// dated by (scripts/feed.ts), so a crawler can tell what moved. The latest
+// page also reflects the dates of its independently updated headlines.
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { pages } from '../src/lib/pages';
@@ -37,6 +36,8 @@ try { dated = datedHistory(fileURLToPath(new URL('..', import.meta.url))); } cat
 }
 const day = (key: string): string | undefined => { const d = dated.get(key); return d ? d.changed.date.slice(0, 10) : undefined; };
 const newest = [...dated.values()].map((d) => d.changed.date.slice(0, 10)).sort().pop();
+const news = await read('news.json') as { published: string }[];
+const latest = [newest, ...news.map(n => n.published.slice(0, 10))].filter(Boolean).sort().pop();
 
 const PRIORITY: Record<PageKind, string> = {
   era: '0.8', view: '0.8', lead: '0.8', question: '0.8', check: '0.8', prediction: '0.8', promise: '0.8', finding: '0.7', card: '0.5', person: '0.4', org: '0.4', term: '0.3', register: '0.3'
@@ -48,7 +49,8 @@ const urls: { loc: string; priority: string; lastmod?: string }[] =
   pages({ findings: spine.findings, events, leads, questions, checks, predictions, promises, people, orgs, terms, corrections }).map((p) => ({
     loc: ORIGIN + p.path,
     priority: p.path === '' ? '1.0' : p.kind === 'card' && featured.has(p.id) ? '0.6' : PRIORITY[p.kind],
-    lastmod: p.path === '' || (p.kind === 'view' && p.id === 'latest') ? newest : DATED_KINDS.has(p.kind) ? day(p.kind + '/' + p.id) : undefined
+    lastmod: p.path === '' ? newest : p.kind === 'view' && p.id === 'latest' ? latest :
+      DATED_KINDS.has(p.kind) ? day(p.kind + '/' + p.id) : undefined
   }));
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;');
