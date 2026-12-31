@@ -59,7 +59,7 @@ npm run preview
 
 ### News desk
 
-GitHub Actions checks eight RSS feeds daily at **06:17 UTC** and publishes changes to the [news desk](https://mobahug.github.io/The_AI_Timeline/latest/#news). The workflow has read-only access to the code. Historical events, quotations and connections stay under editorial review.
+GitHub Actions checks eleven RSS feeds every four hours and publishes changes to the [news desk](https://mobahug.github.io/The_AI_Timeline/latest/#news). A second daily job keeps [one issue](https://github.com/mobahug/The_AI_Timeline/issues) listing what needs an editor. The workflow has read-only access to the code. Historical events, quotations and connections stay under editorial review.
 
 `npm run news:check` previews stories locally. `npm run news:sync` updates the local copy in `data/news.json`. Neither requires an API key. See [the news guide](docs/news.md) for selection rules, manual runs and recovery.
 

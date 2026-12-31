@@ -38,5 +38,8 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   // Vitest 2 typed this block as a side effect of the tests importing it;
   // Vitest 5 types it only through the reference at the top of this file.
-  test: { environment: 'node', include: ['tests/**/*.test.ts'], setupFiles: ['tests/setup.ts'] }
+  test: { environment: 'node', include: ['tests/**/*.test.ts'], setupFiles: ['tests/setup.ts'],
+    // The plugins above read other files and the git history, which Vitest's
+    // cache on disk does not watch: after a commit it served the old answer.
+    fsModuleCache: false }
 }));

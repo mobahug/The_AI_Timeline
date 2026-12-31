@@ -50,13 +50,19 @@ export function lately(graph: Graph, asOf: string = AS_OF): Stretch[] {
 
 export const WATCH: Watch[] = raw.watch as Watch[];
 
-/** The dates still ahead of the record, soonest first; the dates it has passed;
- *  and the questions it is waiting on with no date set. */
-export function watchList(asOf: string = AS_OF): { ahead: Watch[]; passed: Watch[]; open: Watch[] } {
+/** Whether a watched date is over: the day after it, or for a month named
+ *  without a day, the month after. */
+export const isPast = (w: Watch, day: string): boolean => !!w.date && w.date < day.slice(0, w.date.length);
+
+/** The dates still ahead of a day, soonest first; the dates that are over, the
+ *  latest first; and the questions the record is waiting on with no date set.
+ *  The page is printed for the day of the last review and sorted again for the
+ *  reader's own, so a date moves by itself when its day is done. */
+export function watchList(day: string = AS_OF): { ahead: Watch[]; passed: Watch[]; open: Watch[] } {
   const dated = WATCH.filter((w) => w.date).sort((a, b) => (a.date as string).localeCompare(b.date as string));
   return {
-    ahead: dated.filter((w) => (w.date as string) > asOf),
-    passed: dated.filter((w) => (w.date as string) <= asOf),
+    ahead: dated.filter((w) => !isPast(w, day)),
+    passed: dated.filter((w) => isPast(w, day)).reverse(),
     open: WATCH.filter((w) => !w.date)
   };
 }

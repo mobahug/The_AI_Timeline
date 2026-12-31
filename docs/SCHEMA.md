@@ -312,7 +312,7 @@ names; one without is a question the record is waiting on.
 | `event` | string | yes | the card on the record that sources it |
 | `evidence` | string | yes | the card's own words, verbatim (summary, reading, file or figures) |
 
-A date is sorted against `span.asOf`: after it, the item is ahead; on or before, it has passed.
-The page says in the browser, once it is live, when a date ahead of the record has passed in
-the reader's own calendar — the server cannot know the day a page is read. When an item is
+A date is ahead until its day is over, or its month if it names no day. The page is printed for
+`span.asOf` and sorted again in the browser for the reader's own day, since the server cannot know
+the day a page is read; dates that have passed move to a list of their own. When an item is
 settled, the board adds a card and the item goes.

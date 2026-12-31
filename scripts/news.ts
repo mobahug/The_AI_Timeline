@@ -2,35 +2,43 @@
 // the publisher name from this table and a UTC timestamp reach the website.
 import { SaxesParser } from 'saxes';
 import { decodeHTML } from 'entities';
+import { storiesOf } from '../src/lib/news';
+import type { Headline } from '../src/lib/news';
 import type { EventRaw } from '../src/lib/types';
 
-export const feeds = [
+/** `articles` is where a publisher's stories live, if not beside its feed;
+ *  `leaveOut` the sections that are opinion or culture and not news. */
+export interface Feed { publisher: string; url: string; articles?: string; leaveOut?: RegExp }
+export const feeds: Feed[] = [
   { publisher: 'MIT Technology Review', url: 'https://www.technologyreview.com/topic/artificial-intelligence/feed' },
   { publisher: 'MIT News', url: 'https://news.mit.edu/rss/topic/artificial-intelligence2' },
   { publisher: 'Ars Technica', url: 'https://arstechnica.com/ai/feed/' },
   { publisher: 'TechCrunch', url: 'https://techcrunch.com/category/artificial-intelligence/feed/' },
+  { publisher: 'WIRED', url: 'https://www.wired.com/feed/tag/ai/latest/rss' },
+  { publisher: 'BBC', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', articles: 'https://www.bbc.co.uk' },
+  { publisher: 'The Guardian', url: 'https://www.theguardian.com/technology/artificialintelligenceai/rss', leaveOut: /^\/(commentisfree|culture|books|film|music|stage|tv-and-radio|games|lifeandstyle|fashion|food|travel|artanddesign|news\/audio|technology\/audio|[a-z-]+\/(ng-interactive|audio|gallery))\// },
   { publisher: 'OpenAI', url: 'https://openai.com/news/rss.xml' },
   { publisher: 'Google DeepMind', url: 'https://deepmind.google/blog/rss.xml' },
   { publisher: 'Google', url: 'https://blog.google/innovation-and-ai/technology/ai/rss/' },
   { publisher: 'Hugging Face', url: 'https://huggingface.co/blog/feed.xml' }
 ];
-export type Feed = typeof feeds[number];
-export interface Headline { publisher: string; published: string; title: string; url: string }
+export type { Headline };
 export type Source = Pick<EventRaw, 'url' | 'sources' | 'title'>;
 const MAX_BYTES = 3_000_000;
 const TWO_WEEKS = 14 * 86400_000;
-const PER_PUBLISHER = 2;
-export const MAX_HEADLINES = 10;
+/** Stories only one publisher carries; a story others confirm is not counted. */
+const PER_PUBLISHER = 3;
+export const MAX_HEADLINES = 24;
 
 export function articleUrl(raw: string, feed?: Feed): string | null {
   if (!raw || raw.length > 1500 || /[\u0000-\u0020\\]/.test(raw)) return null;
   try {
     const url = new URL(raw);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
-    if (feed && (url.origin !== new URL(feed.url).origin || url.pathname === '/')) return null;
+    if (feed && (url.origin !== new URL(feed.articles || feed.url).origin || url.pathname === '/' || feed.leaveOut?.test(url.pathname))) return null;
     url.hash = '';
     for (const key of [...url.searchParams.keys()]) {
-      if (/^(utm_.+|fbclid|gclid|mc_cid|mc_eid|ref_src)$/i.test(key)) url.searchParams.delete(key);
+      if (/^(utm_.+|fbclid|gclid|mc_cid|mc_eid|ref_src|at_medium|at_campaign)$/i.test(key)) url.searchParams.delete(key);
     }
     url.searchParams.sort();
     return url.href;
@@ -124,12 +132,13 @@ const urlKey = (url: string) => articleUrl(url)?.replace(/\/$/, '');
 // Feeds include product tips, retrospectives and unrelated articles. Keep a
 // short list of likely leads. A match never implies an editorial endorsement.
 const topical = /\b(ai|artificial intelligence|machine learning|deep learning|neural|llms?|language models?|large models?|robot(?:ic)?s?|generative|chatbots?|agents?|chatgpt|openai|deepmind|nvidia|deepseek|anthropic|claude|gemini|gpt|transformers?|data cent(?:er|re)s?|inference|reasoning models?|machine vision|training data|humanoids?|embeddings?|synthetic media|deepfakes?)\b/i;
-const skip = /\b(podcast|webinar|gift guide|newsletter|year in review|annual recap|roundup|round-up|tips|how to use|promo code|sponsored|black friday)\b/i;
+const skip = /\b(podcast|webinar|quiz|episode|ep \d+|gift guide|newsletter|year in review|annual recap|roundup|round-up|tips|how to use|promo code|sponsored|black friday|we announced|announcements)\b|^how to\b/i;
+
+const newestFirst = (a: Headline, b: Headline) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url, 'en');
 
 export function selectNews(items: Headline[], events: Source[], now: number): Headline[] {
   const urls = new Set<string>();
   const titles = new Set<string>();
-  const counts = new Map<string, number>();
   for (const event of events) {
     for (const s of [event, ...event.sources || []]) {
       const url = s.url && urlKey(s.url);
@@ -137,8 +146,8 @@ export function selectNews(items: Headline[], events: Source[], now: number): He
       if (s.title) titles.add(keyOf(s.title));
     }
   }
-  const picks: Headline[] = [];
-  const sorted = items.slice().sort((a, b) => b.published.localeCompare(a.published) || a.url.localeCompare(b.url, 'en'));
+  const leads: Headline[] = [];
+  const sorted = items.slice().sort(newestFirst);
   for (const item of sorted) {
     const time = Date.parse(item.published);
     if (!Number.isFinite(time) || time > now || now - time > TWO_WEEKS) continue;
@@ -149,15 +158,25 @@ export function selectNews(items: Headline[], events: Source[], now: number): He
     const key = urlKey(url)!;
     const name = keyOf(title);
     if (urls.has(key) || titles.has(name)) continue;
-    const count = counts.get(item.publisher) || 0;
-    if (count >= PER_PUBLISHER) continue;
-    counts.set(item.publisher, count + 1);
     urls.add(key);
     titles.add(name);
-    picks.push({ publisher: item.publisher, published: new Date(time).toISOString(), title, url });
-    if (picks.length >= MAX_HEADLINES) break;
+    leads.push({ publisher: item.publisher, published: new Date(time).toISOString(), title, url });
   }
-  return picks;
+  // Room goes first to what several publishers report, then to the newest of
+  // the rest, a few from each publisher so that none fills the list.
+  const stories = storiesOf(leads);
+  const counts = new Map<string, number>();
+  const picks: Headline[] = [];
+  for (const story of [...stories.filter(s => s.length > 1), ...stories.filter(s => s.length === 1)]) {
+    if (picks.length + story.length > MAX_HEADLINES) continue;
+    if (story.length === 1) {
+      const count = counts.get(story[0].publisher) || 0;
+      if (count >= PER_PUBLISHER) continue;
+      counts.set(story[0].publisher, count + 1);
+    }
+    picks.push(...story);
+  }
+  return picks.sort(newestFirst);
 }
 
 /** An unavailable publisher keeps its recent entries. Complete outages

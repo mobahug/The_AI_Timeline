@@ -1,0 +1,56 @@
+name: Editorial desk
+
+# Keeps one issue listing what needs a person: stories without a card, dates
+# that have passed, forecasts due and quotes gone from their pages. It cannot
+# change the site. See docs/news.md.
+on:
+  schedule:
+    - cron: '47 7 * * *'
+  workflow_dispatch:
+    inputs:
+      quotes:
+        description: Check every quote against its page as well (about ten minutes)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: desk
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Mondays, or when asked. The day is read from the clock because GitHub
+      # may start a scheduled run hours late.
+      - name: Check the quotes
+        id: quotes
+        env:
+          ASKED: ${{ inputs.quotes }}
+        run: |
+          if [ "$ASKED" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
+            npm run -s check:quotes -- --cards > "$RUNNER_TEMP/cards.txt"
+            npm run -s check:quotes > "$RUNNER_TEMP/rest.txt"
+            cat "$RUNNER_TEMP/cards.txt" "$RUNNER_TEMP/rest.txt" > "$RUNNER_TEMP/quotes.txt"
+            echo "arg=--quotes=$RUNNER_TEMP/quotes.txt" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Update the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          QUOTES: ${{ steps.quotes.outputs.arg }}
+        run: npm run -s desk -- --issue $QUOTES

@@ -8,6 +8,7 @@ import { preview } from 'vite';
 import { chapters, eraPath } from '../src/lib/chapters';
 import connections from '../data/links.json' with { type: 'json' };
 import headlines from '../data/news.json' with { type: 'json' };
+import { ranked, storiesOf } from '../src/lib/news';
 import { BASE } from './site';
 
 const executablePath = [process.env.CHROME_PATH, '/usr/bin/chromium', '/usr/bin/google-chrome', chromium.executablePath()]
@@ -295,10 +296,11 @@ async function exercise(mobile: boolean) {
   await button('Next rung →').click();
   await page.waitForURL('**/*rung=2');
   await open('latest/#news');
-  const expectedUrls = headlines.map(h => h.url);
+  const stories = ranked(storiesOf(headlines));
+  const expectedUrls = stories.flat().map(h => h.url);
   const publishedUrls = () => el('a[data-headline]').evaluateAll(anchors => anchors.map(a => a.getAttribute('href')));
   assert.deepEqual(await publishedUrls(), expectedUrls);
-  if (headlines.length > 3) {
+  if (stories.filter(s => s.length === 1).length > 3) {
     await el('#news summary').click();
     assert(await el('#news time').last().isVisible());
     await checkPage(page);

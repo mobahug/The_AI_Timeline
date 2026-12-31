@@ -27,7 +27,7 @@ describe('the news edition on GitHub Pages', () => {
     for (const bad of [null, { revision: 'dev' }, { headlines: [] }, { headlines: [null] },
       { headlines: [headline(-10)] }, { headlines: [{ ...headline(2), title: '<script>Injected</script>' }] },
       { headlines: [{ ...headline(2), url: 'https://other.example/ai' }] },
-      { headlines: Array(11).fill(headline(1)) }, { headlines: [headline(1), headline(1)] }]) {
+      { headlines: Array(25).fill(headline(1)) }, { headlines: [headline(1), headline(1)] }]) {
       await expect(publishedNews(now, async () => Response.json(bad ? { ...edition, ...bad } : null)))
         .rejects.toThrow();
     }

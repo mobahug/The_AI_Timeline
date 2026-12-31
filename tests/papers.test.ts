@@ -102,7 +102,7 @@ describe('a page carries the papers it printed', () => {
     });
     // It renders every page twice; on the deploy's runner it took 4.4 of the
     // default five seconds before the predictions and the machines arrived.
-  }, 30_000);
+  }, 90_000);
 
   it('carries nothing on a page that prints no papers, and only its own card on a dossier', () => {
     primePapers(PAPERS);

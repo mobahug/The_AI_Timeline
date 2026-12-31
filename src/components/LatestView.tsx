@@ -16,13 +16,13 @@ const sections = [
   ['changes', 'Change log'], ['follow', 'Follow updates']
 ];
 
-function WatchRow({ item, graph, today }: { item: Watch; graph: Graph; today: string }) {
+function WatchRow({ item, graph, past = false }: { item: Watch; graph: Graph; past?: boolean }) {
   const card = graph.index[item.event];
   if (!card) return null;
   return (
     <li className="watch-row">
       <div className="watch-date">{item.date ? dateOf(item) : 'Open question'}
-        {item.date && item.date < today && <small>Update pending</small>}
+        {past && <small>Update pending</small>}
       </div>
       <div>
         <h3>{item.what}</h3>
@@ -52,12 +52,17 @@ function ChangeList({ list }: { list: ReturnType<typeof changes> }) {
 export interface LatestViewProps { graph: Graph }
 function LatestView({ graph }: LatestViewProps) {
   const stretches = useMemo(() => lately(graph), [graph]);
-  const watch = useMemo(() => watchList(), []);
   const changed = useMemo(() => changes(graph), [graph]);
   const near = HORIZONS[0];
   const next = graph.all.filter(e => e.future && e.year >= near.from && e.year <= near.to);
+  // The server cannot know the day a page is read, so the reader's own sorts
+  // the watch list once it is live. A clock behind the record is not believed.
   const [today, setToday] = useState(AS_OF);
-  useEffect(() => { setToday(new Date().toISOString().slice(0, 10)); }, []);
+  useEffect(() => {
+    const day = new Date().toISOString().slice(0, 10);
+    if (day > AS_OF) setToday(day);
+  }, []);
+  const watch = useMemo(() => watchList(today), [today]);
   const feed = BASE + 'feed.xml';
 
   return (
@@ -88,9 +93,12 @@ function LatestView({ graph }: LatestViewProps) {
 
       <section id="watch" className="latest-section">
         <h2>Watch list</h2>
-        <ol>{[...watch.ahead, ...watch.open, ...watch.passed].map(item =>
-          <WatchRow key={item.id} item={item} graph={graph} today={today} />
-        )}</ol>
+        <ol>{[...watch.ahead, ...watch.open].map(item => <WatchRow key={item.id} item={item} graph={graph} />)}</ol>
+        {watch.passed.length > 0 && <>
+          <h3 className="watch-passed">Dates that have passed</h3>
+          <p className="section-note">The board has not yet recorded what happened.</p>
+          <ol>{watch.passed.map(item => <WatchRow key={item.id} item={item} graph={graph} past />)}</ol>
+        </>}
       </section>
 
       <section id="next" className="latest-section">

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { AS_OF, buildGraph } from '../src/lib/data';
-import { WATCH, dateOf, dayOf, lately, monthOf, watchList } from '../src/lib/latest';
+import { WATCH, dateOf, dayOf, isPast, lately, monthOf, watchList } from '../src/lib/latest';
 import { CHANGES, changes } from '../src/lib/changes';
 import { keptOf } from '../src/lib/dated';
 import { paperOf } from '../src/lib/papers';
@@ -59,9 +59,14 @@ describe('the watch list rests on the record', () => {
   it('is split by the day the record was brought up to date, soonest first', () => {
     const { ahead, passed, open } = watchList(AS_OF);
     expect(ahead.length + passed.length + open.length).toBe(WATCH.length);
-    ahead.forEach((w) => expect((w.date as string) > AS_OF, w.id).toBe(true));
-    passed.forEach((w) => expect((w.date as string) <= AS_OF, w.id).toBe(true));
+    ahead.forEach((w) => expect(isPast(w, AS_OF), w.id).toBe(false));
+    passed.forEach((w) => expect(isPast(w, AS_OF), w.id).toBe(true));
     for (let i = 1; i < ahead.length; i++) expect((ahead[i].date as string) >= (ahead[i - 1].date as string)).toBe(true);
+    // A day is over the day after; a month named without a day, the month after.
+    const on = (date?: string) => ({ id: 'x', date, what: '', event: '', evidence: '' });
+    expect([isPast(on('2027-01-05'), '2027-01-05'), isPast(on('2027-01-05'), '2027-01-06')]).toEqual([false, true]);
+    expect([isPast(on('2027-01'), '2027-01-31'), isPast(on('2027-01'), '2027-02-01')]).toEqual([false, true]);
+    expect(isPast(on(), '2999-12-31')).toBe(false);
     // A later record date moves every dated item behind it.
     const later = watchList('2999-12-31');
     expect(later.ahead).toEqual([]);

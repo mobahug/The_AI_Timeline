@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowDown, ArrowUpRight, Network } from 'lucide-react';
 import { SaveButton } from './Drawer';
 import { useMode } from '../lib/mode';
+import { NewsNaming } from './NewsDesk';
+import { speaks } from '../lib/names';
 import { chapterFor } from '../lib/chapters';
 import '../styles/dossier.css';
 import { NOW, accent, catLabel, dayText, kindLabel, otherOrigins, roadsTo, sourcesOf, sourceStrength, stringsOf, whenOf } from '../lib/data';
@@ -177,6 +179,8 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   const detail = paperOf(event, 'detail') || [];
   const figures = paperOf(event, 'figures') || [];
   const names = entitiesOf(event);
+  const said = event.title + '\n' + event.summary;
+  const inTheNews = [...names.people, ...names.orgs].filter((e) => speaks(said, said.toLowerCase(), e));
   const onLeads = leadsOf(event.id);
   const asked = questionsOf(event);
   const checked = checksOf(event);
@@ -439,6 +443,10 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
           </p>
         </Section>
       )}
+
+      {/* What publishers say now of the names in the title and summary. An old
+          card's names are history, so only the last two years' cards ask. */}
+      {!embedded && !event.future && event.year >= NOW - 1 && <NewsNaming entities={inTheNews} />}
 
       {/* How to cite it: the credit the licence asks for, written out. */}
       {!embedded && (

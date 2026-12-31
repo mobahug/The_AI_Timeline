@@ -1,15 +1,99 @@
 [
   {
-    "publisher": "TechCrunch",
-    "published": "2026-12-24T22:32:42.000Z",
-    "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-    "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+    "publisher": "WIRED",
+    "published": "2026-12-31T10:30:00.000Z",
+    "title": "I’m a Nurse. This Is What I Wish Patients Knew About AI Medical Scribes",
+    "url": "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes/"
+  },
+  {
+    "publisher": "The Guardian",
+    "published": "2026-12-30T19:53:28.000Z",
+    "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+    "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments"
+  },
+  {
+    "publisher": "The Guardian",
+    "published": "2026-12-30T16:00:26.000Z",
+    "title": "Trump as Christ and a robot kicking a child: seven dumb AI moments in 2026",
+    "url": "https://www.theguardian.com/technology/2026/dec/30/ai-wrap-2026"
+  },
+  {
+    "publisher": "BBC",
+    "published": "2026-12-30T15:32:19.000Z",
+    "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+    "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo"
+  },
+  {
+    "publisher": "The Guardian",
+    "published": "2026-12-30T14:00:25.000Z",
+    "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+    "url": "https://www.theguardian.com/australia-news/2026/dec/31/australias-arts-sector-sounds-alarm-on-ai-copyright-plans-after-invite-only-government-briefing"
+  },
+  {
+    "publisher": "The Guardian",
+    "published": "2026-12-30T12:00:20.000Z",
+    "title": "Gigs, AI and the hellish job hunt in today’s San Francisco",
+    "url": "https://www.theguardian.com/technology/2026/dec/30/job-hunt-ai-san-francisco"
+  },
+  {
+    "publisher": "WIRED",
+    "published": "2026-12-30T11:00:00.000Z",
+    "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+    "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/"
+  },
+  {
+    "publisher": "BBC",
+    "published": "2026-12-30T10:47:35.000Z",
+    "title": "Google says cutting-edge AI code stolen in Christmas hack",
+    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo"
   },
   {
     "publisher": "TechCrunch",
-    "published": "2026-12-24T15:00:00.000Z",
-    "title": "Popular to-do app Things now works with ChatGPT and Claude",
-    "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+    "published": "2026-12-30T00:02:26.000Z",
+    "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+    "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+  },
+  {
+    "publisher": "TechCrunch",
+    "published": "2026-12-29T20:15:00.000Z",
+    "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+    "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+  },
+  {
+    "publisher": "TechCrunch",
+    "published": "2026-12-29T16:05:00.000Z",
+    "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+    "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
+  },
+  {
+    "publisher": "WIRED",
+    "published": "2026-12-29T11:00:00.000Z",
+    "title": "Get Ready for AI in Your Brain",
+    "url": "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai/"
+  },
+  {
+    "publisher": "Ars Technica",
+    "published": "2026-12-28T13:00:38.000Z",
+    "title": "2026 was the year that AI changed security forever",
+    "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/"
+  },
+  {
+    "publisher": "BBC",
+    "published": "2026-12-28T03:37:58.000Z",
+    "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+    "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo"
+  },
+  {
+    "publisher": "BBC",
+    "published": "2026-12-28T00:20:31.000Z",
+    "title": "Indian courts have more than 50 million pending cases - can AI help?",
+    "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro"
+  },
+  {
+    "publisher": "Google DeepMind",
+    "published": "2026-12-27T14:50:31.000Z",
+    "title": "Dedicated cryptanalysis safeguards for Gemini",
+    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
     "publisher": "MIT Technology Review",

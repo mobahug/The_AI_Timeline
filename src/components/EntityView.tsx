@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { accent, catLabel, fade } from '../lib/data';
+import { NOW, accent, catLabel, fade } from '../lib/data';
 import { PEOPLE, ORGS, TERMS, byUse, coOccurring, entityById, appearancesOf } from '../lib/files';
 import type { CoOccurrence } from '../lib/files';
 import { leadsOf } from '../lib/leads';
@@ -7,6 +7,7 @@ import { bodyOf } from '../lib/bodies/files';
 import { FORETOLD, predictionsBy } from '../lib/predictions';
 import { PLEDGED, pledgesBy } from '../lib/pledges';
 import { INK, MONO, SANS, SERIF, RULE, ROW_RULE, badge, ink, micro, shell, pageTitle } from '../lib/styles';
+import { NewsNaming } from './NewsDesk';
 import { Btn, Claim, CopyLink, EntityChip, Eyebrow, Link, NavRow, Ref, Section } from './kit';
 import type { Edge, Entity, EntityKind, Graph, LeadHead, Route, ViewId } from '../lib/types';
 
@@ -140,6 +141,8 @@ function EntityView({ graph, route }: EntityViewProps) {
         }) : <div style={micro(5)}>No card on the board names this yet.</div>}
       </Section>
 
+      {kind !== 'term' && cards.some((e) => !e.future && e.year >= NOW - 1) && <NewsNaming entities={[entity]} limit={5} />}
+
       {between.length > 0 && (
         <Section id="strings" eyebrow="Strings between these cards" title="The trail, in the board's words" count={between.length + (between.length === 1 ? ' string' : ' strings')}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -219,7 +222,7 @@ function EntityView({ graph, route }: EntityViewProps) {
       <Section>{nav}</Section>
 
       <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
-        This page is derived: the cards are every card whose own text names {entity.label}, and the strings are the ones already drawn between them. Nothing here is written about {entity.label} that a card does not say.
+        This page is derived: the cards are every card whose own text names {entity.label}, and the strings are the ones already drawn between them. Nothing here is written about {entity.label} that a card does not say; headlines under In the news are their publishers’.
       </div>
     </div>
   );

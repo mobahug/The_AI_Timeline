@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
 import type { DefaultTreeAdapterTypes as HTML } from 'parse5';
 import { HOST, ORIGIN } from './site';
+import { ranked, storiesOf } from '../src/lib/news';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = (file: string) => readFileSync(join(dist, file), 'utf8');
@@ -101,7 +102,7 @@ for (const page of urls) {
   if (!image?.startsWith(ORIGIN) || !meta.get('og:image:alt')) fail('Missing share image or description');
   if (image) checkLink(image);
 }
-deepStrictEqual(publishedLinks, headlines.map(h => h.url), 'The rendered news links must match the published edition');
+deepStrictEqual(publishedLinks, ranked(storiesOf(headlines)).flat().map(h => h.url), 'The rendered news links must match the published edition');
 for (const [url, from] of anchors) {
   const [to, id] = url.split('#');
   if (!targets.get(to)?.has(decodeURIComponent(id))) problems.add(from + ' — Missing anchor ' + url);

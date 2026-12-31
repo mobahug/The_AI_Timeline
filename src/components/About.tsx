@@ -33,7 +33,7 @@ function About() {
       <section>
         <h2>Updates and corrections</h2>
         <p>See <Link to={{ view: 'latest' }}>recent events</Link>, check the <Link to={{ view: 'corrections' }}>corrections register</Link> or follow changes in your feed reader with <a href={BASE + 'feed.xml'}>Atom</a>.</p>
-        <p>The <Link to={{ view: 'latest', hash: 'news' }}>news desk</Link> checks publisher feeds daily, including company announcements. The headlines belong to their publishers. Editors review the sources and connections before adding an event to the historical record or Atom feed.</p>
+        <p>The <Link to={{ view: 'latest', hash: 'news' }}>news desk</Link> checks publisher feeds several times a day, including company announcements. Rules group the headlines and match them to names; no person has reviewed them. The headlines belong to their publishers. Editors review the sources and connections before adding an event to the historical record or Atom feed.</p>
         <p>The site uses no analytics or cookies. Display settings and saved events stay in this browser.</p>
       </section>
       <section id="licence">

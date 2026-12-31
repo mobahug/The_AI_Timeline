@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import events from '../data/events.json';
 import news from '../data/news.json';
-import { articleUrl, collectNews, feeds, fetchFeed, parseFeed, selectNews } from '../scripts/news';
+import { MAX_HEADLINES, articleUrl, collectNews, feeds, fetchFeed, parseFeed, selectNews } from '../scripts/news';
 import type { Feed, Headline } from '../scripts/news';
 
 const feed = feeds[0];
@@ -12,7 +12,7 @@ const xml = (text = title, target = origin + '/item?utm_source=feed', stamp = 'F
   '<rss version="2.0"><channel><title>Channel</title><item><title>' + text + '</title><link>' + target +
   '</link><pubDate>' + stamp + '</pubDate><description><![CDATA[<img src=x>]]></description></item></channel></rss>';
 function item(n: number, f: Feed = feed, time = now - n * 1000): Headline {
-  return { publisher: f.publisher, title: 'Neural networks in practice ' + n, url: new URL(f.url).origin + '/' + n, published: new Date(time).toISOString() };
+  return { publisher: f.publisher, title: 'Neural nets ' + n, url: new URL(f.url).origin + '/' + n, published: new Date(time).toISOString() };
 }
 
 describe('publisher feeds', () => {
@@ -67,11 +67,11 @@ describe('selecting leads for review', () => {
   });
 
   it('orders by time, caps each publisher and produces stable output regardless of arrival order', () => {
-    const all = feeds.flatMap((f, index) => [1, 2, 3].map(n => item(index * 10 + n, f)));
+    const all = feeds.flatMap((f, index) => [1, 2, 3, 4].map(n => item(index * 10 + n, f)));
     const selected = selectNews(all, [], now);
-    expect(selected).toHaveLength(10);
+    expect(selected).toHaveLength(MAX_HEADLINES);
     expect(selectNews(all.reverse(), [], now)).toEqual(selected);
-    expect(selected.filter(h => h.publisher === feed.publisher)).toHaveLength(2);
+    expect(selected.filter(h => h.publisher === feed.publisher)).toHaveLength(3);
     expect(selected[0]).toEqual(item(1));
   });
 
