@@ -3,7 +3,6 @@ import { PAPER_FIELDS } from './types';
 import cards from '../../data/events.json?cards';
 import loaders from '../../data/events.json?loaders';
 import { findings } from '../../data/spine.json';
-import { span } from '../../data/threads.json';
 import { PER_PART, searchWordsOf } from './paperParts';
 import { viewById } from './views';
 import type { Dossier, PaperField, Papers, Route } from './types';
@@ -145,7 +144,7 @@ function required(route: Route): string[] {
       return lead ? [lead] : [];
     }
     case 'horizon':
-      return cards.filter(e => e.year > span.now).map(e => e.id);
+      return cards.filter(e => e.confidence).map(e => e.id);
     default:
       return [];
   }

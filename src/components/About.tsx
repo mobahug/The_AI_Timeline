@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import photos from '../../data/photos.json';
-import { AS_OF, NOW, dayText, events, links, projections } from '../lib/data';
+import { AS_OF, dayText, events, links, projections } from '../lib/data';
 import { BASE } from '../lib/url';
 import { pageTitle, shell } from '../lib/styles';
 import { Link, PageHead } from './kit';
@@ -28,7 +28,7 @@ function About() {
       <section>
         <h2>What counts as evidence?</h2>
         <p>Each historical entry links to its sources. A quoted sentence lets you check what the source actually says. In an event file, choose Full to read the supporting material, figures and all citations.</p>
-        <p>Entries after {NOW} are <Link to={{ view: 'horizon' }}>scenarios</Link>. Their dates are illustrative. Each carries a confidence label and an explanation of what might bring it about.</p>
+        <p>Entries with a confidence label are <Link to={{ view: 'horizon' }}>scenarios</Link>. Their dates are illustrative. Each carries an explanation of what might bring it about.</p>
       </section>
       <section>
         <h2>Updates and corrections</h2>

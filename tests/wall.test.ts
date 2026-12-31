@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import photos from '../data/photos.json';
 import { NOW, FIRST, buildGraph, events } from '../src/lib/data';
-import { chapters, chapterOf, eraPages, firstCase, stringsFor } from '../src/lib/chapters';
+import { chapters, chapterFor, eraPages, firstCase, stringsFor } from '../src/lib/chapters';
 import { noteOf } from '../src/lib/bodies/links';
 import { photoOf } from '../src/lib/wiki';
 import { poses } from '../src/components/wall/Threads';
@@ -19,7 +19,7 @@ describe('investigation board', () => {
     expect(chapters[0].year).toBe(FIRST);
     expect(chapters.at(-1)?.end).toBe(NOW);
     for (const e of graph.all) {
-      expect(!!chapterOf(e.year), e.id).toBe(!e.future);
+      expect(!!chapterFor(e), e.id).toBe(!e.future);
     }
   });
 

@@ -1,24 +1,30 @@
 import { findings } from '../../data/spine.json';
 import { NOW, THREADS, catLabel } from './data';
-import type { Finding, Graph, Joint, Line, Row } from './types';
+import type { Event, Finding, Graph, Joint, Line, Row } from './types';
 
 // The findings by name: the file's note to its author is left out of the bundle.
 export const FINDINGS: Finding[] = findings as Finding[];
 
-/** The last finding that starts on or before this year. Pure arithmetic, so every
+/** The last finding is the open file: every scenario, and nothing else. */
+export const OPEN: Finding = FINDINGS[FINDINGS.length - 1];
+
+/** A scenario files under the open file; a record card under the last finding
+ *  before it that starts on or before the card's year. Pure arithmetic, so every
  *  entry lands somewhere and a newly added entry files itself. */
-export function findingFor(year: number): Finding {
+export function findingOf(e: Pick<Event, 'year' | 'future'>): Finding {
+  if (e.future) return OPEN;
   let hit = FINDINGS[0];
-  for (const f of FINDINGS) { if (f.from <= year) hit = f; else break; }
+  for (const f of FINDINGS) { if (f !== OPEN && f.from <= e.year) hit = f; }
   return hit;
 }
 
 export const findingByNumber = (n: string | number | null): Finding | null => FINDINGS.find((f) => f.n === Number(n)) || null;
 
-/** The year range a finding covers, closed at the next finding's start. */
+/** The year range a finding covers, closed at the next finding's start. The one
+ *  before the open file runs to the present. */
 export function spanOf(finding: Finding, lastYear?: number): { from: number; to: number } {
   const next = FINDINGS.find((f) => f.n === finding.n + 1);
-  return { from: finding.from, to: next ? next.from - 1 : (lastYear || finding.from) };
+  return { from: finding.from, to: next === OPEN ? Math.max(NOW, finding.from) : next ? next.from - 1 : (lastYear || finding.from) };
 }
 
 /**
@@ -32,7 +38,7 @@ export function buildLine(graph: Graph): Line {
   const rows = FINDINGS.map((finding) => {
     const span = spanOf(finding, lastYear);
     const cards = all
-      .filter((e) => e.year >= span.from && e.year <= span.to)
+      .filter((e) => findingOf(e) === finding)
       .sort((a, b) => a.year - b.year);
     const ids = new Set(cards.map((e) => e.id));
 

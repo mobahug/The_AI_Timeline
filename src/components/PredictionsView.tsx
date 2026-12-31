@@ -2,7 +2,7 @@ import React from 'react';
 import type { Graph } from '../lib/types';
 import { FORETOLD, FORETOLD_ORDER, PREDICTIONS, yearOf } from '../lib/predictions';
 import { predictionInFull } from '../lib/bodies/predictions';
-import { NOW, projections } from '../lib/data';
+import { projections } from '../lib/data';
 import { INK, MONO, SANS, SERIF, RULE, ROW_RULE, badge, ink, micro, shell, pageTitle } from '../lib/styles';
 import { Btn, Eyebrow, Link, Quote, PageHead, Ref, Section } from './kit';
 import { Clock, ClockKey, ForetoldMark, spanOf } from './PredictionKit';
@@ -62,7 +62,7 @@ function PredictionsView({ graph }: { graph: Graph }) {
 
       <Section id="the-board" eyebrow="The board's own" title="Its scenarios, checked against the record" count={projections.length + ' scenarios · ' + overtaken.length + ' overtaken in part'}>
         <p style={{ margin: '0 0 18px', font: '400 clamp(17.5px,1.5vw,19px)/1.6 ' + SERIF, color: ink(2), maxWidth: '64ch', textWrap: 'pretty' }}>
-          The board files {projections.length} scenarios past {NOW}. They carry a confidence, not a date — a scenario's year is a
+          The board files {projections.length} scenarios. They carry a confidence, not a date — a scenario's year is a
           placeholder, so none of them can fall due, and none is scored as these predictions are. What the record can do is
           overtake one: bring part of it early. When it does, the scenario keeps its confidence and its year, the card that
           came early is strung to it, and its reading says what it still holds.

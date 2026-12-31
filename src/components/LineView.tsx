@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Event, Graph, RoutePatch } from '../lib/types';
-import { FIRST, NOW, accent, catLabel } from '../lib/data';
+import { FIRST, accent, catLabel } from '../lib/data';
 import { buildLine, readingOf } from '../lib/spine';
 import { INK, MONO, RED_LIT, SANS, SERIF, RULE, ink, micro, shell, pageTitle } from '../lib/styles';
 import { Claim, Eyebrow, Link, Ref } from './kit';
@@ -164,7 +164,7 @@ function LineView({ graph }: LineViewProps) {
       <OpenFile graph={graph} />
 
       <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch' }}>
-        Everything after {NOW} is a scenario rather than a record. Where a boundary carries no
+        The last stretch holds scenarios rather than a record. Where a boundary carries no
         string, the board has not argued that one stretch produced the next — only that one
         followed the other.
       </div>

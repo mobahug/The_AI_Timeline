@@ -42,15 +42,21 @@ describe('events.json', () => {
   });
 
   it('labels every projection with a confidence and no citation', () => {
-    const future = events.filter((e) => e.year > NOW);
+    const future = events.filter((e) => e.confidence !== undefined || e.year > NOW);
     const unlabelled = future.filter((e) => !['Likely', 'Uncertain', 'Speculative'].includes(e.confidence as string));
     expect(unlabelled.map((e) => e.title)).toEqual([]);
     expect(future.filter(e => e.url || e.source || e.sources?.length).map(e => e.id)).toEqual([]);
   });
 
-  it('never labels a recorded event with a confidence', () => {
-    const bad = events.filter((e) => e.year <= NOW && e.confidence);
+  /* The confidence is what makes a scenario. Its year may be the present one,
+     while it is still open, and never one already gone. */
+  it('keeps no scenario in a year that has passed', () => {
+    const bad = events.filter((e) => e.confidence && e.year < NOW);
     expect(bad.map((e) => e.title)).toEqual([]);
+  });
+
+  it('takes the present year from the day of the last review', () => {
+    expect(meta.span.asOf.slice(0, 4), 'data/threads.json: raise span.now with the year of span.asOf').toBe(String(NOW));
   });
 
   /* A projection carries reasoning instead of a citation — docs/SCHEMA.md has
@@ -58,7 +64,7 @@ describe('events.json', () => {
      none, and the horizon printed the consequence out loud on every one of
      them: "Asserted, with no reason written down." */
   it('gives every projection a reading, since it has no citation', () => {
-    const silent = events.filter((e) => e.year > NOW && !e.why);
+    const silent = events.filter((e) => e.confidence && !e.why);
     expect(silent.map((e) => e.id)).toEqual([]);
   });
 
@@ -72,7 +78,7 @@ describe('events.json', () => {
     expect(malformed.map((e) => e.id)).toEqual([]);
     const mismatched = dated.filter((e) => (e.date as string).slice(0, 4) !== String(e.year));
     expect(mismatched.map((e) => e.id)).toEqual([]);
-    expect(events.filter((e) => e.year > NOW && e.date).map((e) => e.id)).toEqual([]);
+    expect(events.filter((e) => e.confidence && e.date).map((e) => e.id)).toEqual([]);
   });
 
   /* Two cards in the same year that both carry a date are written in that
@@ -96,6 +102,8 @@ describe('links.json', () => {
     const bad = links.filter((l) => {
       const a = byId[l.from], b = byId[l.to];
       if (!a || !b || a.year !== b.year) return false;
+      // A scenario closes its year, so a string may run to one and not from it.
+      if (a.confidence || b.confidence) return !!a.confidence && !b.confidence;
       if (a.date && b.date) return a.date > b.date;
       if (a.date && !b.date) return true;
       if (!a.date && b.date) return false;

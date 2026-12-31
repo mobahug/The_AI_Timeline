@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, ArrowDownWideNarrow, ArrowUpWideNarrow, ChevronDown, Image, LayoutGrid, List, Search, X } from 'lucide-react';
-import { CATEGORIES, LAST, NOW } from '../lib/data';
-import { chapters } from '../lib/chapters';
+import { AHEAD, CATEGORIES, LAST, NOW } from '../lib/data';
+import { chapterFor, chapters } from '../lib/chapters';
 import { EventList } from './EventList';
 import { NewsDesk } from './NewsDesk';
 import { Link } from './kit';
@@ -15,7 +15,8 @@ const modes = [
   { id: 'mosaic', label: 'Photos', icon: Image }
 ] as const;
 
-const periods = [...chapters, { year: NOW + 1, end: LAST, title: 'Future scenarios', range: 'After ' + NOW }];
+const scenarios = { year: NOW + 1, end: LAST, title: 'Future scenarios', range: AHEAD + '–' + LAST };
+const periods = [...chapters, scenarios];
 const defaults = { category: 'all', query: '', era: null, newest: false };
 
 export interface ArchiveViewProps { mode: ViewId; items: Event[]; route: Route; navigate: Navigate }
@@ -23,7 +24,7 @@ export interface ArchiveViewProps { mode: ViewId; items: Event[]; route: Route; 
 function ArchiveView({ mode, items, route, navigate }: ArchiveViewProps) {
   const active = periods.find(p => p.year === route.era);
   const groups = periods.filter(p => !active || active === p).map(p => ({
-    ...p, events: items.filter(e => e.year >= p.year && e.year <= p.end)
+    ...p, events: items.filter(e => (chapterFor(e) || scenarios) === p)
   })).filter(p => p.events.length);
   if (route.newest) {
     groups.forEach(p => p.events.reverse());

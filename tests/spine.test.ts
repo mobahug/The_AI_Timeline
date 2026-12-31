@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildGraph, NOW } from '../src/lib/data';
-import { FINDINGS, findingFor, spanOf, buildLine, readingOf } from '../src/lib/spine';
+import { FINDINGS, findingOf, spanOf, buildLine, readingOf } from '../src/lib/spine';
 
 const graph = buildGraph(null as unknown as undefined);
 const line = buildLine(graph);
@@ -64,9 +64,9 @@ describe('assignment is total — nothing is orphaned', () => {
     expect(filed.length).toBe(extended.all.length);
   });
 
-  it('puts every card in the finding findingFor() would choose', () => {
+  it('puts every card in the finding findingOf() would choose', () => {
     line.rows.forEach((row) => {
-      row.cards.forEach((e) => expect(findingFor(e.year).n, e.title).toBe(row.finding.n));
+      row.cards.forEach((e) => expect(findingOf(e).n, e.title).toBe(row.finding.n));
     });
   });
 

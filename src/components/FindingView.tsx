@@ -1,8 +1,8 @@
 import React from 'react';
 import type { Graph, Media, Route, Row } from '../lib/types';
 import type { Navigate } from '../lib/url';
-import { NOW, accent, fade, whenOf } from '../lib/data';
-import { buildLine, readingOf, findingByNumber } from '../lib/spine';
+import { accent, fade, whenOf } from '../lib/data';
+import { OPEN, buildLine, readingOf, findingByNumber } from '../lib/spine';
 import { INK, MONO, SANS, SERIF, RULE, ROW_RULE, PHOTO_FILTER, PLACEHOLDER, frame, ink, micro, shell, sourceLink, pageTitle } from '../lib/styles';
 import { Btn, CardTriple, Claim, Eyebrow, Link, NavRow, Ref, Reading, Section } from './kit';
 import EvidenceStrip from './EvidenceStrip';
@@ -36,7 +36,7 @@ function FindingView({ graph, route, navigate, onOpen, media }: FindingViewProps
   const rest = row.cards.filter((e) => !row.lead || e.id !== row.lead.id);
   const shot = row.lead ? media(row.lead) : null;
   // The last stretch has no lead and lies past the present: it is the open file.
-  const openFile = !row.lead && row.span.from > NOW;
+  const openFile = row.finding === OPEN;
 
   // The next finding is the one loud action on the page; the previous one stays quiet.
   const nav = (

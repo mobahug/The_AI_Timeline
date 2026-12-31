@@ -137,7 +137,7 @@ describe('loadBearing — what the futures actually rest on', () => {
 describe('the derivation is genuinely data-driven', () => {
   it('picks up a new projection added to the graph', () => {
     const extended = buildGraph({
-      nodes: [{ id: 'test-scenario', year: NOW + 3, category: 'research', title: 'Test', summary: '' }],
+      nodes: [{ id: 'test-scenario', year: NOW + 3, category: 'research', title: 'Test', summary: '', confidence: 'Uncertain' }],
       edges: [{ from: 'attention-is-all-you-need', to: 'test-scenario', claim: 'test claim' }]
     });
     expect(standingNow(extended).map((s) => s.event.id)).toContain('attention-is-all-you-need');

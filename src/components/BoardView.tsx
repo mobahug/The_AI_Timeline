@@ -583,7 +583,7 @@ export default function BoardView({ items, graph, route, navigate, onYear, full 
   const [jumpYear, setJumpYear] = useState<number | null>(null);
   useEffect(() => {
     if (!jumpYear || pinned || chain) return;
-    const target = order.find(n => n.event.year >= jumpYear) || order.at(-1);
+    const target = order.find(n => jumpYear > NOW ? n.event.future : n.event.year >= jumpYear) || order.at(-1);
     if (target) {
       setStop(target.event.id);
       panTo(Math.max(0, target.x - m.cardW * .78), padY.current);

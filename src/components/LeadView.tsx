@@ -139,7 +139,7 @@ function LeadView({ graph, route }: LeadViewProps) {
 
       <div style={{ borderTop: RULE, marginTop: 30, paddingTop: 22, ...micro(5), letterSpacing: '0.1em', textTransform: 'none', font: '400 13.5px/1.65 ' + MONO, maxWidth: '72ch', color: ink(5) }}>
         Rungs are ordered by the author, not by year: a lead may step sideways to the card that explains the next
-        step. Everything past {NOW} is a scenario, drawn dashed. <span style={{ color: INK }}>Where the lead disagrees with the board's strings, the strings win</span> — they are the claims a contributor was willing to write down.
+        step. Scenarios are drawn dashed. <span style={{ color: INK }}>Where the lead disagrees with the board's strings, the strings win</span> — they are the claims a contributor was willing to write down.
       </div>
     </div>
   );

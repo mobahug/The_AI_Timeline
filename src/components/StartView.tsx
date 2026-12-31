@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUpRight, Bookmark, Clock3, FolderOpen, Search } from 'lucide-react';
-import { NOW } from '../lib/data';
 import { IDEAS } from '../lib/primer';
 import { termById } from '../lib/files';
 import { Link } from './kit';
@@ -21,7 +20,7 @@ export default function StartView({ graph }: StartViewProps) {
         <h2>Follow a red thread</h2>
         <p>Pick an era on the <Link to={{ view: 'landing' }}>evidence board</Link>. Every pinned card opens an event and its sources. Select a red string to see why two events belong together.</p>
         <p>Try <Link to={{ view: 'landing', era: 1943, clue: examples }}>the Turing test and ELIZA</Link>. Would a convincing conversation be enough to prove a machine understands you?</p>
-        <p>Some threads track the development of an idea. Others compare two approaches. Events after {NOW} are <Link to={{ view: 'horizon' }}>possible scenarios</Link> with illustrative dates.</p>
+        <p>Some threads track the development of an idea. Others compare two approaches. Cards marked as scenarios are <Link to={{ view: 'horizon' }}>possible futures</Link> with illustrative dates.</p>
       </section>
       <section id="begin">
         <h2>Explore the record</h2>

@@ -37,13 +37,13 @@ The [news collector](news.md) writes an array of up to ten entries, newest first
 | `summary` | string | yes | one or two sentences, ≤ 220 characters |
 | `source` | string | no | display name, e.g. `Wikipedia` (legacy; prefer `sources`) |
 | `url` | string | no | https only; omit for projections (legacy; prefer `sources`) |
-| `why` | string | see note | the reading — why it mattered. **Required** on a projection (`year > now`), which carries reasoning in place of a citation; optional on the record |
+| `why` | string | see note | the reading — why it mattered. **Required** on a scenario (any card with a `confidence`), which carries reasoning in place of a citation; optional on the record |
 | `detail` | string[] | no | the file: paragraphs behind the summary, shown on the dossier (first one in brief, all in full) |
 | `figures` | `{label, value}[]` | no | the numbers a reader should be able to quote |
 | `firsts` | string | no | a threshold crossed for the first time, shown as a `First ·` badge |
 | `people` / `orgs` / `terms` | string[] | no | ids from the files; a name in the card's own text also counts, so tag only what the text does not say |
 | `sources` | array | on the record | Include a supporting quote for every historical event. Leave out for scenarios. |
-| `confidence` | string | no | `Likely` / `Uncertain` / `Speculative`; required when `year > now` |
+| `confidence` | string | no | `Likely` / `Uncertain` / `Speculative`. This is what makes a card a scenario; its `year` is the present year or later, and required on every card past `now` |
 | `early` | string[] | no | on a scenario only: record cards that brought part of it early, each strung to it; listed in Said in advance (`/predictions/#the-board`) |
 | `featured` | boolean | no | draws a larger card; a landmark in brief |
 | `wikiTitle` | string | no | legacy illustration reference. The citation URL determines the article extract |
@@ -273,7 +273,8 @@ Keep aliases that are ordinary words out of `aka`.
 
 - `span` — `{ first, now, last, asOf }`: the first year drawn, the present, the last year
   drawn, and the day the record was last brought up to date (`YYYY-MM-DD`, shown on the
-  front page; never earlier than the newest dated card)
+  front page; never earlier than the newest dated card). `now` is the year of `asOf`: raise the
+  two together. `npm test` then names any scenario or prediction whose year has gone by
 - `threads` — the six board rows, in display order
 - `categories` — `{ id, label, hue, thread, blurb }`; `hue` is an OKLCH hue angle (0–360);
   `blurb` says in one plain sentence (≤ 100 characters) what the category covers, shown
@@ -283,7 +284,8 @@ Keep aliases that are ordinary words out of `aka`.
 ## `data/spine.json`
 
 `findings` — `{ n, from, title, lead, blurb }`: the numbered stretches of the line.
-Every entry files under the last finding whose `from` is not after it.
+The last finding is the open file and holds every scenario, whatever its year. A record card
+files under the last finding before it whose `from` is not after the card's year.
 
 ## `data/primer.json`
 

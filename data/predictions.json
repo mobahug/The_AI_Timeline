@@ -1605,7 +1605,7 @@
       "by": 2026,
       "byWords": "as early as 2026",
       "verdict": "open",
-      "short": "Amodei wrote in October 2024 that powerful AI — smarter than a Nobel laureate across most fields — could come as early as 2026. Anthropic later told the White House it expected it in late 2026 or early 2027. The year is not over.",
+      "short": "Amodei wrote in October 2024 that powerful AI — smarter than a Nobel laureate across most fields — could come as early as 2026. Anthropic later told the White House it expected it in late 2026 or early 2027. The board scores it once the record reaches 2027.",
       "reading": [
         "The essay offers 2026 as the earliest date and hedges it twice — could, and there are ways it could take much longer. Five months later Anthropic's submission to the White House turned it into an expectation, late 2026 or early 2027, and credited the essay.",
         "By October 2026 pieces of the definition are claimed — machine-found proofs, agents working for days, AI writing most of a lab's code — and the labs' own staff have asked governments to help slow the frontier. Anthropic wrote in June that it was not there yet."
@@ -1672,9 +1672,9 @@
           "note": "September 2026: a rival lab says general intelligence is here, and is disputed the same day."
         }
       ],
-      "open": "'As early as' is a lower bound, not a deadline. Read as a forecast it falls due at the end of 2026, and in Anthropic's later wording early in 2027: the board will score it then.",
+      "open": "'As early as' is a lower bound, not a deadline. Read as a forecast it falls due at the end of 2026, and in Anthropic's later wording early in 2027. The board leaves it unscored until then, and will judge it against the essay's own definition rather than any laboratory's announcement.",
       "leads": [],
-      "checked": "2026-10-19"
+      "checked": "2026-12-31"
     },
     {
       "id": "kokotajlo-diplomacy-as-well-as-experts-by-2025",
@@ -1700,7 +1700,7 @@
         },
         {
           "source": "c2022",
-          "quote": "And Diplomacy has turned out to be easier than I expected, though to be clear I was imagining humans losing to the bot even after knowing they were up against a bot, which is NOT what happened with Cicero, Cicero would have lost under those conditions."
+          "quote": "I admit that things seem to be moving a bit faster than I expected, in general and in particular with Diplomacy."
         },
         {
           "source": "c2025",

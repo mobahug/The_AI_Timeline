@@ -11096,8 +11096,8 @@
         "publisher": "Wikipedia",
         "title": "DeepSeek",
         "url": "https://en.wikipedia.org/wiki/DeepSeek",
-        "date": "2026-10-12",
-        "quote": "Based in Hangzhou, China, DeepSeek is owned and funded by High-Flyer, a Chinese hedge fund.",
+        "date": "2026-12-31",
+        "quote": "DeepSeek is owned and funded by High-Flyer, a Chinese hedge fund, and is based in Hangzhou, Zhejiang, China.",
         "supports": "context"
       },
       {
@@ -11374,7 +11374,7 @@
     "detail": [
       "Google DeepMind announced AlphaEvolve on 14 May 2025: an evolutionary coding agent in which Gemini models propose changes to a program, automated evaluators run and score each version, and the best are kept and built on. It extends the lab's FunSearch of 2023 from single functions to whole programs, and is meant for problems whose solutions can be written as code and checked automatically. Much of what DeepMind reported was its own machinery. A scheduling heuristic AlphaEvolve found for Borg, which orchestrates Google's data centres, had been in production for over a year and recovers on average 0.7% of Google's fleet-wide compute that would otherwise sit stranded; a faster way of splitting a matrix multiplication sped up a kernel in Gemini by 23% and cut Gemini's training time by 1%, the training of the models AlphaEvolve runs on included.",
       "The result DeepMind singled out is arithmetic. Multiplying two 4×4 matrices by applying Strassen's 1969 algorithm twice takes 49 multiplications, and for 56 years, the white paper says, no method of that kind, one that can be applied recursively to larger matrices, had been found using fewer over any field of characteristic zero. AlphaEvolve found one using 48, with complex coefficients. DeepMind gives the hedges itself: in 2022 its AlphaTensor, built on AlphaZero, had found 47, but only in arithmetic modulo 2, and methods using fewer than 49 already existed that cannot be applied recursively. A month later Jean-Guillaume Dumas, Clément Pernet and Alexandre Sedoglavic turned AlphaEvolve's algorithm into one with rational coefficients, valid over any ring except those of characteristic 2.",
-      "DeepMind also set it on over fifty open problems in analysis, geometry, combinatorics and number theory. It matched the best known constructions in about three-quarters and bettered them in about a fifth. In eleven dimensions it found 593 spheres that can all touch a central one without overlapping, one more than the previous record; on Erdős's minimum overlap problem it slightly lowered the best upper bound. These are constructions, checked by computation: a better example moves a bound without settling the question. In November Terence Tao and three co-authors ran AlphaEvolve on 67 problems, and the database of Erdős's problems now credits a later system with a slightly better overlap bound than AlphaEvolve's.",
+      "DeepMind also set it on over fifty open problems in analysis, geometry, combinatorics and number theory. It matched the best known constructions in about three-quarters and bettered them in about a fifth. In eleven dimensions it found 593 spheres that can all touch a central one without overlapping, one more than the previous record; on Erdős's minimum overlap problem it slightly lowered the best upper bound. These are constructions, checked by computation: a better example moves a bound without settling the question. In November Terence Tao and three co-authors ran AlphaEvolve on 67 problems, and the database of Erdős's problems now lists a slightly better overlap bound than AlphaEvolve's.",
       "The board puts it on the maths lead between FrontierMath and the olympiad gold. FrontierMath had the best models near zero on research problems with hidden answers; AlphaEvolve sat no such exam. It went where a program can mark every attempt, and there moved one record that had stood for 56 years and several younger ones. Two months later general-purpose models took olympiad gold, writing their proofs in plain language, and the claims about open problems that followed were claims of proof."
     ],
     "terms": [
@@ -11432,8 +11432,8 @@
         "publisher": "Erdős problems (T. F. Bloom)",
         "title": "Erdős Problem #36",
         "url": "https://www.erdosproblems.com/36",
-        "date": "2026-01-23",
-        "quote": "improving slightly on earlier bounds due to AlphaEvolve",
+        "date": "2026-12-21",
+        "quote": "This page tracks the recent claimed improvements on this constant.",
         "supports": "claim"
       }
     ]
@@ -11930,7 +11930,7 @@
       "The rest of the library was another matter. Before it bought a book, by the court's account, Anthropic had downloaded over seven million copies from pirate libraries: Books3 in early 2021, at least five million from Library Genesis that June, at least two million from the Pirate Library Mirror in July 2022. It could have bought them, the judge wrote, but 'preferred to steal them' to avoid what Dario Amodei, its chief executive, called 'legal/practice/business slog', and it kept them in a central library meant to hold 'all the books in the world', whether or not they were used for training. On the authors' version of the facts, which the order took for these copies, they were not justified by fair use, and the judge sent the damages to a trial, set for December 2025, at which statutory damages could run from $200 to $150,000 a work.",
       "Anthropic, which denied all the allegations, settled before the trial. The parties signed a term sheet on 25 August 2025 and the agreement on 5 September: a fund of $1.5 billion, none of it returnable to Anthropic, paid in four instalments to 27 September 2027, for the 482,460 books on its list: works downloaded from Library Genesis or the Pirate Library Mirror that carry an ISBN or ASIN and were registered with the US Copyright Office in time. That is about $3,000 a work before costs and fees. Judge Alsup, who granted preliminary approval on 25 September, called the award four times the $750 statutory minimum for ordinary infringement and, across nearly half a million works, 'the largest copyright class action settlement in history'. Anthropic must destroy the downloaded files. The release covers only past conduct, training on the listed works included; it covers no claim over what Anthropic's models produce, and no work from Books3 that is not on the list.",
       "Final approval came on 20 July 2026, from Judge Araceli Martínez-Olguín; Judge Alsup, Reuters reports, has since retired. By then claims had been filed for 91.3% of the works, and 350 valid opt-outs had taken 1,802 works out of the settlement; some of their owners are suing Anthropic separately, by Reuters' account. She overruled every objection, among them that the sum was too small, and cut class counsel's fee from the $187.5 million they asked to $101.6 million. Aparna Sridhar, Anthropic's deputy general counsel, put the weight on the ruling: training AI on books is fair use, 'which remains the law today'. The original timetable put the first payments on or before 15 November 2026.",
-      "Two accounts of the training data stand on the record. The June order recounts portions of Books3, LibGen and PiLiMi being used to train different models, without naming the models; in the agreement Anthropic represented that no part of LibGen or PiLiMi was in the training corpus of any model it released commercially. Anthropic had also asked to appeal; neither the district court nor the Court of Appeals had ruled on its requests, the notice to the class says, and the settlement ended the case. The board files the card on the price lead and strings it from Anthropic's founding, when the library began. In this case the question of training was decided by one judge and never reviewed. The date slipped: on 23 November the Authors Guild said the first payments were expected to go out during that week.",
+      "Two accounts of the training data stand on the record. The June order recounts portions of Books3, LibGen and PiLiMi being used to train different models, without naming the models; in the agreement Anthropic represented that no part of LibGen or PiLiMi was in the training corpus of any model it released commercially. Anthropic had also asked to appeal; neither the district court nor the Court of Appeals had ruled on its requests, the notice to the class says, and the settlement ended the case. The board files the card on the price lead and strings it from Anthropic's founding, when the library began. In this case the question of training was decided by one judge and never reviewed. The first payments went out about a week after the date first planned.",
       "The settlement administrator now confirms two rounds of payments, in the weeks of 23 November and 14 December 2026. An initial instalment covers about 70% of the award for an eligible work. The balance depends on the final payment into the fund."
     ],
     "sources": [
@@ -12002,8 +12002,8 @@
         "publisher": "The Authors Guild",
         "title": "What Authors Need to Know About the Anthropic Settlement",
         "url": "https://authorsguild.org/?p=41548",
-        "date": "2026-11-23",
-        "quote": "The first payments from the Bartz v. Anthropic settlement are expected to go out during the week of November 23.",
+        "date": "2026-12-10",
+        "quote": "The next round of payments from the Bartz v. Anthropic settlement will be sent during the week of December 14.",
         "supports": "claim"
       },
       {
@@ -13329,7 +13329,7 @@
         "title": "SpaceX acquires xAI in record-setting deal as Musk looks to unify AI and space ambitions",
         "url": "https://www.arabnews.com/node/2631545/world",
         "date": "2026-02-03",
-        "quote": "sets a new record for the world's largest M&A deal",
+        "quote": "sets a new record for the world’s largest M&A deal",
         "supports": "claim"
       },
       {
@@ -13956,6 +13956,66 @@
         "date": "2026-10-11",
         "quote": "",
         "supports": "context"
+      }
+    ]
+  },
+  {
+    "id": "payroll-data-shows-a-gap-for-young-workers",
+    "year": 2026,
+    "date": "2026-08-12",
+    "category": "research",
+    "title": "Payroll data shows a gap for young workers in AI-exposed jobs",
+    "summary": "Stanford economists find no widespread job loss. But US workers aged 22 to 25 in AI-exposed occupations stand 19% below where they would be had they kept pace with less-exposed peers.",
+    "source": "Stanford Digital Economy Lab",
+    "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+    "why": "This is the closest the record comes to an answer on jobs, and it is a narrow one. The gap sits at the door, in hiring, and not among people already at work. The authors call it an early, descriptive indicator and decline to say AI caused it.",
+    "figures": [
+      {
+        "label": "Shortfall, ages 22 to 25",
+        "value": "19% as of June 2026; 15% by the same measure on July 2025 data"
+      },
+      {
+        "label": "Experienced workers",
+        "value": "no comparable gap"
+      },
+      {
+        "label": "Employment since November 2022, ages 22 to 25",
+        "value": "down about 11% in the two most-exposed fifths of occupations, up about 10% in the three least-exposed"
+      },
+      {
+        "label": "Data",
+        "value": "ADP payroll records covering millions of US workers"
+      }
+    ],
+    "detail": [
+      "Erik Brynjolfsson, Bharat Chandar and Ruyu Chen first published the study in August 2025 and revised it on 12 August 2026, with payroll records from ADP running to June 2026. They sort occupations by how exposed they are to AI and compare how employment has moved. Across the economy they see no widespread displacement. Among workers aged 22 to 25 the lines part: those in highly exposed occupations stand 19% below where they would be had they kept pace with workers of the same age in less-exposed ones.",
+      "The gap comes mainly from fewer young people being hired, not from more of them leaving. It is concentrated where AI is used to automate tasks; where it is used to complement workers, employment is flat or rising. The change shows in employment and hardly in base pay.",
+      "The authors list what weakens the case for blaming AI. Some of the divergence predates generative AI, the gap shrinks once education is taken into account, and it is larger in ADP’s sample than in national surveys. It holds when technology firms and computer occupations are left out, and when interest rates and remote work are controlled for. How much of it AI caused, they write, the data alone cannot establish."
+    ],
+    "orgs": [
+      "stanford"
+    ],
+    "terms": [
+      "generative-ai"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Stanford Digital Economy Lab",
+        "title": "No Widespread Displacement, but the AI Employment Gap for Young Workers Has Widened to 19%",
+        "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+        "date": "2026-08-12",
+        "quote": "Employment among workers ages 22–25 in highly AI-exposed occupations now stands about 19% below where it would be if it had kept pace with employment among similarly aged workers in less-exposed occupations.",
+        "supports": "claim"
+      },
+      {
+        "kind": "paper",
+        "publisher": "Erik Brynjolfsson, Bharat Chandar and Ruyu Chen (Stanford)",
+        "title": "Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence",
+        "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf",
+        "date": "2026-08-12",
+        "quote": "We caution that this work does not estimate a causal impact of AI",
+        "supports": "claim"
       }
     ]
   },
@@ -18637,6 +18697,117 @@
         "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
         "date": "2026-12-23",
         "quote": "a new federal agency tasked with protecting the public from AI harms",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "an-attacker-copies-gemini-4-code",
+    "year": 2026,
+    "date": "2026-12-29",
+    "category": "incident",
+    "title": "Google says an attacker copied code from two Gemini 4 models",
+    "summary": "An intruder used a flaw involving an employee credential to enter a cloud testing environment on 24 and 25 December, and left with code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon.",
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "why": "A frontier laboratory has told its shareholders that part of its models’ code was stolen. Its account says code, and leaves open whether that includes the weights, the files that would let someone else run the model.",
+    "figures": [
+      {
+        "label": "Intrusion",
+        "value": "24 and 25 December 2026"
+      },
+      {
+        "label": "Taken",
+        "value": "copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon"
+      },
+      {
+        "label": "Attacker",
+        "value": "not identified"
+      }
+    ],
+    "detail": [
+      "Google disclosed the intrusion on 29 December 2026, in a post by two of its security executives and in a filing by Alphabet with the Securities and Exchange Commission. The attacker, it says, exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment that hosted Gemini models. Google’s security teams blocked the access.",
+      "Google reports no sign of model tampering, of help from inside, or of access to customer, user or training data, and no indication that its other models were reached, unreleased ones included. It is working with law enforcement to identify the attacker. It has not said how the credential was exposed or exactly what the copied code contains, and its post does not mention model weights."
+    ],
+    "orgs": [
+      "google"
+    ],
+    "sources": [
+      {
+        "kind": "primary",
+        "publisher": "Google (Heather Adkins and Chris Betz)",
+        "title": "Unauthorized exfiltration from a testing environment",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "date": "2026-12-29",
+        "quote": "The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "CNBC",
+        "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+        "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+        "date": "2026-12-29",
+        "quote": "Alphabet said Tuesday that an attacker last week stole code from versions of two of Google's Gemini models by breaking into a cloud testing environment.",
+        "supports": "claim"
+      }
+    ]
+  },
+  {
+    "id": "spacex-staff-reportedly-trained-grok-on-claude",
+    "year": 2026,
+    "date": "2026-12-30",
+    "category": "power",
+    "title": "SpaceX staff trained Grok on Claude’s answers, the Times reports",
+    "summary": "The New York Times reports that SpaceX engineers used Anthropic’s Claude to help train Grok for more than a year, against its terms. Elon Musk calls the report half-truths and the amount microscopic.",
+    "source": "Decrypt",
+    "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+    "why": "Training one model on another’s answers is called distillation, and Anthropic prohibits competitors from doing it with Claude. The two companies are also bound by business: Anthropic rents SpaceX’s data centres.",
+    "figures": [
+      {
+        "label": "Reported duration",
+        "value": "more than a year"
+      },
+      {
+        "label": "Reported aim of one project",
+        "value": "a million examples of Claude completing coding tasks"
+      },
+      {
+        "label": "Musk’s account",
+        "value": "a “microscopic number” of examples, in training on about 130 trillion tokens"
+      }
+    ],
+    "detail": [
+      "The New York Times published its report on 30 December 2026. The board has not read the article itself and relies on two accounts of it. Citing current and former employees, it says engineers at SpaceX, which bought Grok’s maker xAI in February, went on finding ways to use Claude after Anthropic blocked them, through personal accounts and third-party services, and fed its answers into Grok’s training.",
+      "In November, by that account, Anthropic’s executives complained to SpaceX’s leadership. SpaceX then switched off its employees’ access and closed projects involving hundreds of workers. Tesla’s staff had Claude back within days; the engineers on the projects reportedly lost it for good, and Anthropic gained a right to audit how SpaceX uses its models.",
+      "Musk disputes the report. He wrote that he had cut the access himself, over what he called tainted data, that the matter was settled within days, and that the number of Anthropic examples was too small to matter. The accounts the board has read quote no statement from Anthropic."
+    ],
+    "people": [
+      "elon-musk"
+    ],
+    "orgs": [
+      "anthropic"
+    ],
+    "terms": [
+      "training-data"
+    ],
+    "sources": [
+      {
+        "kind": "article",
+        "publisher": "Decrypt",
+        "title": "SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok",
+        "url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+        "date": "2026-12-30",
+        "quote": "For more than a year, engineers kept finding ways to use Claude after Anthropic repeatedly blocked access, according to current and former employees cited by the Times.",
+        "supports": "claim"
+      },
+      {
+        "kind": "article",
+        "publisher": "Benzinga (Yahoo Finance)",
+        "title": "'I Cut Them Off': Elon Musk Says Tesla and SpaceX Lost Anthropic Access Over 'Tainted Data', but Got It Back Within Days",
+        "url": "https://finance.yahoo.com/technology/ai/articles/cut-them-off-elon-musk-024401743.html",
+        "date": "2026-12-31",
+        "quote": "To be clear, they did not cut us off; I cut them off.",
         "supports": "claim"
       }
     ]

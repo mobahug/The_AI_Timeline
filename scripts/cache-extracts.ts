@@ -3,11 +3,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { citedTitle } from '../src/lib/citation';
 import type { EventRaw, WikiCache, WikiPage } from '../src/lib/types';
-import { span } from '../data/threads.json';
 
 const output = new URL('../public/wiki-cache.json', import.meta.url);
 const events = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8')) as EventRaw[];
-const titles = new Set(events.filter(e => e.year <= span.now).map(e => citedTitle(e.url)).filter(t => t !== null));
+const titles = new Set(events.filter(e => !e.confidence).map(e => citedTitle(e.url)).filter(t => t !== null));
 const previous = await readFile(output, 'utf8').catch((error: NodeJS.ErrnoException) => {
   if (error.code === 'ENOENT') return '{}';
   throw error;

@@ -230,6 +230,12 @@
       "what": "Whether Congress takes up Sam Altman’s proposal for a federal agency to oversee the most capable AI labs.",
       "event": "altman-proposes-federal-ai-agency",
       "evidence": "a federal agency to oversee the most capable AI labs"
+    },
+    {
+      "id": "gemini-code-theft-weights",
+      "what": "Whether Google says what the code copied from two Gemini 4 models contains, model weights included, and who took it.",
+      "event": "an-attacker-copies-gemini-4-code",
+      "evidence": "its post does not mention model weights"
     }
   ]
 }

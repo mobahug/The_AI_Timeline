@@ -1,6 +1,6 @@
 import files from '../../data/board.json';
 import { span } from '../../data/threads.json';
-import type { Graph } from './types';
+import type { Event, Graph } from './types';
 
 /** The wall is a selection. The timeline includes every event in the same interval. */
 export const chapters = files.map((c, i) => {
@@ -12,6 +12,9 @@ export type Chapter = typeof chapters[number];
 export const firstCase = chapters.find(c => c.year === 1943)!;
 export const chapterOf = (year?: number | null) =>
   year ? chapters.find(c => year >= c.year && year <= c.end) : undefined;
+
+/** The era wall a card files under. A scenario has none, whatever its year. */
+export const chapterFor = (e?: Event | null) => (e && !e.future ? chapterOf(e.year) : undefined);
 
 // The original landing era owns the home address. Every other era
 // gets one independent, crawlable page that works without JavaScript.

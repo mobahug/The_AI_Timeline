@@ -47,7 +47,6 @@ const people = JSON.parse(await readFile(join(root, 'data', 'people.json'), 'utf
 const orgs = JSON.parse(await readFile(join(root, 'data', 'orgs.json'), 'utf8')).orgs as Org[];
 const terms = JSON.parse(await readFile(join(root, 'data', 'glossary.json'), 'utf8')).terms as Term[];
 const corrections = JSON.parse(await readFile(join(root, 'data', 'corrections.json'), 'utf8')).corrections as { id: string }[];
-const NOW = JSON.parse(await readFile(join(root, 'data', 'threads.json'), 'utf8')).span.now as number;
 /* When each card, lead, question and check was filed on the board and last
    changed, from the history the feed reads (scripts/feed.ts). An Article's
    datePublished is the day its page was filed, never the year of what it is
@@ -103,7 +102,7 @@ function jsonLd(route: Route, meta: PageMeta, url: string, image: string): Recor
       { '@context': 'https://schema.org', '@type': 'Article', headline: listingTitle(e), description: meta.description, url,
         image: [image], isPartOf: site, ...datesOf('card/' + e.id),
         author: { '@type': 'Organization', name: SITE }, citation: sources.length ? sources : undefined,
-        about: e.year > NOW ? 'Scenario, confidence ' + (e.confidence || 'Uncertain') : { '@type': 'Event', name: e.title, startDate: e.date || String(e.year) } },
+        about: e.confidence ? 'Scenario, confidence ' + e.confidence : { '@type': 'Event', name: e.title, startDate: e.date || String(e.year) } },
       { '@context': 'https://schema.org', ...crumbs([[SITE, ''], ['Timeline', 'archive/'], [e.year + ' ' + e.title, 'card/' + enc(e.id) + '/']]) }
     ];
   }

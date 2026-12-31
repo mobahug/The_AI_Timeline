@@ -11,8 +11,9 @@ import type {
 } from './types';
 
 /* The span of the board — the first year drawn, the present, the last year drawn —
-   is data, read here once and never retyped. `now` is the line between record and
-   scenario: everything after it carries a confidence instead of a citation. */
+   is data, read here once and never retyped. `now` is the last year the record
+   covers. A scenario is told by its confidence, never by its year: once `now`
+   reaches a year a scenario named, the two stand in that year side by side. */
 export const FIRST: number = meta.span.first;
 export const NOW: number = meta.span.now;
 export const LAST: number = meta.span.last;
@@ -33,7 +34,7 @@ export const threadOf = (id: string): string => (catById[id] ? catById[id].threa
 
 // The cards come without their papers — see papers.ts. A card the graph is
 // given beside the file (`buildGraph`'s `extra`) keeps its own.
-const raise = (e: EventHead | EventRaw): Event => ({ ...e, thread: threadOf(e.category), future: e.year > NOW });
+const raise = (e: EventHead | EventRaw): Event => ({ ...e, thread: threadOf(e.category), future: !!e.confidence });
 
 export const events: Event[] = rawEvents.map(raise);
 
@@ -111,9 +112,11 @@ export function whenOf(e: { year: number; date?: string }, opts?: { year?: boole
 export const dayText = (iso: string): string => whenOf({ year: Number(iso.slice(0, 4)), date: iso.length > 4 ? iso.slice(0, 10) : undefined });
 
 /** Oldest first: by year, then by date where both carry one, then by the order
- *  they are written in the file. An undated card leads its year. */
-export const byWhen = (a: { year: number; date?: string }, b: { year: number; date?: string }): number =>
-  a.year - b.year || (a.date || '').localeCompare(b.date || '');
+ *  they are written in the file. An undated card leads its year; a scenario,
+ *  whose year is a placeholder, closes it. */
+interface When { year: number; date?: string; confidence?: string }
+export const byWhen = (a: When, b: When): number =>
+  a.year - b.year || Number(!!a.confidence) - Number(!!b.confidence) || (a.date || '').localeCompare(b.date || '');
 
 /** The graph: every card and string in data/, indexed and joined. The board
  *  changes in the data and nowhere else. `extra` — `{ nodes, edges }` — is
@@ -180,15 +183,19 @@ export function buildChain(graph: Graph, id: string, via?: string | null): Chain
    states worth naming out loud — a chain that passes through an uncited entry,
    and a chain that rests on another scenario.                                  */
 
+export const projections = events.filter((e) => e.future);
+
+/** The first year a scenario may stand in: the next one, or the present while
+ *  a scenario that named it is still open. */
+export const AHEAD: number = Math.min(NOW + 1, ...projections.map((e) => e.year));
+
 export const HORIZONS: Horizon[] = [
-  { id: 'near', label: 'Near', from: NOW + 1, to: NOW + 4 },
+  { id: 'near', label: 'Near', from: AHEAD, to: NOW + 4 },
   { id: 'mid', label: 'Mid', from: NOW + 5, to: NOW + 9 },
   { id: 'far', label: 'Far', from: NOW + 10, to: LAST }
 ];
 
 export const CONFIDENCE: string[] = ['Likely', 'Uncertain', 'Speculative'];
-
-export const projections = events.filter((e) => e.future);
 
 export const parentsOf = (graph: Graph, id: string): Adjacent[] => (graph.adjacency[id] || []).filter((a) => !a.out);
 

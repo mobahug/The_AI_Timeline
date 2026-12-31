@@ -40,7 +40,7 @@ export function columns(items: Event[], m: Metrics, rows: number): Layout {
   }
   const width = Math.max(m.boardW, Math.ceil((nodes.at(-1)?.x || 0) + m.cardW / 2 + margin));
   const xOf = (year: number) => {
-    const next = nodes.find(n => n.event.year >= year);
+    const next = nodes.find(n => year === NOW + 1 ? n.event.future : n.event.year >= year);
     if (!next) return width;
     if (year === NOW + 1) return Math.max(0, next.x - start);
     return next.x;

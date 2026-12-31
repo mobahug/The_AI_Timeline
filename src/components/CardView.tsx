@@ -2,14 +2,14 @@ import React from 'react';
 import { ArrowDown, ArrowUpRight, Network } from 'lucide-react';
 import { SaveButton } from './Drawer';
 import { useMode } from '../lib/mode';
-import { chapterOf } from '../lib/chapters';
+import { chapterFor } from '../lib/chapters';
 import '../styles/dossier.css';
 import { NOW, accent, catLabel, dayText, kindLabel, otherOrigins, roadsTo, sourcesOf, sourceStrength, stringsOf, whenOf } from '../lib/data';
 
 /* A citation's own date, written the way the board writes a card's — otherwise
    `2024-12-18` and `Dec 2024` sit a few lines apart on one page. */
 import { bearingOn, photoOf, photoAttrs, splitSentences } from '../lib/wiki';
-import { findingFor } from '../lib/spine';
+import { findingOf } from '../lib/spine';
 import { leadsOf } from '../lib/leads';
 import { leadInFull } from '../lib/bodies/leads';
 import { noteOf } from '../lib/bodies/links';
@@ -173,7 +173,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   const strings = into.length + outOf.length;
   const { roads, truncated } = roadsTo(graph, event.id);
   const origins = otherOrigins(roads);
-  const finding = findingFor(event.year);
+  const finding = findingOf(event);
   const detail = paperOf(event, 'detail') || [];
   const figures = paperOf(event, 'figures') || [];
   const names = entitiesOf(event);
@@ -195,7 +195,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
   // Up to the board at this card, and to the finding it falls in; sideways to the
   // chronological neighbours. No loud item: the dossier is a leaf, not a step.
   const up = ([
-    { label: 'Timeline', to: { view: 'archive', era: chapterOf(event.year)?.year || NOW + 1, category: 'all', query: '' } },
+    { label: 'Timeline', to: { view: 'archive', era: chapterFor(event)?.year || NOW + 1, category: 'all', query: '' } },
     finding ? { label: String(finding.n).padStart(2, '0') + ' · ' + finding.title, to: { view: 'finding', finding: String(finding.n) } } : null
   ] satisfies (NavItem | null)[]).filter(Boolean) as NavItem[];
   // The neighbours are labelled by date, never by title: `Btn` is nowrap, and a
@@ -435,7 +435,7 @@ function CardView({ graph, route, media, embedded }: CardViewProps) {
       {event.future && (
         <Section id="scenario" title="About this scenario">
           <p style={{ margin: 0, font: '400 16px/1.6 ' + SANS, color: ink(4), maxWidth: '60ch' }}>
-            This is one possible outcome after {NOW}. The year is illustrative. The confidence label reflects how strongly the available evidence supports this scenario.
+            This is one possible outcome, not a recorded event. The year is illustrative. The confidence label reflects how strongly the available evidence supports this scenario.
           </p>
         </Section>
       )}

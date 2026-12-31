@@ -37,9 +37,8 @@ async function head(url: string): Promise<number | string> {
 }
 
 const events = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8')) as EventRaw[];
-const { span: { now: NOW } } = JSON.parse(await readFile(new URL('../data/threads.json', import.meta.url), 'utf8')) as { span: { now: number } };
 
-const record = events.filter((e) => e.year <= NOW);
+const record = events.filter((e) => !e.confidence);
 const unsourced = record.filter((e) => !e.url && !(Array.isArray(e.sources) && e.sources.length));
 
 // Every citation, including each entry of a sources[] array. A dead source in the

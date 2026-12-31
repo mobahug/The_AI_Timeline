@@ -2236,5 +2236,47 @@
     "to": "a-model-caused-infrastructure-failure",
     "claim": "illustrates one possible cause of",
     "note": "The catalogue shows systems meeting a stated objective while missing its purpose. In an essential service, optimising a narrow performance target could leave people without the service that target was meant to protect."
+  },
+  {
+    "from": "ai-in-customer-support",
+    "to": "payroll-data-shows-a-gap-for-young-workers",
+    "claim": "measured output, not hiring, before",
+    "note": "The customer-support study measured how much agents resolved in an hour at one firm. The payroll study looks across millions of US workers and asks a different question: who is being hired. Neither settles what AI does to employment in the end."
+  },
+  {
+    "from": "payroll-data-shows-a-gap-for-young-workers",
+    "to": "knowledge-work-is-measurably-restructured",
+    "claim": "measured one early part of",
+    "note": "The study follows payrolls by age and occupation and finds a gap for young workers, which its authors decline to call an effect of AI. The scenario asks for more: the same workers compared over years by whether they use it."
+  },
+  {
+    "from": "google-cannot-rule-out-three-risk-levels-for-gemini-4-argon",
+    "to": "an-attacker-copies-gemini-4-code",
+    "claim": "was weeks old when an intruder reached its siblings, as",
+    "note": "Argon, Hydrogen and Carbon belong to the same Gemini 4 family. In October Google published its case for releasing Argon safely; in December an attacker copied code from versions of the other two. Google reports no sign that any other model was reached."
+  },
+  {
+    "from": "wiz-names-a-black-october-for-ai-developer-platforms",
+    "to": "an-attacker-copies-gemini-4-code",
+    "claim": "counted break-ins at AI platforms before",
+    "note": "Wiz counted at least nine AI developer platforms breached in a month. At the end of December the company broken into was one of the frontier laboratories. Nothing on the record connects the attackers."
+  },
+  {
+    "from": "an-attacker-copies-gemini-4-code",
+    "to": "model-weights-become-a-national-security-asset",
+    "claim": "shows a theft from a frontier lab of the kind feared in",
+    "note": "Google says code was copied and does not say whether weights were. The scenario concerns the weights themselves: files that keep working for whoever holds them. A theft from a testing environment shows one way out of a laboratory."
+  },
+  {
+    "from": "spacex-buys-xai",
+    "to": "spacex-staff-reportedly-trained-grok-on-claude",
+    "claim": "made Grok’s training its own business before",
+    "note": "SpaceX took over Grok when it acquired xAI in February 2026. By the Times’s account the use of Claude ran for more than a year, so part of it would predate the deal, and the November dispute was then SpaceX’s to settle."
+  },
+  {
+    "from": "anthropic-pays-for-pirated-books",
+    "to": "spacex-staff-reportedly-trained-grok-on-claude",
+    "claim": "put Anthropic on the other side of a dispute like",
+    "note": "In the books case authors objected to how Anthropic obtained what it trained on. Here Anthropic objects to a rival training on its model’s answers. The claims differ: one was settled as copyright, the other rests on Anthropic’s own terms of use."
   }
 ]

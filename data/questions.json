@@ -86,11 +86,12 @@
     {
       "id": "will-ai-take-my-job",
       "question": "Will AI take my job?",
-      "short": "Nobody has the evidence yet. The record shows tasks handed to agents, coding first and then legal and finance work, and Hollywood's unions writing terms for AI into their contracts. The long-term data does not exist.",
+      "short": "US payroll data shows no widespread job loss, but fewer young people hired into the jobs most exposed to AI. Its authors do not claim AI is the cause. Tasks are moving to agents, coding first, and some unions have won terms.",
       "answer": [
         "Software was first. In 2025 Anthropic, OpenAI and GitHub released agents that edit whole code projects, run their tests and hand the changes back for review. A majority of developers surveyed that summer did not yet use agents; by 2026, 73% of those using AI coding assistants or agents used them daily. In January 2026 Anthropic released plug-ins that let its agents do legal, finance, sales and data work, and within days investors sold off the firms whose business that work is.",
         "Workers have also won terms. In 2023 Hollywood's writers and performers settled their strikes with rules for AI: generated material cannot cut a writer's credit or fee, and a performer's digital replica needs the performer's consent and is paid for.",
-        "What the board does not have is a study that follows workers over years against a control group. It keeps that as a scenario for 2030, filed Uncertain, and expects the result to be messier than either camp predicted."
+        "The best evidence so far is about who gets hired. Stanford economists, reading ADP's payroll records to June 2026, found no widespread displacement. Workers aged 22 to 25 in highly exposed occupations, though, stood 19% below where they would be had they kept pace with their less-exposed peers, mainly because fewer were hired; experienced workers showed no comparable gap. The authors call this descriptive, not causal: some of the divergence predates generative AI, and it shrinks once education is counted.",
+        "What is still missing is a study that follows workers who use AI, and similar workers who do not, over years. The board keeps that as a scenario for 2030, filed Uncertain."
       ],
       "inPractice": "The pattern so far is that the tasks go first, and then the work is rebuilt around checking them. The board's 2027 scenario, filed Likely, is that reviewing what agents produce becomes the human job.",
       "record": [
@@ -98,7 +99,8 @@
         { "event": "agents-enter-real-workflows", "note": "The market prices in professional work." },
         { "event": "hollywood-strikes-settle-ai-terms", "note": "A contract puts a price on AI use." },
         { "event": "multi-day-autonomous-work", "note": "The board's scenario for 2027." },
-        { "event": "knowledge-work-is-measurably-restructured", "note": "The evidence that does not exist yet." }
+        { "event": "payroll-data-shows-a-gap-for-young-workers", "note": "No widespread loss, and a gap in hiring the young." },
+        { "event": "knowledge-work-is-measurably-restructured", "note": "The longer comparison, still to be made." }
       ],
       "open": "Whether the net effect is fewer jobs, different jobs or more is exactly what the missing data would settle.",
       "leads": []

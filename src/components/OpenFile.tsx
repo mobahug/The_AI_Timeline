@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Graph, RoutePatch } from '../lib/types';
-import { NOW, LAST, forwardLedger } from '../lib/data';
+import { AHEAD, LAST, forwardLedger } from '../lib/data';
 import { Door, Doors, Section } from './kit';
 import { CASE_LEDE } from '../lib/views';
 
@@ -24,7 +24,7 @@ export default function OpenFile({ graph }: { graph: Graph }) {
       eyebrow: 'What comes next',
       title: 'The horizon',
       body: 'Explore each scenario, its assumptions and the events behind it.',
-      figure: fwd.total + ' scenarios · ' + (NOW + 1) + '–' + LAST
+      figure: fwd.total + ' scenarios · ' + AHEAD + '–' + LAST
     }
   ];
 

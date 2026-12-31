@@ -339,7 +339,7 @@ function ChartsView({ graph }: ChartsViewProps) {
       <dl style={{ margin: '34px 0 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))', gap: '18px clamp(16px,3vw,32px)' }}>
         {([
           [record, 'events on the record', FIRST + '–' + NOW],
-          [graph.all.length - record, 'scenarios', 'after ' + NOW + ', each with a confidence'],
+          [graph.all.length - record, 'scenarios', 'each with a confidence'],
           [graph.edges.length, 'connections', 'each with an explanation'],
           [l.total, 'rungs on ' + say(LEADS.length) + ' leads', 'the first in ' + l.first]
         ] as [number, string, string][]).map(([n, label, sub]) => (
